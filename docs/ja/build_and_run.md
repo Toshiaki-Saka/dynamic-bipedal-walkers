@@ -1,0 +1,214 @@
+# ビルドと実行手順
+
+本リポジトリの5つのモデルは、いずれも独立した CMake プロジェクトとして構成されています。本ドキュメントでは、共通のビルド手順と各モデル固有の注意点をまとめます。
+
+---
+
+## 1. 必要な環境
+
+### 1.1 必須
+
+- **C++20 対応コンパイラ**
+  - GCC 11 以降（推奨: 12 以降）
+  - Clang 14 以降
+  - MSVC 2022（17.0 以降）
+- **CMake 3.16 以上**
+- **Eigen 3.4 以降** — C++ ヘッダオンリーの線形代数ライブラリ
+
+### 1.2 任意（可視化用）
+
+- **Python 3.8 以上** + `numpy`, `matplotlib`, `pandas`
+- **MATLAB** R2019 以降（`.m` スクリプトを使う場合）
+
+---
+
+## 2. Eigen のインストール
+
+### Ubuntu / Debian
+
+```bash
+sudo apt install libeigen3-dev
+```
+
+### macOS（Homebrew）
+
+```bash
+brew install eigen
+```
+
+### Windows（vcpkg）
+
+```powershell
+vcpkg install eigen3
+```
+
+### 手動インストール
+
+Eigen はヘッダオンリーなので、公式サイト <https://eigen.tuxfamily.org/> からダウンロードして任意の場所に展開し、CMake に `-DEIGEN3_INCLUDE_DIR=<path>` で指定する方法もあります。
+
+---
+
+## 3. 共通のビルド手順
+
+各モデルディレクトリ（`1_Rimless/`, `2_PassiveWalking_Non_Semicircular/` など）で以下を実行します。
+
+```bash
+cd <モデルディレクトリ>
+cmake -S . -B build
+cmake --build build
+```
+
+`-S .` は「ソースは現在のディレクトリ」、`-B build` は「ビルドディレクトリは `./build`」を意味します。`build/` ディレクトリは自動生成されます。
+
+### 並列ビルド
+
+```bash
+cmake --build build -j$(nproc)        # Linux/macOS
+cmake --build build -j%NUMBER_OF_PROCESSORS%   # Windows
+```
+
+### リリースビルド（最適化あり）
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+```
+
+シミュレーション時間を短縮したい場合は Release ビルドを推奨します。Debug ビルドに比べて5〜10倍程度高速になります。
+
+---
+
+## 4. 実行
+
+ビルド後、`build/` ディレクトリ内に実行ファイルが生成されます。
+
+```bash
+./build/<実行ファイル名>
+```
+
+実行ファイル名は各モデルの `CMakeLists.txt` で定義されています。
+
+| ディレクトリ | 実行ファイル名 |
+|---|---|
+| `1_Rimless` | `rimless_wheel` |
+| `2_PassiveWalking_Non_Semicircular` | `passive_walker` |
+| `3_PassiveWalking_Semicircular` | `sc_walker` |
+| `4_Underactuated_DVA` | `dva_semicircular` |
+| `5_Underactuated_Knee` | `walking_robot` |
+
+### 出力ファイル
+
+実行すると、シミュレーション結果が CSV 形式で出力されます。主な出力ファイルは以下のとおりです。
+
+| ファイル | 内容 |
+|---|---|
+| `result.csv` | 時系列の状態データ（時刻と一般化座標・速度） |
+| `energy.csv` | 力学的エネルギーの時系列（モデル2・3） |
+| `lambda.csv` | 拘束力（未定乗数）の時系列（モデル3・5） |
+| `period.csv` | 各歩の周期と歩幅 |
+
+出力ファイルの列構成は各モデルの `main.cpp` 内の CSV 書き込み部分を参照してください。
+
+---
+
+## 5. 可視化
+
+### 5.1 Python による可視化
+
+各モデルディレクトリには `visualize.py` または `animate.py` が含まれています。
+
+```bash
+python3 visualize.py
+```
+
+これにより、`result.csv` を読み込んで歩行軌跡や位相平面プロットが生成されます。`animate.py` がある場合はアニメーション動画も生成されます。
+
+### 5.2 MATLAB による可視化
+
+`.m` スクリプトを含むモデルでは、MATLAB 上で以下を実行できます。
+
+```matlab
+createFigure       % 静止画の生成
+createAnimation    % アニメーションの生成
+gui                % GUI による対話的な確認（モデル2 のみ）
+```
+
+---
+
+## 6. 各モデル固有の注意点
+
+### モデル1（`1_Rimless`）
+
+- 単一の実行ファイルが生成されます
+- 既定パラメータでは 15 秒間のシミュレーションを実行
+- `parameter.hpp` の `phi`（斜面傾斜）を変えると歩容が大きく変わります
+
+### モデル2（`2_PassiveWalking_Non_Semicircular`）
+
+- `gui.m` で初期条件を対話的に変更できます（MATLAB のみ）
+- `null` ファイルは旧バージョンの名残です（無視してください）
+
+### モデル3（`3_PassiveWalking_Semicircular`）
+
+- 出力データが大きいため、初回実行時は `data.zip` を展開しておいてください
+- `lambda_theory.csv` には理論値、`lambda.csv` には数値計算値が記録されます
+
+### モデル4（`4_Underactuated_DVA`）
+
+- ソースは `src/` ディレクトリ配下にあります
+- 動吸振器のロック/解除を `parameters.hpp` で切り替えられます
+- 出力は `../data/output_cpp.csv` に書かれるため、**`build/` ディレクトリから実行してください**（`./build/dva_semicircular` ではなく `cd build && ./dva_semicircular`）
+
+### モデル5（`5_Underactuated_Knee`）
+
+- 制御パラメータ（KP, KD, T1, T2）は `parameter.hpp` で調整できます
+- 両脚支持期（DLS）と単脚支持期（SLS）の切り替えが歩容を決めます
+- `input.csv` には制御トルクの時系列が記録されます
+- MAT形式の結果は `data/correct_result.mat` に書かれます
+
+---
+
+## 7. トラブルシューティング
+
+### Eigen が見つからない
+
+```
+CMake Error: Could not find Eigen3
+```
+
+→ Eigen がインストールされていないか、CMake が見つけられていません。§2 を参照してインストールするか、`-DEIGEN3_INCLUDE_DIR=<path>` で明示指定してください。
+
+### C++20 のコンパイルエラー
+
+```
+error: 'numbers' is not a namespace name
+```
+
+→ コンパイラが古い可能性があります。GCC 11以降、Clang 14以降が必要です。
+
+### シミュレーションが終わらない
+
+→ 数値積分が衝突を検出できずに発散している可能性があります。`parameter.hpp` の `phi`（傾斜角）が大きすぎるか、初期条件が極端である可能性があります。既定値に戻して再実行してください。
+
+### 結果が論文と異なる
+
+→ パラメータが論文と一致しているか確認してください。各 `parameter.hpp` のコメントに、論文上の対応記号を記載しています。
+
+---
+
+## 8. 全モデルをまとめてビルドするスクリプト
+
+すべてのモデルを一度にビルドしたい場合は、リポジトリルートで次のようなシェルスクリプトを実行できます。
+
+```bash
+#!/bin/bash
+set -e
+for d in 1_Rimless 2_PassiveWalking_Non_Semicircular 3_PassiveWalking_Semicircular 4_Underactuated_DVA 5_Underactuated_Knee; do
+    echo "==> Building $d"
+    cmake -S "$d" -B "$d/build" -DCMAKE_BUILD_TYPE=Release
+    cmake --build "$d/build" -j$(nproc)
+done
+echo "All builds completed."
+```
+
+保存して `chmod +x build_all.sh` の後、`./build_all.sh` で実行できます。

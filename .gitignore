@@ -1,0 +1,88 @@
+# ─── Build artefacts ───────────────────────────────────────────────────
+build/
+out/
+bin/
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+
+# ─── CMake ─────────────────────────────────────────────────────────────
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+cmake_install.cmake
+Makefile
+*.cmake
+!CMakeLists.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps/
+install_manifest.txt
+
+# ─── Visual Studio / MSVC ──────────────────────────────────────────────
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.dir/
+x64/
+Win32/
+Debug/
+Release/
+.vs/
+*.suo
+*.user
+*.pdb
+*.ilk
+*.idb
+
+# ─── VS Code ───────────────────────────────────────────────────────────
+.vscode/
+
+# ─── JetBrains IDEs (CLion etc.) ───────────────────────────────────────
+.idea/
+cmake-build-*/
+
+# ─── macOS / Windows / Linux junk ──────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+*.swp
+*.swo
+
+# ─── Simulation outputs (regenerated on each run) ──────────────────────
+result.csv
+energy.csv
+period.csv
+lambda.csv
+lambda_theory.csv
+input.csv
+*.mat
+
+# ─── Generated movies / animations ─────────────────────────────────────
+movie/
+*.mp4
+*.gif
+*.avi
+
+# ─── Python ────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ─── MATLAB ────────────────────────────────────────────────────────────
+*.asv
+*.m~
+
+# ─── Misc ──────────────────────────────────────────────────────────────
+*.log
+*.tmp
+data.zip

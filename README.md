@@ -1,0 +1,117 @@
+# dynamic-bipedal-walkers
+
+**2脚歩行ロボットの動力学シミュレーション — 受動歩行から劣駆動制御まで**
+
+JAIST 浅野文彦研究室における2脚歩行ロボット研究の動力学モデルを、C++ で実装したシミュレーションコード集です。リムレスホイールの受動歩行から、滑り接触を伴う受動歩行、膝関節・動吸振器を持つ劣駆動2脚ロボットまで、5つのモデルを収録しています。
+
+---
+
+## 本リポジトリの位置づけ
+
+**理論・モデル・成果は原著論文に帰属します。** 浅野文彦先生・坂利昭・大島正嵩・阿久津行裕の各氏による研究成果（[原著論文一覧](#原著論文)を参照）を土台とし、本リポジトリの貢献はそのモデルを **C++ で書き起こし、Eigen と Dormand-Prince RK45（適応ステップ）による高速シミュレーションとして整備したこと** に限定されます。
+
+このリポジトリは、これらのモデルを使って今後の研究を進めたい方のための実装基盤として公開しています。
+
+![研究の系譜](docs/figures/research_lineage.png)
+
+---
+
+## 収録モデル
+
+研究の系譜に沿って、受動歩行から劣駆動制御へと並んでいます。
+
+| # | ディレクトリ | モデル | 駆動の種類 | 実行ファイル名 | 対応論文 |
+|---|---|---|---|---|---|
+| 1 | [`1_Rimless`](1_Rimless/) | リムレスホイールの受動歩行 | 受動歩行 | `rimless_wheel` | 浅野 (2013) |
+| 2 | [`2_PassiveWalking_Non_Semicircular`](2_PassiveWalking_Non_Semicircular/) | 点足コンパス型2脚ロボットの受動歩行 | 受動歩行 | `passive_walker` | 坂 (2015), 第2章 |
+| 3 | [`3_PassiveWalking_Semicircular`](3_PassiveWalking_Semicircular/) | 半円足コンパス型2脚ロボットの滑りあり受動歩行 | 受動歩行 | `sc_walker` | 坂 (2015), 第3-4章 |
+| 4 | [`4_Underactuated_DVA`](4_Underactuated_DVA/) | 動吸振器を持つ劣駆動2脚ロボットの動歩行 | 劣駆動制御 | `dva_semicircular` | 阿久津 (2014) |
+| 5 | [`5_Underactuated_Knee`](5_Underactuated_Knee/) | 膝関節を持つ劣駆動2脚ロボットの動歩行 | 劣駆動制御 | `walking_robot` | 大島 (2013) |
+
+「受動歩行」は重力ポテンシャルだけで歩くモデル、「劣駆動制御」は系の自由度より少ない数のアクチュエータで歩容を生成するモデルを指します。「動歩行（dynamic walking）」は受動・能動のいずれも含む中立的な呼称です。
+
+各モデルの理論的背景・数式の導出・コードとの対応については、[`docs/ja/`](docs/ja/) 配下の解説を参照してください。
+
+---
+
+## クイックスタート
+
+各モデルは独立した CMake プロジェクトです。
+
+### 必要環境
+
+- C++20 対応コンパイラ（GCC 11+ / Clang 14+ / MSVC 2022+）
+- CMake 3.16 以上
+- [Eigen 3.4+](https://eigen.tuxfamily.org/)（線形代数）
+- Python 3.8+ ＋ matplotlib（可視化、任意）
+
+### ビルドと実行
+
+```bash
+cd 1_Rimless                            # 任意のモデルディレクトリへ
+cmake -S . -B build
+cmake --build build
+./build/<実行ファイル名>                  # 例: ./build/rimless_wheel
+```
+
+実行すると、歩行のシミュレーション結果が CSV 形式（`result.csv` など）で出力されます。可視化は各モデルディレクトリ内の `visualize.py` または `animation.m` で行えます。
+
+詳細は [`docs/ja/build_and_run.md`](docs/ja/build_and_run.md) を参照してください。
+
+---
+
+## ドキュメント
+
+| ファイル | 内容 |
+|---|---|
+| [`docs/ja/00_overview.md`](docs/ja/00_overview.md) | 研究の系譜と各モデルの位置づけ |
+| [`docs/ja/01_rimless.md`](docs/ja/01_rimless.md) | モデル1の理論と実装 |
+| [`docs/ja/02_passive_pointfoot.md`](docs/ja/02_passive_pointfoot.md) | モデル2の理論と実装 |
+| [`docs/ja/03_passive_semicircular.md`](docs/ja/03_passive_semicircular.md) | モデル3の理論と実装 |
+| [`docs/ja/04_underactuated_dva.md`](docs/ja/04_underactuated_dva.md) | モデル4の理論と実装 |
+| [`docs/ja/05_underactuated_knee.md`](docs/ja/05_underactuated_knee.md) | モデル5の理論と実装 |
+| [`docs/ja/build_and_run.md`](docs/ja/build_and_run.md) | ビルド・実行手順の詳細 |
+| [`docs/ja/extending.md`](docs/ja/extending.md) | このコードを土台に研究を拡張するためのガイド |
+| [`docs/ja/references.md`](docs/ja/references.md) | 文献一覧 |
+
+---
+
+## 原著論文
+
+本リポジトリのモデルは、以下の原著論文に基づいて実装されています。**理論・モデル・解析結果のすべては、これら原著の研究者に帰属します。**
+
+1. **浅野文彦** (2013): 「受動・能動 Rimless Wheel の動的歩容に内在する安定原理とその有限整定歩容生成への応用」, *日本ロボット学会誌*, **31**(4), 435-445.
+   <https://hdl.handle.net/10119/12193>
+
+2. **坂利昭** (2015): 「支持脚接地点の滑り接触を考慮したコンパス型2脚ロボットの3自由度受動歩行」, JAIST 修士論文.
+   <https://hdl.handle.net/10119/12924>
+
+3. **大島正嵩** (2013): 「両脚支持期を生成する劣駆動2脚ロボットの動歩行解析と転倒に関する考察」, JAIST 修士論文.
+   <https://hdl.handle.net/10119/11305>
+
+4. **阿久津行裕** (2014): 「脚部に動吸振器を持つ2脚ロボットの高速かつロバストな歩容生成に関する研究」, JAIST 修士論文.
+   <https://hdl.handle.net/10119/12016>
+
+---
+
+## 引用
+
+本リポジトリのコードを研究で利用される場合は、**該当する原著論文に加えて**、本リポジトリも併せて引用していただけると幸いです。引用情報は [`CITATION.cff`](CITATION.cff) に記載しています。GitHub のリポジトリページ右上の "Cite this repository" からも利用できます。
+
+---
+
+## ライセンス
+
+本リポジトリのソースコードは [MIT License](LICENSE) のもとで公開されています。原著論文の内容（数式・図・本文）は各論文の著作権者に帰属しますので、その点はご留意ください。
+
+---
+
+## 謝辞
+
+本リポジトリの実装は、JAIST 浅野文彦研究室での研究成果に基づいています。原著の研究を行われた浅野文彦先生、大島正嵩氏、阿久津行裕氏に深く感謝申し上げます。
+
+---
+
+## 貢献
+
+本リポジトリの C++ 実装およびシミュレーション高速化は **坂利昭** が担当しました。バグ報告・改善提案は Issues / Pull Requests でお寄せください。詳細は [`CONTRIBUTING.md`](CONTRIBUTING.md) を参照してください。

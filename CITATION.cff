@@ -1,0 +1,69 @@
+cff-version: 1.2.0
+message: "本リポジトリを研究で利用される場合は、以下の引用情報に加えて、参照している原著論文も併せて引用してください。"
+title: "dynamic-bipedal-walkers: 2脚歩行ロボットの動力学シミュレーション"
+abstract: >-
+  JAIST 浅野文彦研究室における2脚歩行ロボット研究の動力学モデルを、
+  C++ で実装したシミュレーションコード集。リムレスホイールの受動歩行
+  から、滑り接触を伴う受動歩行、膝関節・動吸振器を持つ劣駆動2脚ロボ
+  ットまで、5つのモデルを収録。Eigen と Dormand-Prince RK45 による
+  高速シミュレーションとして整備した実装。
+type: software
+authors:
+  - family-names: "Saka"
+    given-names: "Toshiaki"
+    affiliation: "Japan Advanced Institute of Science and Technology (JAIST)"
+license: MIT
+# TODO: replace <your-account> with the actual GitHub account/organisation
+#       once the repository URL is finalised.
+repository-code: "https://github.com/<your-account>/dynamic-bipedal-walkers"
+keywords:
+  - bipedal walking
+  - passive dynamic walking
+  - underactuated control
+  - dynamic vibration absorber
+  - C++
+  - Eigen
+  - Dormand-Prince
+references:
+  - type: article
+    authors:
+      - family-names: "Asano"
+        given-names: "Fumihiko"
+    title: "受動・能動 Rimless Wheel の動的歩容に内在する安定原理とその有限整定歩容生成への応用"
+    journal: "日本ロボット学会誌"
+    volume: 31
+    issue: 4
+    start: 435
+    end: 445
+    year: 2013
+    url: "https://hdl.handle.net/10119/12193"
+  - type: thesis
+    authors:
+      - family-names: "Saka"
+        given-names: "Toshiaki"
+    title: "支持脚接地点の滑り接触を考慮したコンパス型2脚ロボットの3自由度受動歩行"
+    institution:
+      name: "Japan Advanced Institute of Science and Technology"
+    thesis-type: "Master's thesis"
+    year: 2015
+    url: "https://hdl.handle.net/10119/12924"
+  - type: thesis
+    authors:
+      - family-names: "Ohshima"
+        given-names: "Masataka"
+    title: "両脚支持期を生成する劣駆動2脚ロボットの動歩行解析と転倒に関する考察"
+    institution:
+      name: "Japan Advanced Institute of Science and Technology"
+    thesis-type: "Master's thesis"
+    year: 2013
+    url: "https://hdl.handle.net/10119/11305"
+  - type: thesis
+    authors:
+      - family-names: "Akutsu"
+        given-names: "Yukihiro"
+    title: "脚部に動吸振器を持つ2脚ロボットの高速かつロバストな歩容生成に関する研究"
+    institution:
+      name: "Japan Advanced Institute of Science and Technology"
+    thesis-type: "Master's thesis"
+    year: 2014
+    url: "https://hdl.handle.net/10119/12016"
