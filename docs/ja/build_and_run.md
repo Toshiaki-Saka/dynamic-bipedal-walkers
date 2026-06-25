@@ -36,10 +36,24 @@ sudo apt install libeigen3-dev
 brew install eigen
 ```
 
-### Windows（vcpkg）
+### Windows（vcpkg を使う場合）
 
 ```powershell
 vcpkg install eigen3
+```
+
+CMake 実行時に toolchain ファイルを指定します:
+
+```powershell
+cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=C:/path/to/vcpkg/scripts/buildsystems/vcpkg.cmake
+cmake --build build --config Release
+```
+
+各プロジェクトには `build.ps1` および `run.ps1` という PowerShell ヘルパーが用意されており、`-VcpkgRoot` または環境変数 `VCPKG_ROOT` を指定して使えます。
+
+```powershell
+.\build.ps1 -VcpkgRoot C:\path\to\vcpkg   # ビルド（VCPKG_ROOT 設定済みなら引数省略可）
+.\run.ps1                                  # ビルド済み実行ファイルの実行
 ```
 
 ### 手動インストール

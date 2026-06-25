@@ -83,6 +83,7 @@
 
 ## 次に読むもの
 
+- マルチボディダイナミクスの基礎: [`fundamentals.md`](fundamentals.md) — ラグランジュ方程式・衝突理論など、各モデル解説の前提知識として先に読むことを推奨します
 - 各モデルの理論と実装: [`01_rimless.md`](01_rimless.md) 〜 [`05_underactuated_knee.md`](05_underactuated_knee.md)
 - ビルド・実行手順の詳細: [`build_and_run.md`](build_and_run.md)
 - 本コードを使って研究を拡張するには: [`extending.md`](extending.md)

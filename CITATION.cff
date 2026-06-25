@@ -13,9 +13,8 @@ authors:
     given-names: "Toshiaki"
     affiliation: "Japan Advanced Institute of Science and Technology (JAIST)"
 license: MIT
-# TODO: replace <your-account> with the actual GitHub account/organisation
-#       once the repository URL is finalised.
-repository-code: "https://github.com/<your-account>/dynamic-bipedal-walkers"
+# NOTE: replace <OWNER> with the actual GitHub account/organisation at publish time.
+repository-code: "https://github.com/<OWNER>/dynamic-bipedal-walkers"
 keywords:
   - bipedal walking
   - passive dynamic walking

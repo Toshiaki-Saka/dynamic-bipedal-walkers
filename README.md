@@ -32,6 +32,8 @@ JAIST 浅野文彦研究室における2脚歩行ロボット研究の動力学�
 
 各モデルの理論的背景・数式の導出・コードとの対応については、[`docs/ja/`](docs/ja/) 配下の解説を参照してください。
 
+> **動作確認**: 全5モデルについて、Linux (GCC 13 + Eigen 3.4 + CMake 3.28) でビルド・実行を確認し、各モデルがリミットサイクル歩行に収束することを位相平面・時系列プロットで定性的に検証済みです（[`docs/ja/`](docs/ja/) 配下の各章「結果の例」を参照）。
+
 ---
 
 ## クイックスタート
@@ -65,6 +67,7 @@ cmake --build build
 | ファイル | 内容 |
 |---|---|
 | [`docs/ja/00_overview.md`](docs/ja/00_overview.md) | 研究の系譜と各モデルの位置づけ |
+| [`docs/ja/fundamentals.md`](docs/ja/fundamentals.md) | マルチボディダイナミクスの基礎（ラグランジュ方程式、衝突理論など） |
 | [`docs/ja/01_rimless.md`](docs/ja/01_rimless.md) | モデル1の理論と実装 |
 | [`docs/ja/02_passive_pointfoot.md`](docs/ja/02_passive_pointfoot.md) | モデル2の理論と実装 |
 | [`docs/ja/03_passive_semicircular.md`](docs/ja/03_passive_semicircular.md) | モデル3の理論と実装 |
