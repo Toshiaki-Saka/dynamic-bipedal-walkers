@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+# Each of the five models is an independent CMake project (Eigen + C++20) that
+# builds one simulation executable. There is no unit-test suite — correctness is
+# established qualitatively (limit-cycle phase/time plots, see docs/ja/). CI
+# therefore verifies that every model configures and compiles cleanly on Linux
+# and Windows, which is the publishable guarantee for this code集.
+jobs:
+  build:
+    name: build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      # --- Eigen3 (header-only) -------------------------------------------
+      - name: Install Eigen3 (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libeigen3-dev
+
+      - name: Install Eigen3 (Windows)
+        if: runner.os == 'Windows'
+        run: vcpkg install eigen3:x64-windows
+
+      # --- Build all five models -----------------------------------------
+      - name: Configure & build every model
+        shell: bash
+        run: |
+          set -e
+          models="1_Rimless 2_PassiveWalking_Non_Semicircular 3_PassiveWalking_Semicircular 4_Underactuated_DVA 5_Underactuated_Knee"
+          toolchain=""
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            toolchain="-DCMAKE_TOOLCHAIN_FILE=$VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake"
+          fi
+          for m in $models; do
+            echo "::group::$m"
+            cmake -S "$m" -B "$m/build" -DCMAKE_BUILD_TYPE=Release $toolchain
+            cmake --build "$m/build" --config Release
+            echo "::endgroup::"
+          done
