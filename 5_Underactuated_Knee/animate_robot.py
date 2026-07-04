@@ -179,7 +179,7 @@ def _update(frame):
     ln_th2.set_data([xh[i],  xk2[i]], [yh[i],  yk2[i]])
     ln_sh2.set_data([xk2[i], xf2[i]], [yk2[i], yf2[i]])
 
-    # Foot arc centres (formula matches animation.m exactly)
+    # Foot arc centres
     xc1 = xh[i] - L2*np.sin(q2[i]) - (L1 - R)*np.sin(q1[i])
     yc1 = yh[i] - L2*np.cos(q2[i]) - (L1 - R)*np.cos(q1[i])
     xa1, ya1 = foot_arc(xc1, yc1, q1[i])

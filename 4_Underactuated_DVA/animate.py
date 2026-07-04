@@ -19,7 +19,7 @@ CSV 列マッピング (MATLAB state vector に対応):
     result_06 = Lw2 : スウィング脚 DVA 変位 [m]
     result_07..12   : 速度 (アニメーションでは未使用)
 
-幾何学 (main.m アニメーションブロックと同一):
+幾何学:
     スタンス足底  = (X - R·sin(Th1),   Z - R·cos(Th1))
     腰            = (X + (L-R)·sin(Th1), Z + (L-R)·cos(Th1))
     スウィング足首中心 = 腰 - (L-R)·(sin(Th2), cos(Th2))
@@ -36,7 +36,7 @@ import matplotlib
 import matplotlib.pyplot as plt
 import matplotlib.animation as animation
 
-# ── 物理パラメータ (parameter.m と同一) ──────────────────────────
+# ── 物理パラメータ (parameter.hpp と同一) ──────────────────────────
 L = 1.0
 R = 0.178
 a = 0.5

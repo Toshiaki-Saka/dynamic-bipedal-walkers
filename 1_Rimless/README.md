@@ -20,6 +20,6 @@ python3 visualize.py
 - `dynamics.hpp` — 慣性行列、バイアス項、立脚相の ODE 右辺、衝突検知
 - `change_leg.hpp` — 衝突方程式と脚の入れ替え
 - `main.cpp` — メインループ（数値積分＋衝突処理）
-- `visualize.py`, `createFigure.m`, `createAnimation.m` — 可視化
+- `visualize.py` — 可視化
 
 詳細は [../docs/ja/01_rimless.md](../docs/ja/01_rimless.md) を参照してください。

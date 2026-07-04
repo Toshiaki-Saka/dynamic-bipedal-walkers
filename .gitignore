@@ -63,7 +63,6 @@ period.csv
 lambda.csv
 lambda_theory.csv
 input.csv
-*.mat
 
 # ─── Generated movies / animations ─────────────────────────────────────
 movie/
@@ -77,10 +76,6 @@ __pycache__/
 *.pyo
 .pytest_cache/
 .ipynb_checkpoints/
-
-# ─── MATLAB ────────────────────────────────────────────────────────────
-*.asv
-*.m~
 
 # ─── Misc ──────────────────────────────────────────────────────────────
 *.log

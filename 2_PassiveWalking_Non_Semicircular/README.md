@@ -14,8 +14,6 @@ cmake --build build
 python3 visualize.py
 ```
 
-MATLAB の `gui.m` では初期条件を対話的に変更してシミュレーションを試せます。
-
 ## 主要ファイル
 
 - `parameter.hpp` — 物理パラメータ、状態定義
@@ -25,7 +23,7 @@ MATLAB の `gui.m` では初期条件を対話的に変更してシミュレー�
 - `dynamics.hpp` — 立脚相の ODE 右辺、衝突検知
 - `change.hpp` — 衝突方程式と脚の入れ替え
 - `main.cpp` — メインループ
-- `visualize.py`, `animation.m`, `gui.m` — 可視化
+- `visualize.py` — 可視化
 
 ## 出力ファイル
 

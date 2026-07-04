@@ -27,10 +27,6 @@ endif()
 add_executable(walking_robot main.cpp)
 target_link_libraries(walking_robot PRIVATE Eigen3::Eigen)
 
-# Create the data/ directory for runtime output (the program writes a
-# MATLAB-compatible MAT file to data/correct_result.mat).
-file(MAKE_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/data)
-
 if(Boost_FOUND)
     target_link_libraries(walking_robot PRIVATE Boost::headers)
 endif()

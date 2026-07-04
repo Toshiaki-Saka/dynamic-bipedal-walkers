@@ -56,7 +56,7 @@ cmake --build build
 ./build/<実行ファイル名>                  # 例: ./build/rimless_wheel
 ```
 
-実行すると、歩行のシミュレーション結果が CSV 形式（`result.csv` など）で出力されます。可視化は各モデルディレクトリ内の `visualize.py` または `animation.m` で行えます。
+実行すると、歩行のシミュレーション結果が CSV 形式（`result.csv` など）で出力されます。可視化は各モデルディレクトリ内の `visualize.py` で行えます。
 
 詳細は [`docs/ja/build_and_run.md`](docs/ja/build_and_run.md) を参照してください。
 

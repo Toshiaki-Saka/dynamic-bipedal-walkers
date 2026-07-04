@@ -21,7 +21,6 @@
 #include "get_h.hpp"
 #include "get_v.hpp"
 #include "get_v2.hpp"
-#include "mat_writer.hpp"
 
 using namespace robot;
 
@@ -551,46 +550,6 @@ int main()
                 f << "," << input_log[i](j);
             }
             f << "\n";
-        }
-    }
-
-    // ---- Write MAT-file v5 (binary): data/correct_result.mat ----------
-    {
-        const int N = static_cast<int>(time_log.size());
-
-        // Flatten time (N×1)
-        std::vector<double> time_flat(time_log.begin(), time_log.end());
-
-        // Flatten result (N×12, row-major)
-        std::vector<double> result_flat;
-        result_flat.reserve(static_cast<size_t>(N) * 12);
-        for (int i = 0; i < N; ++i)
-            for (int j = 0; j < 12; ++j)
-                result_flat.push_back(result_log[i](j));
-
-        // Flatten lambda (N×4, row-major)
-        std::vector<double> lambda_flat;
-        lambda_flat.reserve(static_cast<size_t>(N) * 4);
-        for (int i = 0; i < N; ++i)
-            for (int j = 0; j < 4; ++j)
-                lambda_flat.push_back(lambda_log[i](j));
-
-        // Flatten input (N×3, row-major)
-        std::vector<double> input_flat;
-        input_flat.reserve(static_cast<size_t>(N) * 3);
-        for (int i = 0; i < N; ++i)
-            for (int j = 0; j < 3; ++j)
-                input_flat.push_back(input_log[i](j));
-
-        MatWriter mat("data/correct_result.mat");
-        if (!mat.is_open()) {
-            std::cerr << "Warning: could not open data/correct_result.mat for writing\n";
-        } else {
-            mat.write_matrix("time",   time_flat,   N,  1);
-            mat.write_matrix("result", result_flat, N, 12);
-            mat.write_matrix("lambda", lambda_flat, N,  4);
-            mat.write_matrix("input",  input_flat,  N,  3);
-            std::cout << "Wrote data/correct_result.mat\n";
         }
     }
 

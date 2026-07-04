@@ -47,7 +47,7 @@ constexpr int    max_steps       = 100;
 constexpr int STATE_DIM = 8;
 using State = Eigen::Matrix<double, STATE_DIM, 1>;
 
-// ── Initial conditions (from PassiveWalking_secmicircular_cpp_full.csv / data_動作しなくなった際の初期化用.mat) ──
+// ── Initial conditions (from PassiveWalking_secmicircular_cpp_full.csv) ──
 inline State makeQ0()
 {
     State q;

@@ -127,7 +127,7 @@ sw_ft_z  = hip_z - L * np.cos(t2)
 # 斜面の基準: z_slope = z_offset - tan(phi)*x  (xs, zs は常に斜面上)
 slope_z_offset = zs[0] + np.tan(phi) * xs[0]   # ≈ 0
 
-# ── 半円足アーク (MATLAB animation.m 参照) ───────────────────────────────────
+# ── 半円足アーク ────────────────────────────────────────────────────────────
 #   円弧角度範囲: 3.64 〜 5.78 rad (≒ pi+0.5 〜 2pi-0.5) → 下半円
 ARC_BASE = np.linspace(3.64, 5.78, 80)
 

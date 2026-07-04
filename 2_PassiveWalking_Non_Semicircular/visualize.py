@@ -1,5 +1,5 @@
 """
-visualize.py  —  Passive Walking Visualizer (Python version of gui.m)
+visualize.py  —  Passive Walking Visualizer
 
 Reads result.csv (and optionally energy.csv) and:
   1. Plots time-series of all 8 state variables + debug traces

@@ -18,7 +18,6 @@
 ### 1.2 任意（可視化用）
 
 - **Python 3.8 以上** + `numpy`, `matplotlib`, `pandas`
-- **MATLAB** R2019 以降（`.m` スクリプトを使う場合）
 
 ---
 
@@ -127,8 +126,6 @@ cmake --build build
 
 ## 5. 可視化
 
-### 5.1 Python による可視化
-
 各モデルディレクトリには `visualize.py` または `animate.py` が含まれています。
 
 ```bash
@@ -136,16 +133,6 @@ python3 visualize.py
 ```
 
 これにより、`result.csv` を読み込んで歩行軌跡や位相平面プロットが生成されます。`animate.py` がある場合はアニメーション動画も生成されます。
-
-### 5.2 MATLAB による可視化
-
-`.m` スクリプトを含むモデルでは、MATLAB 上で以下を実行できます。
-
-```matlab
-createFigure       % 静止画の生成
-createAnimation    % アニメーションの生成
-gui                % GUI による対話的な確認（モデル2 のみ）
-```
 
 ---
 
@@ -159,7 +146,6 @@ gui                % GUI による対話的な確認（モデル2 のみ）
 
 ### モデル2（`2_PassiveWalking_Non_Semicircular`）
 
-- `gui.m` で初期条件を対話的に変更できます（MATLAB のみ）
 - `null` ファイルは旧バージョンの名残です（無視してください）
 
 ### モデル3（`3_PassiveWalking_Semicircular`）
@@ -178,7 +164,6 @@ gui                % GUI による対話的な確認（モデル2 のみ）
 - 制御パラメータ（KP, KD, T1, T2）は `parameter.hpp` で調整できます
 - 両脚支持期（DLS）と単脚支持期（SLS）の切り替えが歩容を決めます
 - `input.csv` には制御トルクの時系列が記録されます
-- MAT形式の結果は `data/correct_result.mat` に書かれます
 
 ---
 

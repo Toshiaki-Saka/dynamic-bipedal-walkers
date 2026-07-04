@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 visualize.py  –  Rimless-wheel visualization & animation
-Reproduces createFigure.m / createAnimation.m behaviour in Python.
+Generates the static figure and animation from the simulation results.
 
 State columns in result.csv:
   0=x, 1=z, 2=th, 3=dx, 4=dz, 5=dth

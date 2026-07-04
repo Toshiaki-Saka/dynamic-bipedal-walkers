@@ -76,7 +76,7 @@ N_<モデル名>/
 ├── dynamics.hpp            # 慣性行列、バイアス項、ODE 右辺
 ├── change.hpp              # 衝突方程式、脚の入れ替え
 ├── main.cpp                # メインループ、CSV 出力
-├── visualize.py または .m  # 可視化
+├── visualize.py            # 可視化
 └── README.md               # モデルの簡単な説明
 ```
 
