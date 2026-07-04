@@ -4,6 +4,11 @@ project(sc_walker CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+# Eigen3 はヘッダオンリーで配布 DLL を持たないため、vcpkg のポストビルドで
+# 走る applocal.ps1 (依存 DLL コピー) は不要。有効なままだと空処理が
+# "指定されたパスが見つかりません" (exit 3) で失敗するため無効化する。
+set(VCPKG_APPLOCAL_DEPS OFF)
+
 # ── Eigen3 ─────────────────────────────────────────────────────────────
 # Eigen3 is a header-only linear-algebra library.
 #
