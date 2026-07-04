@@ -17,8 +17,8 @@ python3 animate.py
 ## 主要ファイル
 
 - `parameter.hpp` — 物理パラメータ、状態定義（摩擦係数 μ₀、半円足半径 R を含む）
-- `get_M.hpp` — 4×4 慣性行列 M(q)（半円足対応）
-- `get_h.hpp` — 非線形項 h(q, q̇)
+- `get_M.hpp` — 4×4 慣性行列 $M(q)$（半円足対応）
+- `get_h.hpp` — 非線形項 $h(q, \dot{q})$
 - `get_N.hpp` — 拘束ヤコビ行列と摩擦項
 - `dynamics.hpp` — 立脚相の ODE 右辺、衝突検知
 - `change.hpp` — 衝突方程式（滑り対応）
