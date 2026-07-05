@@ -49,14 +49,32 @@ JAIST 浅野文彦研究室における2脚歩行ロボット研究の動力学�
 
 ### ビルドと実行
 
+**Windows (PowerShell)** — 各モデルディレクトリの `build_and_run.ps1` が、ビルド → シミュレーション実行 → （任意で）可視化までを一括で行います。
+
+```powershell
+cd 1_Rimless                 # 任意のモデルディレクトリへ
+.\build_and_run.ps1          # ビルドしてシミュレーションを実行
+.\build_and_run.ps1 -Analyze # さらに analyze.py でグラフ表示・アニメーション
+```
+
+| オプション | 説明 |
+|---|---|
+| `-Analyze` | 実行後に `analyze.py` を起動して結果を可視化する |
+| `-Config Debug` | Debug 構成でビルドする（既定は `Release`） |
+| `-Clean` | `build/` を削除してからビルドする |
+| `-NoBuild` | ビルドを省略し、既存の実行ファイルをそのまま実行する |
+
+**Linux / macOS ほか (CMake 直接)**
+
 ```bash
 cd 1_Rimless                            # 任意のモデルディレクトリへ
 cmake -S . -B build
 cmake --build build
 ./build/<実行ファイル名>                  # 例: ./build/rimless_wheel
+python3 analyze.py                       # 結果の可視化（任意）
 ```
 
-実行すると、歩行のシミュレーション結果が CSV 形式（`result.csv` など）で出力されます。可視化は各モデルディレクトリ内の `visualize.py` で行えます。
+実行すると、歩行のシミュレーション結果が CSV 形式（`result.csv` など）で出力されます。可視化は各モデルディレクトリ内の `analyze.py`（全モデル共通）で行えます。
 
 詳細は [`docs/ja/build_and_run.md`](docs/ja/build_and_run.md) を参照してください。
 

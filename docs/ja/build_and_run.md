@@ -48,12 +48,22 @@ cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=C:/path/to/vcpkg/scripts/buildsystems
 cmake --build build --config Release
 ```
 
-各プロジェクトには `build.ps1` および `run.ps1` という PowerShell ヘルパーが用意されており、`-VcpkgRoot` または環境変数 `VCPKG_ROOT` を指定して使えます。
+各プロジェクトには `build_and_run.ps1` という PowerShell ヘルパーが用意されており、ビルド → シミュレーション実行 →（任意で）可視化までを一括で行います。vcpkg ツールチェーンは環境変数 `VCPKG_ROOT` などから自動検出されます（`-Toolchain` で明示指定も可）。
 
 ```powershell
-.\build.ps1 -VcpkgRoot C:\path\to\vcpkg   # ビルド（VCPKG_ROOT 設定済みなら引数省略可）
-.\run.ps1                                  # ビルド済み実行ファイルの実行
+.\build_and_run.ps1            # ビルドしてシミュレーションを実行
+.\build_and_run.ps1 -Analyze   # さらに analyze.py で可視化
+.\build_and_run.ps1 -Config Debug -Clean   # クリーンな Debug ビルド
+.\build_and_run.ps1 -NoBuild -Analyze       # ビルド省略、実行 + 可視化
 ```
+
+| オプション | 説明 |
+|---|---|
+| `-Analyze` | 実行後に `analyze.py` を起動して結果を可視化する |
+| `-Config` | ビルド構成（`Release`（既定） / `Debug`） |
+| `-Clean` | `build/` を削除してからビルドする |
+| `-NoBuild` | ビルドを省略し、既存の実行ファイルをそのまま実行する |
+| `-Toolchain` | vcpkg の toolchain ファイルパスを明示指定する |
 
 ### 手動インストール
 
@@ -126,13 +136,15 @@ cmake --build build
 
 ## 5. 可視化
 
-各モデルディレクトリには `visualize.py` または `animate.py` が含まれています。
+各モデルディレクトリには可視化スクリプト `analyze.py`（全モデル共通の名称）が含まれています。
 
 ```bash
-python3 visualize.py
+python3 analyze.py
 ```
 
-これにより、`result.csv` を読み込んで歩行軌跡や位相平面プロットが生成されます。`animate.py` がある場合はアニメーション動画も生成されます。
+これにより、`result.csv`（モデル4は `data/output_cpp.csv`）を読み込んで歩行軌跡や位相平面プロット、歩行アニメーションが生成されます。Windows では `build_and_run.ps1 -Analyze` を使えばシミュレーション実行に続けて自動で起動されます。
+
+> モデル4にはこのほか補助的な `compare.py`（状態変数の時系列・位相平面プロットと基本統計を PNG 保存）も含まれています。
 
 ---
 

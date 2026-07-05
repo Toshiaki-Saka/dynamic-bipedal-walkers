@@ -256,7 +256,7 @@ cmake --build build
 ### 7.3 可視化
 
 ```bash
-python3 visualize.py
+python3 analyze.py
 ```
 
 を実行すると、`result.csv` を読み込んで歩行軌跡と動画が生成されます。

@@ -7,11 +7,19 @@
 
 ## クイックスタート
 
+Windows (PowerShell):
+
+```powershell
+.\build_and_run.ps1 -Analyze   # ビルド → 実行 → analyze.py で可視化
+```
+
+Linux / macOS ほか:
+
 ```bash
 cmake -S . -B build
 cmake --build build
 ./build/walking_robot
-python3 animate_robot.py
+python3 analyze.py
 ```
 
 ## 主要ファイル
@@ -24,7 +32,8 @@ python3 animate_robot.py
 - `dynamics.hpp` — 立脚相の ODE 右辺、3相制御の切り替え
 - `change_DLS.hpp` — 衝突方程式と状態遷移判定（DLS/SLS）
 - `main.cpp` — メインループ
-- `animate_robot.py` — 可視化
+- `analyze.py` — 可視化（グラフ表示・アニメーション）
+- `build_and_run.ps1` — ビルド＋実行＋可視化をまとめた PowerShell スクリプト
 
 ## 出力ファイル
 

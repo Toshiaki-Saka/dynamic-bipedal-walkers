@@ -1,5 +1,5 @@
 """
-animate_robot.py
+analyze.py
 Reads result.csv / lambda.csv / input.csv produced by the C++ simulation and
 displays:
   - 8 static graph figures

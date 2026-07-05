@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-visualize.py  –  Rimless-wheel visualization & animation
+analyze.py  –  Rimless-wheel visualization & animation
 Generates the static figure and animation from the simulation results.
 
 State columns in result.csv:

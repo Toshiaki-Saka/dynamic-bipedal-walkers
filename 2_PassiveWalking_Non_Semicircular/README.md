@@ -7,11 +7,19 @@
 
 ## クイックスタート
 
+Windows (PowerShell):
+
+```powershell
+.\build_and_run.ps1 -Analyze   # ビルド → 実行 → analyze.py で可視化
+```
+
+Linux / macOS ほか:
+
 ```bash
 cmake -S . -B build
 cmake --build build
 ./build/passive_walker
-python3 visualize.py
+python3 analyze.py
 ```
 
 ## 主要ファイル
@@ -23,7 +31,8 @@ python3 visualize.py
 - `dynamics.hpp` — 立脚相の ODE 右辺、衝突検知
 - `change.hpp` — 衝突方程式と脚の入れ替え
 - `main.cpp` — メインループ
-- `visualize.py` — 可視化
+- `analyze.py` — 可視化（グラフ表示・アニメーション）
+- `build_and_run.ps1` — ビルド＋実行＋可視化をまとめた PowerShell スクリプト
 
 ## 出力ファイル
 

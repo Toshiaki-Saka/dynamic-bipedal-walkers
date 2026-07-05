@@ -7,11 +7,22 @@
 
 ## クイックスタート
 
+Windows (PowerShell):
+
+```powershell
+.\build_and_run.ps1 -Analyze   # ビルド → 実行 → analyze.py で可視化
+```
+
+Linux / macOS ほか:
+
 ```bash
 cmake -S . -B build
 cmake --build build
-./build/dva_semicircular
+cd build && ./dva_semicircular && cd ..   # 実行ファイルは data/ を cwd 基準で書き出すため build/ から実行
+python3 analyze.py                         # data/output_cpp.csv を可視化
 ```
+
+> 本モデルの結果は `data/output_cpp.csv` に出力されます。`analyze.py` は歩行アニメーション、補助的な `compare.py` は状態変数の時系列・位相平面プロットと基本統計（PNG 保存）を行います。
 
 ## ディレクトリ構成
 
@@ -21,6 +32,9 @@ cmake --build build
 - `src/dynamics.cpp` / `dynamics.hpp` — 動力学（慣性行列・バイアス項・バネダンパ項・衝突処理）
 - `src/ode45.cpp` / `ode45.hpp` — Dormand-Prince RK45 適応ステップ積分器
 - `src/main.cpp` — メインループ
+- `analyze.py` — 可視化（歩行アニメーション）
+- `compare.py` — 補助的な解析（時系列・位相平面プロット、基本統計の PNG 保存）
+- `build_and_run.ps1` — ビルド＋実行＋可視化をまとめた PowerShell スクリプト
 
 ## 注目すべき点
 

@@ -5,9 +5,9 @@ DVA 半円足歩行ロボット アニメーション
 =====================================
 
 使い方（プロジェクトルートから）:
-    python animate.py                          # output.csv で表示
-    python animate.py --fps 60 --save walk.gif # GIF 保存
-    python animate.py --save walk.mp4          # MP4 保存 (ffmpeg 要)
+    python analyze.py                          # output.csv で表示
+    python analyze.py --fps 60 --save walk.gif # GIF 保存
+    python analyze.py --save walk.mp4          # MP4 保存 (ffmpeg 要)
 
 CSV 列マッピング (MATLAB state vector に対応):
     time

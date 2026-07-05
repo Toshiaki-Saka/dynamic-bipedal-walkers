@@ -1,5 +1,5 @@
 """
-animate.py — Passive Walking: グラフ表示 & 斜面アニメーション
+analyze.py — Passive Walking: グラフ表示 & 斜面アニメーション
 
 result.csv を読み込み:
   1. 状態変数 8 本の時系列グラフ

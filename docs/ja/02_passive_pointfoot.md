@@ -288,7 +288,7 @@ cmake --build build
 可視化:
 
 ```bash
-python3 visualize.py
+python3 analyze.py
 ```
 
 ---

@@ -303,7 +303,7 @@ cmake --build build
 可視化:
 
 ```bash
-python3 animate_robot.py
+python3 analyze.py
 ```
 
 ---

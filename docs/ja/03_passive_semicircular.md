@@ -316,7 +316,7 @@ cmake --build build
 可視化:
 
 ```bash
-python3 animate.py
+python3 analyze.py
 ```
 
 ---
