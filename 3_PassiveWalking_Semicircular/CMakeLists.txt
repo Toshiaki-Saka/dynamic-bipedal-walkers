@@ -20,12 +20,18 @@ set(VCPKG_APPLOCAL_DEPS OFF)
 find_package(Eigen3 3.4 REQUIRED NO_MODULE)
 message(STATUS "Eigen3 found: ${Eigen3_VERSION}")
 
-# ── Build target ───────────────────────────────────────────────────────
+# ── Build targets ──────────────────────────────────────────────────────
 add_executable(sc_walker main.cpp)
 target_link_libraries(sc_walker PRIVATE Eigen3::Eigen)
 
+# Impulse sign analysis sweep (§4.3): emits impulse_sweep.csv for impulse_analysis.py
+add_executable(impulse_sweep impulse_sweep.cpp)
+target_link_libraries(impulse_sweep PRIVATE Eigen3::Eigen)
+
 if(MSVC)
-    target_compile_options(sc_walker PRIVATE /O2 /W3 /utf-8)
+    target_compile_options(sc_walker    PRIVATE /O2 /W3 /utf-8)
+    target_compile_options(impulse_sweep PRIVATE /O2 /W3 /utf-8)
 else()
-    target_compile_options(sc_walker PRIVATE -O2 -Wall -Wextra)
+    target_compile_options(sc_walker    PRIVATE -O2 -Wall -Wextra)
+    target_compile_options(impulse_sweep PRIVATE -O2 -Wall -Wextra)
 endif()

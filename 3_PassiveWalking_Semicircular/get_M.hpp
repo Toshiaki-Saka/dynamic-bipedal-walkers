@@ -10,7 +10,11 @@
 
 namespace sc {
 
-inline Eigen::Matrix4d get_M(const State& q)
+// ── Parameterised inertia matrix (single source of the formula) ───────────
+// Runtime masses/CoM offsets so analysis tools (e.g. impulse_sweep.cpp) can sweep
+// beta = a/L and gamma = mh/m without recompiling. Leg length L stays the global
+// constant. (R does not enter M — it only affects the contact Jacobian.)
+inline Eigen::Matrix4d get_M(const State& q, double a, double b, double mh, double m)
 {
     using std::cos, std::sin;
     const double th1 = q(2), th2 = q(3);
@@ -34,6 +38,11 @@ inline Eigen::Matrix4d get_M(const State& q)
             M(i,j) = M(j,i);
 
     return M;
+}
+
+inline Eigen::Matrix4d get_M(const State& q)
+{
+    return get_M(q, a, b, mh, m);
 }
 
 } // namespace sc
