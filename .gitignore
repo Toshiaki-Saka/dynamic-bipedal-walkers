@@ -96,3 +96,6 @@ data.zip
 # Claude Code 作業指示書・用途不明の作業画像など
 claude_code_instructions.md
 タイトルなし.png
+
+# Impulse / stability analysis outputs regenerated in model dirs (committed copies in docs/figures/)
+[1-9]_*/stability_*.png
