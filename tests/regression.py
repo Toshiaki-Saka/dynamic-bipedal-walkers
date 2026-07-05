@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""
+regression.py — build-agnostic regression check for all five walker models.
+
+For each model it runs the (already-built) simulation executable and compares
+robust *limit-cycle invariants* against recorded golden values:
+
+  * for every oscillatory state coordinate, the mean and the amplitude
+    (max - min) over the last 20 % of the trajectory. These are attractor
+    properties of the periodic gait — phase-independent and therefore stable
+    across compilers/platforms (unlike a raw final-state snapshot or the exact
+    output-row count, which adaptive stepping makes non-reproducible).
+    Position coordinates that drift (x, z on a slope) are auto-detected and
+    excluded.
+  * the converged step period (models that emit period.csv).
+
+Usage:
+  python tests/regression.py            # run + compare against tests/golden.json
+  python tests/regression.py --update   # run + (re)write tests/golden.json
+
+Exit code is non-zero if any model is missing its executable or fails a check.
+Requires: numpy, pandas. Models must be built first (cmake --build).
+"""
+
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parent.parent
+GOLDEN = Path(__file__).resolve().parent / "golden.json"
+
+# Per-model config. cwd == "build" means run from build/ (model 4 writes ../data/).
+MODELS = [
+    dict(key="1_rimless",      dir="1_Rimless",                         exe="rimless_wheel",   cwd="dir",   csv="result.csv",             period=None),
+    dict(key="2_pointfoot",    dir="2_PassiveWalking_Non_Semicircular", exe="passive_walker",  cwd="dir",   csv="result.csv",             period="period.csv"),
+    dict(key="3_semicircular", dir="3_PassiveWalking_Semicircular",     exe="sc_walker",       cwd="dir",   csv="result.csv",             period="period.csv"),
+    dict(key="4_dva",          dir="4_Underactuated_DVA",               exe="dva_semicircular",cwd="build", csv="../data/output_cpp.csv", period=None),
+    dict(key="5_knee",         dir="5_Underactuated_Knee",              exe="walking_robot",   cwd="dir",   csv="result.csv",             period=None),
+]
+
+TAIL_FRAC = 0.20     # fraction of the trajectory (from the end) used for invariants
+RTOL      = 0.03     # relative tolerance (generous enough for cross-platform FP)
+ATOL      = 2e-3     # absolute tolerance (dominates for near-zero means)
+MIN_ROWS  = 100      # smoke threshold: the run must produce a real trajectory
+
+
+def find_exe(model):
+    base = ROOT / model["dir"] / "build"
+    for sub in ("Release", "Debug", ""):
+        for name in (model["exe"] + ".exe", model["exe"]):
+            p = (base / sub / name) if sub else (base / name)
+            if p.exists():
+                return p
+    return None
+
+
+def run_model(model):
+    exe = find_exe(model)
+    if exe is None:
+        raise FileNotFoundError(
+            f"{model['key']}: executable not found under {model['dir']}/build "
+            f"— build it first (cmake -S {model['dir']} -B {model['dir']}/build && "
+            f"cmake --build {model['dir']}/build --config Release)")
+    cwd = ROOT / model["dir"] / ("build" if model["cwd"] == "build" else "")
+    out = (cwd / model["csv"]).resolve()
+    out.parent.mkdir(parents=True, exist_ok=True)   # model 4 needs ../data/
+    subprocess.run([str(exe)], cwd=str(cwd), check=True,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return out
+
+
+def invariants(csv_path):
+    """Limit-cycle invariants over the last TAIL_FRAC of the trajectory.
+
+    Each coordinate is linearly detrended against time, giving two attractor
+    properties that are phase-independent and drift-tolerant (so they work for
+    both oscillating angles and steadily-advancing positions like x):
+      * slope  — the mean drift rate d<coord>/dt (walking speed for x, ~0 for angles)
+      * amp    — the peak-to-peak amplitude of the detrended oscillation
+    """
+    df = pd.read_csv(csv_path)
+    state_cols = [c for c in df.columns if c != "time"]
+    n = len(df)
+    tail = df.iloc[int(n * (1.0 - TAIL_FRAC)):]
+    t = tail["time"].to_numpy(dtype=float)
+    cols = {}
+    for c in state_cols:
+        y = tail[c].to_numpy(dtype=float)
+        slope, intercept = np.polyfit(t, y, 1)
+        resid = y - (slope * t + intercept)
+        amp = float(np.max(resid) - np.min(resid))
+        span = abs(float(slope) * (t[-1] - t[0]))
+        if amp < 1e-6 and span < 1e-6:
+            continue                       # constant coordinate → uninformative
+        cols[c] = {"slope": float(slope), "amp": amp}
+    return {"rows": n, "cols": cols}
+
+
+def period_invariant(model):
+    if not model["period"]:
+        return None
+    df = pd.read_csv(ROOT / model["dir"] / model["period"])
+    per = df["period"].to_numpy(dtype=float)
+    return float(np.mean(per[-3:]))
+
+
+def measure(model):
+    out = run_model(model)
+    inv = invariants(out)
+    p = period_invariant(model)
+    if p is not None:
+        inv["period"] = p
+    return inv
+
+
+def close(a, b):
+    return bool(np.isclose(a, b, rtol=RTOL, atol=ATOL))
+
+
+def compare(key, cur, gold):
+    fails = []
+    if cur["rows"] < MIN_ROWS:
+        fails.append(f"produced only {cur['rows']} rows (< {MIN_ROWS}); run looks broken")
+    if "period" in gold:
+        if "period" not in cur:
+            fails.append("period missing")
+        elif not close(cur["period"], gold["period"]):
+            fails.append(f"period {cur['period']:.6f} vs golden {gold['period']:.6f}")
+    for c, g in gold["cols"].items():
+        if c not in cur["cols"]:
+            fails.append(f"col {c}: no longer present/informative")
+            continue
+        for stat in ("slope", "amp"):
+            if not close(cur["cols"][c][stat], g[stat]):
+                fails.append(f"col {c} {stat}: {cur['cols'][c][stat]:.6g} vs golden {g[stat]:.6g}")
+    return fails
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--update", action="store_true", help="record current results as golden")
+    args = ap.parse_args()
+
+    if args.update:
+        golden = {}
+        for m in MODELS:
+            print(f"[{m['key']}] running ...", flush=True)
+            golden[m["key"]] = measure(m)
+        GOLDEN.write_text(json.dumps(golden, indent=2))
+        print(f"\nWrote {GOLDEN} ({len(golden)} models).")
+        return 0
+
+    if not GOLDEN.exists():
+        print(f"golden file {GOLDEN} not found — run with --update first", file=sys.stderr)
+        return 2
+
+    golden = json.loads(GOLDEN.read_text())
+    all_ok = True
+    for m in MODELS:
+        key = m["key"]
+        try:
+            cur = measure(m)
+        except Exception as e:                       # missing exe, run error, etc.
+            print(f"FAIL {key}: {e}")
+            all_ok = False
+            continue
+        if key not in golden:
+            print(f"WARN {key}: no golden entry (run --update)")
+            continue
+        fails = compare(key, cur, golden[key])
+        if fails:
+            all_ok = False
+            print(f"FAIL {key}:")
+            for f in fails:
+                print(f"      - {f}")
+        else:
+            nc = len(golden[key]["cols"])
+            extra = f", period={cur['period']:.5f}" if "period" in cur else ""
+            print(f"PASS {key}  ({nc} coords, {cur['rows']} rows{extra})")
+
+    print()
+    print("RESULT:", "all models passed" if all_ok else "FAILURES above")
+    return 0 if all_ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
