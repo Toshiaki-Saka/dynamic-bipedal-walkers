@@ -1,3 +1,5 @@
+[English](README.en.md) | **日本語**
+
 # dynamic-bipedal-walkers
 
 **2脚歩行ロボットの動力学シミュレーション — 受動歩行から劣駆動制御まで**
