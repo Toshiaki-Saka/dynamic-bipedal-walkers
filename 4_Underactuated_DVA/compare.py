@@ -2,18 +2,18 @@
 # -*- coding: utf-8 -*-
 
 """
-C++ シミュレーション結果 解析・プロットスクリプト
+Analysis / plotting script for the C++ simulation results
 
-【実行方法（プロジェクトルートから）】
+[How to run (from the project root)]
     python .\compare.py
 
-【入力】
-    data/output.csv       — C++シミュレーション結果
+[Input]
+    data/output.csv       — C++ simulation results
 
-【出力】
-    data/compare.png      — 各状態変数の時系列プロット
-    data/phase_plane.png  — 位相平面 (Th1, dTh1)
-    コンソールに基本統計を表示
+[Output]
+    data/compare.png      — time-series plots of each state variable
+    data/phase_plane.png  — phase plane (Th1, dTh1)
+    Basic statistics printed to the console
 """
 
 from pathlib import Path
@@ -23,7 +23,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-# ── 列名定義 ─────────────────────────────────────────────────────────────────
+# ── Column name definitions ──────────────────────────────────────────────────
 COL = {
     "Th1":  "result_03",
     "Th2":  "result_04",
@@ -48,14 +48,14 @@ def main():
     df = load(csv_path)
     print(f"C++ rows : {len(df):,}   t=[{df.time.min():.4f}, {df.time.max():.4f}]")
 
-    print("\n=== 基本統計 ===")
-    print(f"{'変数':>8}  {'最小':>12}  {'最大':>12}  {'最終値':>12}")
+    print("\n=== Basic statistics ===")
+    print(f"{'var':>8}  {'min':>12}  {'max':>12}  {'final':>12}")
     print("-" * 54)
     for label, col in COL.items():
         v = df[col].values
         print(f"{label:>8}  {v.min():12.4f}  {v.max():12.4f}  {v[-1]:12.4f}")
 
-    # ── プロット ──────────────────────────────────────────────────────────────
+    # ── Plots ─────────────────────────────────────────────────────────────────
     fig, axes = plt.subplots(3, 2, figsize=(14, 12))
     fig.suptitle("C++ Simulation — Passive Compass Walker (Semicircular Feet)")
 
@@ -77,9 +77,9 @@ def main():
     plt.tight_layout()
     out_path = script_dir / "data" / "compare.png"
     fig.savefig(out_path, dpi=120)
-    print(f"\nプロット保存: {out_path}")
+    print(f"\nPlot saved: {out_path}")
 
-    # ── 位相平面 (Th1, dTh1) ──────────────────────────────────────────────────
+    # ── Phase plane (Th1, dTh1) ────────────────────────────────────────────────
     fig2, ax2 = plt.subplots(figsize=(7, 6))
     ax2.plot(df[COL["Th1"]], df[COL["dTh1"]], "r-", lw=0.8)
     ax2.set_xlabel("Th1 [rad]")
@@ -88,7 +88,7 @@ def main():
     ax2.grid(True, alpha=0.3)
     out_phase = script_dir / "data" / "phase_plane.png"
     fig2.savefig(out_phase, dpi=120)
-    print(f"位相平面保存: {out_phase}")
+    print(f"Phase plane saved: {out_phase}")
 
 if __name__ == "__main__":
     main()

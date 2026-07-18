@@ -1,30 +1,30 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-DVA 半円足歩行ロボット アニメーション
-=====================================
+DVA semicircular-foot walking robot animation
+=============================================
 
-使い方（プロジェクトルートから）:
-    python analyze.py                          # output.csv で表示
-    python analyze.py --fps 60 --save walk.gif # GIF 保存
-    python analyze.py --save walk.mp4          # MP4 保存 (ffmpeg 要)
+Usage (from the project root):
+    python analyze.py                          # display using output.csv
+    python analyze.py --fps 60 --save walk.gif # save as GIF
+    python analyze.py --save walk.mp4          # save as MP4 (requires ffmpeg)
 
-CSV 列マッピング (MATLAB state vector に対応):
+CSV column mapping (corresponds to the MATLAB state vector):
     time
-    result_01 = X   : スタンス足の半円中心 x
-    result_02 = Z   : スタンス足の半円中心 z  (≈ 0)
-    result_03 = Th1 : スタンス脚の傾き角 [rad]
-    result_04 = Th2 : スウィング脚の傾き角 [rad]
-    result_05 = Lw1 : スタンス脚 DVA 変位 [m]
-    result_06 = Lw2 : スウィング脚 DVA 変位 [m]
-    result_07..12   : 速度 (アニメーションでは未使用)
+    result_01 = X   : x of the stance-foot semicircle center
+    result_02 = Z   : z of the stance-foot semicircle center  (≈ 0)
+    result_03 = Th1 : stance-leg angle [rad]
+    result_04 = Th2 : swing-leg angle [rad]
+    result_05 = Lw1 : stance-leg DVA displacement [m]
+    result_06 = Lw2 : swing-leg DVA displacement [m]
+    result_07..12   : velocities (unused in the animation)
 
-幾何学:
-    スタンス足底  = (X - R·sin(Th1),   Z - R·cos(Th1))
-    腰            = (X + (L-R)·sin(Th1), Z + (L-R)·cos(Th1))
-    スウィング足首中心 = 腰 - (L-R)·(sin(Th2), cos(Th2))
-    DVA 質量1     = スタンス足首 + (a-R+Lw1)·(sin(Th1), cos(Th1))
-    DVA 質量2     = 腰 - (b-Lw2)·(sin(Th2), cos(Th2))
+Geometry:
+    stance foot sole   = (X - R·sin(Th1),   Z - R·cos(Th1))
+    hip                = (X + (L-R)·sin(Th1), Z + (L-R)·cos(Th1))
+    swing ankle center = hip - (L-R)·(sin(Th2), cos(Th2))
+    DVA mass 1         = stance ankle + (a-R+Lw1)·(sin(Th1), cos(Th1))
+    DVA mass 2         = hip - (b-Lw2)·(sin(Th2), cos(Th2))
 """
 
 import argparse
@@ -36,21 +36,21 @@ import matplotlib
 import matplotlib.pyplot as plt
 import matplotlib.animation as animation
 
-# ── 物理パラメータ (parameter.hpp と同一) ──────────────────────────
+# ── Physical parameters (identical to parameter.hpp) ───────────────
 L = 1.0
 R = 0.178
 a = 0.5
 b = L - a   # 0.5
 
-N_ARC = 80  # 半円を近似する点数
+N_ARC = 80  # number of points approximating the semicircle
 
 
 # ─────────────────────────────────────────────────────────────────
-# ジオメトリ計算
+# Geometry computation
 # ─────────────────────────────────────────────────────────────────
 
 def foot_arc_xy(cx: float, cy: float, theta_leg: float):
-    """ローリング足の下半円弧 (X, Y 配列を返す)。"""
+    """Lower semicircular arc of the rolling foot (returns X, Y arrays)."""
     t = np.linspace(np.pi - theta_leg, 2.0 * np.pi - theta_leg, N_ARC)
     return cx + R * np.cos(t), cy + R * np.sin(t)
 
@@ -63,29 +63,29 @@ def compute_frame(row: pd.Series) -> dict:
     Lw1 = float(row["result_05"])
     Lw2 = float(row["result_06"])
 
-    # 腰
+    # Hip
     xh = X + (L - R) * np.sin(Th1)
     zh = Z + (L - R) * np.cos(Th1)
 
-    # スタンス足底 (脚の描画エンドポイント)
+    # Stance foot sole (leg drawing endpoint)
     xf1 = X - R * np.sin(Th1)
     zf1 = Z - R * np.cos(Th1)
 
-    # スウィング足首中心
+    # Swing ankle center
     xc2 = xh - (L - R) * np.sin(Th2)
     zc2 = zh - (L - R) * np.cos(Th2)
 
-    # スウィング足底
+    # Swing foot sole
     xf2 = xc2 - R * np.sin(Th2)
     zf2 = zc2 - R * np.cos(Th2)
 
-    # DVA 質量位置
+    # DVA mass positions
     xw1 = X  + (a - R + Lw1) * np.sin(Th1)
     zw1 = Z  + (a - R + Lw1) * np.cos(Th1)
     xw2 = xh - (b - Lw2)     * np.sin(Th2)
     zw2 = zh - (b - Lw2)     * np.cos(Th2)
 
-    # 足弧
+    # Foot arcs
     ax1, az1 = foot_arc_xy(X,   Z,   Th1)
     ax2, az2 = foot_arc_xy(xc2, zc2, Th2)
 
@@ -101,15 +101,15 @@ def compute_frame(row: pd.Series) -> dict:
 
 
 # ─────────────────────────────────────────────────────────────────
-# アニメーション構築
+# Animation construction
 # ─────────────────────────────────────────────────────────────────
 
 def build_animation(df: pd.DataFrame, fps: int = 30):
-    # 地面の高さ (最初のフレームのスタンス足底)
+    # Ground height (stance foot sole in the first frame)
     row0      = df.iloc[0]
     ground_z  = float(row0["result_02"]) - R * np.cos(float(row0["result_03"]))
 
-    # 実時間 fps でサブサンプリング
+    # Sub-sample at real-time fps
     frame_dt    = 1.0 / fps
     frame_times = np.arange(df["time"].iloc[0], df["time"].iloc[-1], frame_dt)
     indices     = np.searchsorted(df["time"].values, frame_times)
@@ -135,21 +135,21 @@ def build_animation(df: pd.DataFrame, fps: int = 30):
     ax.set_ylabel("z [m]", color="#8b949e")
     ax.set_title("DVA Semicircular-Feet Walker", color="#e6edf3", fontsize=13)
 
-    # 地面
+    # Ground
     ground_line, = ax.plot([], [], color="#58a6ff", lw=2, zorder=1)
 
-    # 脚 (赤=スタンス, 青=スウィング)
+    # Legs (red = stance, blue = swing)
     leg1, = ax.plot([], [], color="#ff7b72", lw=3.5, solid_capstyle="round", zorder=4)
     leg2, = ax.plot([], [], color="#79c0ff", lw=2.5, solid_capstyle="round", zorder=4)
 
-    # 半円足弧
+    # Semicircular foot arcs
     foot1, = ax.plot([], [], color="#ff7b72", lw=2.5, zorder=3)
     foot2, = ax.plot([], [], color="#79c0ff", lw=2.0, zorder=3)
 
-    # 腰 (黄色大丸)
+    # Hip (large yellow dot)
     hip_dot, = ax.plot([], [], "o", color="#ffa657", ms=14, zorder=6, label="hip")
 
-    # DVA 質量 (スタンス/スウィング)
+    # DVA masses (stance / swing)
     dva1, = ax.plot([], [], "o", color="#ff7b72", ms=9, zorder=5,
                     markeredgecolor="#e6edf3", markeredgewidth=0.8, label="DVA-stance")
     dva2, = ax.plot([], [], "o", color="#79c0ff", ms=9, zorder=5,
@@ -162,20 +162,20 @@ def build_animation(df: pd.DataFrame, fps: int = 30):
                         color="#e6edf3", fontsize=11, va="top",
                         fontfamily="monospace")
 
-    # ── 更新関数 ──────────────────────────────────────────────────
+    # ── Update function ───────────────────────────────────────────
     def update(i: int):
         row = frames_df.iloc[i]
         g   = compute_frame(row)
 
-        # カメラを腰に追従
+        # Keep the camera following the hip
         cx = g["xh"]
         ax.set_xlim(cx - 0.9, cx + 0.7)
 
         ground_line.set_data([cx - 1.8, cx + 1.8], [ground_z, ground_z])
 
-        # スタンス脚: 足底 → 腰
+        # Stance leg: sole → hip
         leg1.set_data([g["xf1"], g["xh"]], [g["zf1"], g["zh"]])
-        # スウィング脚: 足底 → 腰
+        # Swing leg: sole → hip
         leg2.set_data([g["xf2"], g["xh"]], [g["zf2"], g["zh"]])
 
         foot1.set_data(g["ax1"], g["az1"])
@@ -202,43 +202,43 @@ def build_animation(df: pd.DataFrame, fps: int = 30):
 
 
 # ─────────────────────────────────────────────────────────────────
-# エントリポイント
+# Entry point
 # ─────────────────────────────────────────────────────────────────
 
 def main():
-    parser = argparse.ArgumentParser(description="DVA 半円足歩行アニメーション")
+    parser = argparse.ArgumentParser(description="DVA semicircular-foot walking animation")
     parser.add_argument("--csv",  default="output_cpp.csv",
-                        help="data/ 以下の CSV ファイル名 (default: output.csv)")
+                        help="CSV file name under data/ (default: output.csv)")
     parser.add_argument("--fps",  type=int, default=30,
-                        help="アニメーションの FPS (default: 30)")
+                        help="animation FPS (default: 30)")
     parser.add_argument("--save", default=None,
-                        help="ファイルに保存 (例: walk.gif, walk.mp4)")
+                        help="save to a file (e.g. walk.gif, walk.mp4)")
     args = parser.parse_args()
 
     script_dir = Path(__file__).resolve().parent
     csv_path   = script_dir / "data" / args.csv
 
     if not csv_path.exists():
-        raise FileNotFoundError(f"CSV が見つかりません: {csv_path}")
+        raise FileNotFoundError(f"CSV not found: {csv_path}")
 
-    print(f"読み込み中: {csv_path}")
+    print(f"Loading: {csv_path}")
     df = pd.read_csv(csv_path)
-    print(f"  行数={len(df)},  時間={df['time'].iloc[0]:.3f}..{df['time'].iloc[-1]:.3f} s")
+    print(f"  rows={len(df)},  time={df['time'].iloc[0]:.3f}..{df['time'].iloc[-1]:.3f} s")
 
     fig, ani = build_animation(df, fps=args.fps)
 
     if args.save:
         save_path = script_dir / "data" / args.save
         suffix    = save_path.suffix.lower()
-        print(f"保存中: {save_path}")
+        print(f"Saving: {save_path}")
         if suffix == ".mp4":
             writer = animation.FFMpegWriter(fps=args.fps, bitrate=2000)
         elif suffix == ".gif":
             writer = animation.PillowWriter(fps=args.fps)
         else:
-            raise ValueError(f"未対応の拡張子: {suffix}  (.mp4 か .gif を指定してください)")
+            raise ValueError(f"Unsupported extension: {suffix}  (specify .mp4 or .gif)")
         ani.save(str(save_path), writer=writer)
-        print("保存完了。")
+        print("Saved.")
     else:
         plt.tight_layout()
         plt.show()

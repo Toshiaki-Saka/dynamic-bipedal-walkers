@@ -57,7 +57,7 @@ inline State dyn_DLS2(double t, State q, SimState& ss)
     auto dJv2 = dJ2(q);
 
     const auto Minv = M.inverse();
-    // 式テンプレートではなく具体的な行列型で宣言（後で再代入するため）
+    // Declare as a concrete matrix type rather than an expression template (reassigned later)
     Eigen::Matrix<double,2,2> Xi2 = Jv2 * Minv * Jv2.transpose();
     Eigen::Matrix<double,6,6> Y2  = Eigen::Matrix<double,6,6>::Identity() - Jv2.transpose()*Xi2.inverse()*Jv2*Minv;
 

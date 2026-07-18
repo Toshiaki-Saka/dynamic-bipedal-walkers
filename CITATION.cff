@@ -1,12 +1,13 @@
 cff-version: 1.2.0
-message: "本リポジトリを研究で利用される場合は、以下の引用情報に加えて、参照している原著論文も併せて引用してください。"
-title: "dynamic-bipedal-walkers: 2脚歩行ロボットの動力学シミュレーション"
+message: "If you use this repository in your research, please cite the following in addition to the original papers you reference."
+title: "dynamic-bipedal-walkers: dynamics simulations of bipedal walking robots"
 abstract: >-
-  JAIST 浅野文彦研究室における2脚歩行ロボット研究の動力学モデルを、
-  C++ で実装したシミュレーションコード集。リムレスホイールの受動歩行
-  から、滑り接触を伴う受動歩行、膝関節・動吸振器を持つ劣駆動2脚ロボ
-  ットまで、5つのモデルを収録。Eigen と Dormand-Prince RK45 による
-  高速シミュレーションとして整備した実装。
+  A collection of C++ simulation code implementing the bipedal-walking-robot
+  dynamics models studied in the Asano Laboratory at JAIST. It contains five
+  models, ranging from the passive walking of a rimless wheel, through passive
+  walking with slipping contact, to underactuated bipedal robots with a knee
+  joint or a dynamic vibration absorber. The implementation is built as fast
+  simulations using Eigen and Dormand-Prince RK45.
 type: software
 authors:
   - family-names: "Saka"

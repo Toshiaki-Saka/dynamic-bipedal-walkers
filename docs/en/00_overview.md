@@ -4,11 +4,8 @@ This repository implements, in C++, the bipedal-walking-robot dynamics models st
 the Asano Laboratory at JAIST. This document gives an overview of how the five included
 models fit into the research lineage, and what each one is for.
 
-The equations and implementation details of each model are documented (in Japanese) in
-[`01_rimless.md`](../ja/01_rimless.md) through [`05_underactuated_knee.md`](../ja/05_underactuated_knee.md).
-
-> This is an English overview. The full documentation set (fundamentals, per-model
-> theory, extending guide) is currently written in Japanese under [`docs/ja/`](../ja/).
+The equations and implementation details of each model are documented in
+[`01_rimless.md`](01_rimless.md) through [`05_underactuated_knee.md`](05_underactuated_knee.md).
 
 ---
 
@@ -116,17 +113,17 @@ All five models are formulated in the same common framework.
    the velocity with the **impact equation**, and swap the support and swing legs.
 7. Repeating the stance phase and the impact traces out a **limit-cycle gait**.
 
-Each model's document (starting from [`01_rimless.md`](../ja/01_rimless.md)) follows this
+Each model's document (starting from [`01_rimless.md`](01_rimless.md)) follows this
 framework, showing the derivation and its correspondence with the implementation files.
 
 ---
 
 ## What to read next
 
-- Multibody-dynamics fundamentals: [`fundamentals.md`](../ja/fundamentals.md) — Lagrange
-  equations, impact theory, etc.; recommended as prerequisite reading (Japanese).
-- Theory and implementation of each model: [`01_rimless.md`](../ja/01_rimless.md) –
-  [`05_underactuated_knee.md`](../ja/05_underactuated_knee.md) (Japanese).
-- Build and run details: [`build_and_run.md`](../ja/build_and_run.md) (Japanese).
-- Extending this code for research: [`extending.md`](../ja/extending.md) (Japanese).
-- Bibliography: [`references.md`](../ja/references.md).
+- Multibody-dynamics fundamentals: [`fundamentals.md`](fundamentals.md) — Lagrange
+  equations, impact theory, etc.; recommended as prerequisite reading.
+- Theory and implementation of each model: [`01_rimless.md`](01_rimless.md) –
+  [`05_underactuated_knee.md`](05_underactuated_knee.md).
+- Build and run details: [`build_and_run.md`](build_and_run.md).
+- Extending this code for research: [`extending.md`](extending.md).
+- Bibliography: [`references.md`](references.md).

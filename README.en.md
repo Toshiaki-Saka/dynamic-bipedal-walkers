@@ -43,13 +43,13 @@ gaits with fewer actuators than degrees of freedom. "Dynamic walking" is the neu
 umbrella term covering both passive and actuated cases.
 
 The theoretical background, derivations, and code correspondence of each model are
-documented under [`docs/ja/`](docs/ja/) (in Japanese).
+documented under [`docs/en/`](docs/en/).
 
 > **Verification**: All five models are built on both **Ubuntu and Windows** in GitHub
 > Actions, and each is run to check that its limit-cycle gait invariants match recorded
 > reference values via a regression test ([`tests/`](tests/)). Gait convergence is also
-> confirmed qualitatively with phase-plane and time-series plots (see the "結果の例"
-> sections under [`docs/ja/`](docs/ja/)).
+> confirmed qualitatively with phase-plane and time-series plots (see the "Example
+> results" sections under [`docs/en/`](docs/en/)).
 
 ---
 
@@ -97,7 +97,7 @@ python3 analyze.py                      # visualize the results (optional)
 Running a model writes the simulation results as CSV files (`result.csv`, etc.).
 Visualization is done with `analyze.py` (common to all models) in each model directory.
 
-See [`docs/ja/build_and_run.md`](docs/ja/build_and_run.md) for details.
+See [`docs/en/build_and_run.md`](docs/en/build_and_run.md) for details.
 
 ### Tests
 
@@ -111,22 +111,20 @@ See [`tests/README.md`](tests/README.md).
 
 ## Documentation
 
-The documentation is currently written in Japanese, under [`docs/ja/`](docs/ja/).
+The full English documentation is under [`docs/en/`](docs/en/) (Japanese: [`docs/ja/`](docs/ja/)).
 
 | File | Contents |
 |---|---|
-| [`docs/ja/00_overview.md`](docs/ja/00_overview.md) | Research lineage and where each model fits |
-| [`docs/ja/fundamentals.md`](docs/ja/fundamentals.md) | Multibody-dynamics fundamentals (Lagrange equations, impact theory, …) |
-| [`docs/ja/01_rimless.md`](docs/ja/01_rimless.md) | Theory and implementation of model 1 |
-| [`docs/ja/02_passive_pointfoot.md`](docs/ja/02_passive_pointfoot.md) | Theory and implementation of model 2 |
-| [`docs/ja/03_passive_semicircular.md`](docs/ja/03_passive_semicircular.md) | Theory and implementation of model 3 |
-| [`docs/ja/04_underactuated_dva.md`](docs/ja/04_underactuated_dva.md) | Theory and implementation of model 4 |
-| [`docs/ja/05_underactuated_knee.md`](docs/ja/05_underactuated_knee.md) | Theory and implementation of model 5 |
-| [`docs/ja/build_and_run.md`](docs/ja/build_and_run.md) | Build and run details |
-| [`docs/ja/extending.md`](docs/ja/extending.md) | Guide to extending this code for new research |
-| [`docs/ja/references.md`](docs/ja/references.md) | Bibliography |
-
-An English overview is available at [`docs/en/00_overview.md`](docs/en/00_overview.md).
+| [`docs/en/00_overview.md`](docs/en/00_overview.md) | Research lineage and where each model fits |
+| [`docs/en/fundamentals.md`](docs/en/fundamentals.md) | Multibody-dynamics fundamentals (Lagrange equations, impact theory, …) |
+| [`docs/en/01_rimless.md`](docs/en/01_rimless.md) | Theory and implementation of model 1 |
+| [`docs/en/02_passive_pointfoot.md`](docs/en/02_passive_pointfoot.md) | Theory and implementation of model 2 |
+| [`docs/en/03_passive_semicircular.md`](docs/en/03_passive_semicircular.md) | Theory and implementation of model 3 |
+| [`docs/en/04_underactuated_dva.md`](docs/en/04_underactuated_dva.md) | Theory and implementation of model 4 |
+| [`docs/en/05_underactuated_knee.md`](docs/en/05_underactuated_knee.md) | Theory and implementation of model 5 |
+| [`docs/en/build_and_run.md`](docs/en/build_and_run.md) | Build and run details |
+| [`docs/en/extending.md`](docs/en/extending.md) | Guide to extending this code for new research |
+| [`docs/en/references.md`](docs/en/references.md) | Bibliography |
 
 ---
 

@@ -1,3 +1,5 @@
+[English](README.en.md) | **日本語**
+
 # 2_PassiveWalking_Non_Semicircular — 点足コンパス型2脚ロボットの受動歩行
 
 下り斜面を重力だけで歩く、点足コンパス型2脚ロボットの受動歩行を C++ で実装したものです。

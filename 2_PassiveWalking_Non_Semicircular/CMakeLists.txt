@@ -4,9 +4,9 @@ project(passive_walker CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Eigen3 はヘッダオンリーで配布 DLL を持たないため、vcpkg のポストビルドで
-# 走る applocal.ps1 (依存 DLL コピー) は不要。有効なままだと空処理が
-# "指定されたパスが見つかりません" (exit 3) で失敗するため無効化する。
+# Eigen3 is header-only and ships no DLLs, so the applocal.ps1 (dependent-DLL copy)
+# that vcpkg runs as a post-build step is unnecessary. Left enabled, the empty
+# operation fails with "The system cannot find the path specified" (exit 3), so disable it.
 set(VCPKG_APPLOCAL_DEPS OFF)
 
 # ── Eigen3 ─────────────────────────────────────────────────────────────
