@@ -29,9 +29,9 @@ All of the bipedal walking robots covered in this repository are described withi
 
 The set of independent variables chosen to describe the state of a system is called the **generalized coordinates**. For a compass-like biped, a typical choice is
 
-$$
+```math
 q = \begin{bmatrix} x & z & \theta_1 & \theta_2 \end{bmatrix}^\top
-$$
+```
 
 Here $(x, z)$ is the position of the support-leg tip, $\theta_1$ is the absolute angle of the support leg, and $\theta_2$ is the absolute angle of the swing leg.
 
@@ -49,19 +49,19 @@ By expressing the Cartesian position of each mass (its center-of-mass coordinate
 
 As a fundamental law of physics, when a force $F$ acts on a body of mass $m$,
 
-$$
+```math
 F = ma = m\ddot{x}
-$$
+```
 
 holds (Newton's second law). Here $\ddot{x}$ is the acceleration (the second time derivative of position).
 
 ### Relationship Between Position, Velocity, and Acceleration
 
-$$
+```math
 \text{position} \ x(t)
 \xrightarrow{\text{differentiate}} \text{velocity} \ \dot{x}(t) = \frac{dx}{dt}
 \xrightarrow{\text{differentiate}} \text{acceleration} \ \ddot{x}(t) = \frac{d^2x}{dt^2}
-$$
+```
 
 Integrating acceleration over time yields velocity, and integrating velocity over time yields position.
 
@@ -75,9 +75,9 @@ Newton's equation can be used directly for the translational motion of a biped, 
 
 Using the Lagrangian $L = T - U$ (kinetic energy − potential energy), the Lagrange equation with respect to a generalized coordinate $q_i$ can be written as
 
-$$
+```math
 \frac{d}{dt}\frac{\partial L}{\partial \dot{q}_i} - \frac{\partial L}{\partial q_i} = \tau_i
-$$
+```
 
 where $\tau_i$ is the generalized force conjugate to the generalized coordinate $q_i$ (the component of joint torques or external forces).
 
@@ -130,15 +130,15 @@ Take the fixed end O as the origin, the $x$ axis pointing horizontally to the ri
 
 **Position of the point mass $m_1$ (tip $P_1$ of link 1)**:
 
-$$
+```math
 x_1 = l_1 \sin q_1, \qquad y_1 = -l_1 \cos q_1
-$$
+```
 
 **Position of the point mass $m_2$ (tip $P_2$ of link 2)**:
 
-$$
+```math
 x_2 = l_1 \sin q_1 + l_2 \sin q_2, \qquad y_2 = -l_1 \cos q_1 - l_2 \cos q_2
-$$
+```
 
 ---
 
@@ -148,55 +148,55 @@ Differentiate the positions with respect to time.
 
 **Velocity of the point mass $m_1$**:
 
-$$
+```math
 \dot{x}_1 = l_1 \dot{q}_1 \cos q_1, \qquad \dot{y}_1 = l_1 \dot{q}_1 \sin q_1
-$$
+```
 
 Square of the speed:
 
-$$
+```math
 v_1^2 = \dot{x}_1^2 + \dot{y}_1^2 = l_1^2 \dot{q}_1^2
-$$
+```
 
 **Velocity of the point mass $m_2$**:
 
-$$
+```math
 \dot{x}_2 = l_1 \dot{q}_1 \cos q_1 + l_2 \dot{q}_2 \cos q_2
-$$
+```
 
-$$
+```math
 \dot{y}_2 = l_1 \dot{q}_1 \sin q_1 + l_2 \dot{q}_2 \sin q_2
-$$
+```
 
 Square of the speed (using the addition formula $\cos A \cos B + \sin A \sin B = \cos(A - B)$):
 
-$$
+```math
 v_2^2 = \dot{x}_2^2 + \dot{y}_2^2
 = l_1^2 \dot{q}_1^2 + l_2^2 \dot{q}_2^2 + 2 l_1 l_2 \dot{q}_1 \dot{q}_2 \cos(q_1 - q_2)
-$$
+```
 
 ---
 
 #### 4.3.4 Step 3: Kinetic Energy $T$
 
-$$
+```math
 T = \frac{1}{2} m_1 v_1^2 + \frac{1}{2} m_2 v_2^2
-$$
+```
 
 Substituting each term and expanding:
 
-$$
+```math
 T = \frac{1}{2} m_1 l_1^2 \dot{q}_1^2
   + \frac{1}{2} m_2 \Bigl(l_1^2 \dot{q}_1^2 + l_2^2 \dot{q}_2^2 + 2 l_1 l_2 \dot{q}_1 \dot{q}_2 \cos(q_1 - q_2)\Bigr)
-$$
+```
 
 Rearranging:
 
-$$
+```math
 T = \frac{1}{2}(m_1 + m_2) l_1^2 \dot{q}_1^2
   + \frac{1}{2} m_2 l_2^2 \dot{q}_2^2
   + m_2 l_1 l_2 \dot{q}_1 \dot{q}_2 \cos(q_1 - q_2)
-$$
+```
 
 ---
 
@@ -204,113 +204,113 @@ $$
 
 Taking the fixed end O as the reference height:
 
-$$
+```math
 U = m_1 g y_1 + m_2 g y_2
   = -m_1 g l_1 \cos q_1 - m_2 g (l_1 \cos q_1 + l_2 \cos q_2)
-$$
+```
 
-$$
+```math
 U = -(m_1 + m_2)\, g\, l_1 \cos q_1 - m_2\, g\, l_2 \cos q_2
-$$
+```
 
 ---
 
 #### 4.3.6 Step 5: The Lagrangian
 
-$$
+```math
 L = T - U
 = \frac{1}{2}(m_1 + m_2) l_1^2 \dot{q}_1^2
   + \frac{1}{2} m_2 l_2^2 \dot{q}_2^2
   + m_2 l_1 l_2 \dot{q}_1 \dot{q}_2 \cos(q_1 - q_2)
   + (m_1 + m_2) g l_1 \cos q_1
   + m_2 g l_2 \cos q_2
-$$
+```
 
 ---
 
 #### 4.3.7 Step 6: Applying the Lagrange Equations
 
-$$
+```math
 \frac{d}{dt}\frac{\partial L}{\partial \dot{q}_i} - \frac{\partial L}{\partial q_i} = \tau_i \qquad (i = 1, 2)
-$$
+```
 
 **Terms with respect to $q_1$**:
 
-$$
+```math
 \frac{\partial L}{\partial \dot{q}_1} = (m_1 + m_2) l_1^2 \dot{q}_1 + m_2 l_1 l_2 \dot{q}_2 \cos(q_1 - q_2)
-$$
+```
 
 Time derivative (note that $\frac{d}{dt}\cos(q_1 - q_2) = -\sin(q_1 - q_2)(\dot{q}_1 - \dot{q}_2)$):
 
-$$
+```math
 \frac{d}{dt}\frac{\partial L}{\partial \dot{q}_1}
 = (m_1 + m_2) l_1^2 \ddot{q}_1
   + m_2 l_1 l_2 \ddot{q}_2 \cos(q_1 - q_2)
   - m_2 l_1 l_2 \dot{q}_2 (\dot{q}_1 - \dot{q}_2) \sin(q_1 - q_2)
-$$
+```
 
-$$
+```math
 \frac{\partial L}{\partial q_1}
 = -m_2 l_1 l_2 \dot{q}_1 \dot{q}_2 \sin(q_1 - q_2)
   - (m_1 + m_2) g l_1 \sin q_1
-$$
+```
 
 Collecting the velocity-dependent terms (factoring out $\sin(q_1-q_2)$):
 
-$$
+```math
 \frac{d}{dt}\frac{\partial L}{\partial \dot{q}_1} - \frac{\partial L}{\partial q_1}
 \ni -m_2 l_1 l_2 \sin(q_1 - q_2)\bigl[\dot{q}_2(\dot{q}_1 - \dot{q}_2) - \dot{q}_1 \dot{q}_2\bigr]
 = m_2 l_1 l_2 \sin(q_1 - q_2)\, \dot{q}_2^2
-$$
+```
 
 **Equation of motion for $q_1$**:
 
-$$
+```math
 (m_1 + m_2) l_1^2\, \ddot{q}_1
 + m_2 l_1 l_2 \cos(q_1 - q_2)\, \ddot{q}_2
 + m_2 l_1 l_2 \sin(q_1 - q_2)\, \dot{q}_2^2
 + (m_1 + m_2) g l_1 \sin q_1 = \tau_1
 \tag{A}
-$$
+```
 
 ---
 
 **Terms with respect to $q_2$**:
 
-$$
+```math
 \frac{\partial L}{\partial \dot{q}_2} = m_2 l_2^2 \dot{q}_2 + m_2 l_1 l_2 \dot{q}_1 \cos(q_1 - q_2)
-$$
+```
 
-$$
+```math
 \frac{d}{dt}\frac{\partial L}{\partial \dot{q}_2}
 = m_2 l_2^2 \ddot{q}_2
   + m_2 l_1 l_2 \ddot{q}_1 \cos(q_1 - q_2)
   - m_2 l_1 l_2 \dot{q}_1 (\dot{q}_1 - \dot{q}_2) \sin(q_1 - q_2)
-$$
+```
 
-$$
+```math
 \frac{\partial L}{\partial q_2}
 = m_2 l_1 l_2 \dot{q}_1 \dot{q}_2 \sin(q_1 - q_2)
   - m_2 g l_2 \sin q_2
-$$
+```
 
 Collecting the velocity-dependent terms:
 
-$$
+```math
 \frac{d}{dt}\frac{\partial L}{\partial \dot{q}_2} - \frac{\partial L}{\partial q_2}
 \ni -m_2 l_1 l_2 \sin(q_1 - q_2)\bigl[\dot{q}_1(\dot{q}_1 - \dot{q}_2) + \dot{q}_1 \dot{q}_2\bigr]
 = -m_2 l_1 l_2 \sin(q_1 - q_2)\, \dot{q}_1^2
-$$
+```
 
 **Equation of motion for $q_2$**:
 
-$$
+```math
 m_2 l_1 l_2 \cos(q_1 - q_2)\, \ddot{q}_1
 + m_2 l_2^2\, \ddot{q}_2
 - m_2 l_1 l_2 \sin(q_1 - q_2)\, \dot{q}_1^2
 + m_2 g l_2 \sin q_2 = \tau_2
 \tag{B}
-$$
+```
 
 ---
 
@@ -318,7 +318,7 @@ $$
 
 Collecting (A) and (B) into matrix form:
 
-$$
+```math
 \underbrace{
 \begin{bmatrix}
 (m_1+m_2)\,l_1^2 & m_2\,l_1 l_2 \cos(q_1-q_2) \\
@@ -335,27 +335,27 @@ m_2\,l_1 l_2 \sin(q_1-q_2)\,\dot{q}_2^2 + (m_1+m_2)\,g\,l_1 \sin q_1 \\
 }_{h(q,\dot{q})}
 =
 \begin{bmatrix} \tau_1 \\ \tau_2 \end{bmatrix}
-$$
+```
 
 **Components of the inertia matrix $M(q)$ (symmetric positive definite)**:
 
-$$
+```math
 M_{11} = (m_1 + m_2)\,l_1^2, \quad
 M_{22} = m_2\,l_2^2, \quad
 M_{12} = M_{21} = m_2\,l_1 l_2 \cos(q_1 - q_2)
-$$
+```
 
 Because $M_{12}$ depends on the posture $q_1 - q_2$, the strength of the inertial coupling between the two links varies with the posture.
 
 **Components of the nonlinear term $h(q,\dot{q})$**:
 
-$$
+```math
 h_1 = m_2\,l_1 l_2 \sin(q_1-q_2)\,\dot{q}_2^2 + (m_1+m_2)\,g\,l_1 \sin q_1
-$$
+```
 
-$$
+```math
 h_2 = -m_2\,l_1 l_2 \sin(q_1-q_2)\,\dot{q}_1^2 + m_2\,g\,l_2 \sin q_2
-$$
+```
 
 The first term of $h$ ($\propto \dot{q}_j^2$) is the **centrifugal term**, and the second term ($\propto g \sin q_i$) is the **gravity term**. In passive walking, we set $\tau_1 = \tau_2 = 0$ and integrate numerically.
 
@@ -371,9 +371,9 @@ For a compass-like biped, we define the generalized coordinates as $q = (x, z, \
 
 The equations of motion of a multi-link system (a robot) are generally expressed in the following standard form:
 
-$$
+```math
 M(q)\,\ddot{q} + h(q,\dot{q}) = S\,u + J(q)^\top \lambda
-$$
+```
 
 Meaning of each term:
 
@@ -396,9 +396,9 @@ When a constraint can be expressed in terms of position (and time) alone, it is 
 
 Example: when the support-leg tip is fixed to the floor (does not slip), we have $z = \text{const}$ → $\dot{z} = 0$, and the velocity constraint can be expressed as
 
-$$
+```math
 J(q)\,\dot{q} = 0
-$$
+```
 
 (where $J$ is the Jacobian matrix).
 
@@ -410,19 +410,19 @@ When a constraint involves velocity and cannot be integrated, it is called a **n
 
 To incorporate the holonomic constraint $J(q)\dot{q} = 0$ into the equations of motion, we introduce a Lagrange multiplier $\lambda$:
 
-$$
+```math
 M(q)\,\ddot{q} + h(q,\dot{q}) = J^\top\lambda
-$$
+```
 
-$$
+```math
 J(q)\,\ddot{q} = -\dot{J}(q,\dot{q})\,\dot{q}
-$$
+```
 
 Eliminating $\lambda$ from this system of equations gives
 
-$$
+```math
 \lambda = \bigl(J M^{-1} J^\top\bigr)^{-1}\bigl(J M^{-1} h + \dot{J}\,\dot{q}\bigr)
-$$
+```
 
 $\lambda$ corresponds to the ground reaction force (in the normal direction); $\lambda > 0$ means the floor is supporting the leg (the leg has not lifted off). If $\lambda < 0$, the leg can be judged to be lifting off the floor.
 
@@ -436,48 +436,48 @@ In passive walking, the velocity changes discontinuously at the instant the swin
 
 From conservation of momentum (impulse) before and after impact, the following equation holds:
 
-$$
+```math
 M(q)\,\dot{q}^{+} = M(q)\,\dot{q}^{-} + J_I(q)^\top \lambda_I
 \tag{impact equation}
-$$
+```
 
-$$
+```math
 J_I(q)\,\dot{q}^{+} = 0
 \tag{post-impact velocity constraint}
-$$
+```
 
 Here the superscripts $^-$ and $^+$ denote the instants immediately before and immediately after impact, respectively.
 
 Solving the system for $\lambda_I$ and $\dot{q}^+$:
 
-$$
+```math
 \lambda_I = -\bigl(J_I M^{-1} J_I^\top\bigr)^{-1} J_I\,\dot{q}^{-}
-$$
+```
 
-$$
+```math
 \dot{q}^{+} = \Bigl(I - M^{-1} J_I^\top \bigl(J_I M^{-1} J_I^\top\bigr)^{-1} J_I\Bigr)\,\dot{q}^{-}
-$$
+```
 
 ### 7.2 Position Update After Impact
 
 At the moment of impact, the support leg and the swing leg are swapped (leg length $l$, incline angle $\phi$):
 
-$$
+```math
 q^+ = \begin{bmatrix}
 x^- + l\sin\theta_1^- - l\sin\theta_2^- \\
 z^- + l\cos\theta_1^- - l\cos\theta_2^- \\
 \theta_2^- \\
 \theta_1^-
 \end{bmatrix}
-$$
+```
 
 ### 7.3 Impact Detection
 
 As the condition for the swing-leg tip to contact the floor, impact is detected at the instant the function
 
-$$
+```math
 f(\theta_1, \theta_2) := \theta_1 + \theta_2 - 2\phi
-$$
+```
 
 crosses zero from the negative direction (and $\dot{f} > 0$), where $\phi$ is the incline angle.
 
@@ -487,10 +487,10 @@ crosses zero from the negative direction (and $\dot{f} > 0$), where $\phi$ is th
 
 There are mainly four methods for solving the derived equations of motion (differential equations). Here we use **simple harmonic motion**
 
-$$
+```math
 m\ddot{x} + kx = 0, \qquad \omega_n = \sqrt{\frac{k}{m}}
 \tag{simple harmonic motion}
-$$
+```
 
 as a common example and explain each method in detail. The initial conditions are $x(0) = a$ and $\dot{x}(0) = 0$ (zero initial velocity).
 
@@ -506,33 +506,33 @@ as a common example and explain each method in detail. The initial conditions ar
 
 Setting $p = \dot{x}$, by the chain rule
 
-$$
+```math
 \ddot{x} = \frac{dp}{dt} = \frac{dp}{dx}\frac{dx}{dt} = p\frac{dp}{dx}
-$$
+```
 
 Substituting into the simple harmonic equation $\ddot{x} + \omega_n^2 x = 0$:
 
-$$
+```math
 p\,\frac{dp}{dx} + \omega_n^2 x = 0
-$$
+```
 
 #### Step 2: Integrating the $p$–$x$ Relation
 
 Separate variables on both sides and integrate:
 
-$$
+```math
 p\,dp = -\omega_n^2 x\,dx
 \quad\Longrightarrow\quad
 \frac{p^2}{2} = -\frac{\omega_n^2 x^2}{2} + C_1
-$$
+```
 
 Substituting the initial conditions $x(0)=a$, $p(0)=0$ gives $C_1 = \dfrac{\omega_n^2 a^2}{2}$, hence
 
-$$
+```math
 p^2 = \omega_n^2\bigl(a^2 - x^2\bigr)
 \quad\Longrightarrow\quad
 \frac{dx}{dt} = -\omega_n\sqrt{a^2 - x^2}
-$$
+```
 
 (The minus sign corresponds to $x$ beginning to decrease from $a$.)
 
@@ -540,25 +540,25 @@ $$
 
 Separate variables and integrate once more:
 
-$$
+```math
 \frac{dx}{\sqrt{a^2 - x^2}} = -\omega_n\,dt
-$$
+```
 
 Substituting $x = a\sin\varphi$ gives $dx = a\cos\varphi\,d\varphi$ and $\sqrt{a^2-x^2} = a\cos\varphi$, so
 
-$$
+```math
 d\varphi = -\omega_n\,dt
 \quad\Longrightarrow\quad
 \varphi = -\omega_n t + C_2
-$$
+```
 
 From the initial condition $x(0)=a$ we have $\sin\varphi(0)=1$, i.e., $C_2 = \dfrac{\pi}{2}$.
 
 #### Solution (Quadrature Method)
 
-$$
+```math
 \boxed{x(t) = a\sin\!\left(-\omega_n t + \frac{\pi}{2}\right) = a\cos\omega_n t}
-$$
+```
 
 ---
 
@@ -568,31 +568,31 @@ $$
 
 #### Step 1: Assuming a Power Series
 
-$$
+```math
 x(t) = \sum_{n=0}^{\infty} a_n\,t^n
 = a_0 + a_1 t + a_2 t^2 + a_3 t^3 + \cdots
-$$
+```
 
 The second derivative is
 
-$$
+```math
 \ddot{x}(t) = \sum_{n=2}^{\infty} n(n-1)\,a_n\,t^{n-2}
 = 2a_2 + 6a_3 t + 12a_4 t^2 + \cdots
-$$
+```
 
 #### Step 2: Substitution into the Equation
 
 Substitute into $\ddot{x} + \omega_n^2 x = 0$ and align the exponents (setting $m = n-2$ in the first sum):
 
-$$
+```math
 \sum_{m=0}^{\infty}\bigl[(m+2)(m+1)\,a_{m+2} + \omega_n^2\,a_m\bigr]\,t^m = 0
-$$
+```
 
 Since the coefficient of every $t^m$ must be zero, we obtain the recurrence relation:
 
-$$
+```math
 a_{m+2} = -\frac{\omega_n^2}{(m+2)(m+1)}\,a_m
-$$
+```
 
 #### Step 3: Determining the Coefficients
 
@@ -600,33 +600,33 @@ From the initial conditions, $a_0 = x(0) = a$ and $a_1 = \dot{x}(0) = 0$.
 Because $a_1 = 0$, all odd-order coefficients are zero ($a_1 = a_3 = a_5 = \cdots = 0$).  
 Compute the even-order coefficients successively:
 
-$$
+```math
 a_2 = -\frac{\omega_n^2}{2}\,a, \quad
 a_4 = \frac{\omega_n^4}{24}\,a, \quad
 a_6 = -\frac{\omega_n^6}{720}\,a, \quad \ldots
-$$
+```
 
 General term:
 
-$$
+```math
 a_{2k} = \frac{(-1)^k\,\omega_n^{2k}}{(2k)!}\,a
-$$
+```
 
 #### Step 4: Correspondence with the Taylor Expansion
 
 Substituting into the power series:
 
-$$
+```math
 x(t) = a\sum_{k=0}^{\infty} \frac{(-1)^k}{(2k)!}\,(\omega_n t)^{2k}
-$$
+```
 
 This coincides with the Taylor expansion of $\cos$.
 
 #### Solution (Series Expansion Method)
 
-$$
+```math
 \boxed{x(t) = a\cos\omega_n t}
-$$
+```
 
 > **Relation to the Fourier expansion**: Fourier series and Fourier transforms are in principle the same framework. The Fourier transform is a representation of a function expressed as a Fourier series in the **frequency domain**.
 
@@ -638,34 +638,34 @@ $$
 
 #### Basic Formulas of the Laplace Transform
 
-$$
+```math
 \mathcal{L}\bigl\{\dot{f}(t)\bigr\} = s\,F(s) - f(0)
-$$
+```
 
-$$
+```math
 \mathcal{L}\bigl\{\ddot{f}(t)\bigr\} = s^2\,F(s) - s\,f(0) - \dot{f}(0)
-$$
+```
 
-$$
+```math
 \mathcal{L}\bigl\{\cos\omega t\bigr\} = \frac{s}{s^2 + \omega^2}
-$$
+```
 
 #### Step 1: Applying the Laplace Transform
 
 Take the Laplace transform of both sides of $\ddot{x} + \omega_n^2 x = 0$, with $X(s) = \mathcal{L}\{x(t)\}$.  
 Substituting the initial conditions $x(0)=a$, $\dot{x}(0)=0$:
 
-$$
+```math
 \bigl[s^2 X(s) - sa - 0\bigr] + \omega_n^2\,X(s) = 0
-$$
+```
 
-$$
+```math
 (s^2 + \omega_n^2)\,X(s) = sa
-$$
+```
 
-$$
+```math
 X(s) = \frac{as}{s^2 + \omega_n^2}
-$$
+```
 
 The differential equation has been converted into an **algebraic equation**.
 
@@ -673,15 +673,15 @@ The differential equation has been converted into an **algebraic equation**.
 
 Using the standard formula $\mathcal{L}^{-1}\!\left\{\dfrac{s}{s^2+\omega^2}\right\} = \cos\omega t$:
 
-$$
+```math
 x(t) = \mathcal{L}^{-1}\!\left\{\frac{as}{s^2+\omega_n^2}\right\} = a\,\mathcal{L}^{-1}\!\left\{\frac{s}{s^2+\omega_n^2}\right\}
-$$
+```
 
 #### Solution (Operational Method)
 
-$$
+```math
 \boxed{x(t) = a\cos\omega_n t}
-$$
+```
 
 > Because the Laplace transform lets a differential equation be handled as an algebraic equation, it makes computations for linear constant-coefficient systems very convenient. Its application to nonlinear systems, however, is limited.
 
@@ -693,9 +693,9 @@ Complex nonlinear differential equations often cannot be solved analytically, so
 
 **Forward Euler method** (the simplest example):
 
-$$
+```math
 x(t + \tau) \approx x(t) + \tau\, f\bigl(t,\, x(t)\bigr)
-$$
+```
 
 The smaller the time step $\tau$, the higher the accuracy, but the greater the computational cost.
 
@@ -720,9 +720,9 @@ The steady-state gait of a walking robot traces a closed orbit (a **limit cycle*
 
 The discrete map that describes the state change per step is called the **Poincaré map**:
 
-$$
+```math
 x_{i+1} = P(x_i)
-$$
+```
 
 A steady-state gait corresponds to a fixed point $x^* = P(x^*)$. If the absolute values of all eigenvalues of the Jacobian of this map are less than 1, the steady-state gait is asymptotically stable.
 
@@ -730,9 +730,9 @@ A steady-state gait corresponds to a fixed point $x^* = P(x^*)$. If the absolute
 
 In the analysis by Asano (2013), the Poincaré map is decomposed into the product of the state-error transition functions of the stance phase and the impact phase:
 
-$$
+```math
 \Delta\dot{\theta}^+_{i+1} = \bar{Q}\,\bar{R}\,\Delta\dot{\theta}^+_i
-$$
+```
 
 - $\bar{R} = \cos\alpha$: state-error transition coefficient in the impact phase
 - $\bar{Q}$: state-error transition coefficient in the stance phase

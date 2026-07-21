@@ -39,9 +39,9 @@ The equations and notation in this document follow [4].
 
 In reference [4], a 6-dimensional vector is adopted as the generalized coordinates:
 
-$$
+```math
 q = \begin{bmatrix} x & z & \theta_1 & \theta_2 & l_{w1} & l_{w2} \end{bmatrix}^{\top}
-$$
+```
 
 The meaning of each component is as follows:
 
@@ -70,10 +70,10 @@ With these assumptions, a leg frame with a dynamic vibration absorber can be han
 
 From the Lagrange equations, the equations of motion for the stance phase are obtained as:
 
-$$
+```math
 M(q)\,\ddot{q} + h(q,\dot{q}) + K(q,\dot{q}) = J(q)^{\top}\lambda
 \tag{4.1}
-$$
+```
 
 Compared with the Saka model (2.1) and the Oshima model (5.1), the distinctive feature of this model is that **a term $K(q,\dot{q})$, which collects the spring and damper forces of the dynamic vibration absorbers, is added to the left-hand side**.
 
@@ -83,9 +83,9 @@ The inertia matrix $M(q)$ is a 6×6 symmetric matrix, structured by adding rows 
 
 The spring force of the dynamic vibration absorber is proportional to the displacement, and the damper force is proportional to the velocity. With spring constant k and damper constant c, the spring-damper force of Leg i appears in $K(q,\dot{q})$ in the form:
 
-$$
+```math
 K_i = k (l_{wi} - l_{0}) + c\,\dot{l}_{wi}
-$$
+```
 
 (where $l_0$ is the natural length). **This visco-elastic action is the source that gives the leg its visco-elastic behavior.**
 
@@ -133,18 +133,18 @@ In reference [4], by applying a control input to the dynamic vibration absorber 
 
 Taking the translational displacement $l_w$ of the dynamic vibration absorber as the output and differentiating it twice yields the form:
 
-$$
+```math
 \ddot{l}_{w} = a(q)\,u - b(q,\dot{q})
 \tag{4.2}
-$$
+```
 
 Here $a(q)$ and $b(q, \dot{q})$ are functions that depend on the state of the system.
 
 Choosing the control input as
 
-$$
+```math
 u = a(q)^{-1}\left(v + b(q,\dot{q})\right)
-$$
+```
 
 so that "$\ddot{y} = v$", the complex nonlinear system is transformed into a simple **double integrator** given by $\ddot{y} = v$. This is input-output linearization.
 
@@ -156,10 +156,10 @@ Through this linearization, the dynamical influence that the motion of the robot
 
 The virtual input v is provided in PD form.
 
-$$
+```math
 v = -K_{p}(\theta - \theta_{d}) - K_{d}\,\dot{\theta}
 \tag{4.3}
-$$
+```
 
 A restoring torque proportional to the deviation from the target displacement θ_d (K_p) and proportional to the velocity (K_d) is generated, converging the dynamic vibration absorber to the desired state.
 
@@ -171,9 +171,9 @@ A restoring torque proportional to the deviation from the target displacement θ
 
 At the instant the swing leg makes a perfectly inelastic impact with the ground, the impact equation
 
-$$
+```math
 M(q)\,\dot{q}^{+} = M(q)\,\dot{q}^{-} + J_{I}(q)^{\top}\lambda_{I}
-$$
+```
 
 is solved to obtain the velocity $\dot{q}^+$ immediately after impact.
 
@@ -199,9 +199,9 @@ The target trajectory of the swing-leg hip-joint angle is designed with a **fift
 
 The **Cost of Transport (CoT)** is used as the metric for walking efficiency:
 
-$$
+```math
 \text{CoT} = \dfrac{P_{\text{avg}}}{M_{\text{total}}\,g\,v_{\text{avg}}}
-$$
+```
 
 Here P_avg is the average power consumption, M_total is the total mass, and v_avg is the average walking speed.
 
