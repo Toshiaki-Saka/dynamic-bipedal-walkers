@@ -38,9 +38,9 @@ The equations, figures, and notation in this document follow Chapters 3–4 of [
 
 As in Model 2, we use the four-dimensional generalized coordinates
 
-```math
+$$
 q = \begin{bmatrix} x & z & \theta_1 & \theta_2 \end{bmatrix}^{\top}
-```
+$$
 
 (see [2] §3.1.1). However, because slipping is now allowed, x and z are no longer "constrained constants" but state variables that change over time. The constraint of slipping along the downhill slope has one degree of freedom, so the motion has **3 degrees of freedom** (expanded from the 2 degrees of freedom of the point-foot model). This is the meaning of "three-degree-of-freedom passive walking" in the title of Reference [2].
 
@@ -48,22 +48,22 @@ q = \begin{bmatrix} x & z & \theta_1 & \theta_2 \end{bmatrix}^{\top}
 
 From the Lagrange equations, writing out the inertia term, centrifugal/Coriolis term, gravity term, control input, friction force, and floor reaction force (constraint force) explicitly, the stance-phase equations of motion can be written as
 
-```math
+$$
 \underbrace{M(q)\,\ddot{q}}_{\text{inertia term}} + \underbrace{C(q,\dot{q})\,\dot{q}}_{\text{centrifugal/Coriolis term}} + \underbrace{g(q)}_{\text{gravity term}} = \underbrace{S\,u}_{\text{control input}} + \underbrace{J(q)^{\top}\lambda}_{\text{floor reaction force}} + \underbrace{J_{\mu}(\dot{q})^{\top}\lambda}_{\text{friction force}}
-```
+$$
 
 (see [2] §3.1.1). Here we collect the nonlinear terms as $h(q,\dot{q}) = C(q,\dot{q})\thinspace \dot{q} + g(q)$. Because passive walking **uses no actuation force**, setting $u = 0$ eliminates the control-input term on the right-hand side, giving
 
-```math
+$$
 M(q)\,\ddot{q} + h(q,\dot{q}) = J(q)^{\top}\lambda + J_{\mu}(\dot{q})^{\top}\lambda
 \qquad (3.1)
-```
+$$
 
 The difference from the point-foot model (2.1) is that the **slipping-friction force term $J_\mu(\dot{q})^\top\lambda$ is added** to the right-hand side. Combining the Jacobians of the floor reaction force and the friction force into one by defining $\hat{J}^{\top} = J^{\top} + J_{\mu}^{\top}$, the equations of motion can be written compactly as
 
-```math
+$$
 M(q)\,\ddot{q} + h(q,\dot{q}) = \hat{J}^{\top}\lambda
-```
+$$
 
 (see [2] §3.1.1). In what follows, we derive the floor-reaction-force Jacobian $J$ (§3.3) and the friction-force Jacobian $J_\mu$ (§3.4) concretely from the contact geometry of the semicircular foot.
 
@@ -86,36 +86,36 @@ The correspondence between the parameters and symbols in the figure is as follow
 
 When the leg swings back and forth ($\theta_1$ changes), the contact point moves along this arc. Considering a semicircular foot of radius $R$, the point $(\bar{x}, \bar{z}) \equiv (x', z')$ on the arc is geometrically determined from the contact point $(x, z)$ as
 
-```math
-\begin{bmatrix} \bar{x} \\ \bar{z} \end{bmatrix} = \begin{bmatrix} x + R\sin\theta_1 - R\sin\phi \\ z + R\cos\theta_1 - R\cos\phi \end{bmatrix}
-```
+$$
+\begin{bmatrix} \bar{x}  \cr  \bar{z} \end{bmatrix} = \begin{bmatrix} x + R\sin\theta_1 - R\sin\phi  \cr  z + R\cos\theta_1 - R\cos\phi \end{bmatrix}
+$$
 
 (see [2] §3.1.1). **Correspondence between the terms of the equation and the figure**: the first term $(x, z)$ on the right-hand side is the reference contact point (the lower yellow dot in the figure); the terms $R\sin\theta_1,\thinspace R\cos\theta_1$ represent the displacement over radius $R$ along the leg direction (angle $\theta_1$) (the direction of the red line in the figure); and the terms $-R\sin\phi,\thinspace -R\cos\phi$ represent the offset over radius $R$ along the slope-normal direction (inclination $\phi$). The sum of these two determines the contact point $(x', z')$ on the arc. For $R = 0$ (point foot) all of these $R$ terms vanish, and $(\bar{x}, \bar{z})$ coincides with $(x, z)$.
 
 Differentiating this with respect to time, the velocity of the contact point is
 
-```math
-\frac{d}{dt}\begin{bmatrix} \bar{x} \\ \bar{z} \end{bmatrix} = \begin{bmatrix} \dot{x} + R\dot{\theta}_1\cos\theta_1 \\ \dot{z} - R\dot{\theta}_1\sin\theta_1 \end{bmatrix}
-```
+$$
+\frac{d}{dt}\begin{bmatrix} \bar{x}  \cr  \bar{z} \end{bmatrix} = \begin{bmatrix} \dot{x} + R\dot{\theta}_1\cos\theta_1  \cr  \dot{z} - R\dot{\theta}_1\sin\theta_1 \end{bmatrix}
+$$
 
 **Velocity constraint**: If the stance-leg contact point is allowed to slip along the slope, the velocity constraint against slipping in the slope direction becomes, using the contact-point velocity, the single equation
 
-```math
+$$
 \dot{\bar{x}}\,\tan\phi + \dot{\bar{z}} = 0
 \qquad (3.2)
-```
+$$
 
 (see [2] §3.1.1). Substituting the contact-point velocity above gives
 
-```math
+$$
 -(\dot{x} + R\dot{\theta}_1\cos\theta_1)\tan\phi = \dot{z} - R\dot{\theta}_1\sin\theta_1
-```
+$$
 
 and rewriting this in terms of the generalized coordinates in the form $J\dot{q} = 0$, the **floor-reaction-force Jacobian** is
 
-```math
+$$
 J = \begin{bmatrix} \tan\phi & 1 & R(\cos\theta_1\tan\phi - \sin\theta_1) & 0 \end{bmatrix}
-```
+$$
 
 (see [2] §3.1.1). For the point-foot model ($R = 0$), the third component vanishes and this coincides with $J = [\tan\phi \thickspace \thickspace  1 \thickspace \thickspace  0 \thickspace \thickspace  0]$; the essential difference is that for the **semicircular foot a third component that depends on the radius $R$ and the support-leg angle $\theta_1$ appears**. Whereas the point-foot model had two constraints on $(x, z)$, the slipping version has only one, so the number of motion degrees of freedom increases by one.
 
@@ -123,26 +123,26 @@ J = \begin{bmatrix} \tan\phi & 1 & R(\cos\theta_1\tan\phi - \sin\theta_1) & 0 \e
 
 Coulomb kinetic friction acts between the stance-leg contact point and the slope. The direction of the friction force is opposite to the direction of the slip velocity of the contact point, and its magnitude is proportional to the normal force. For the slip velocity, we use the **tangential velocity of the contact point** $\dot{\bar{x}} = \dot{x} + R\dot{\theta}_1\cos\theta_1$ obtained in §3.3 (for the point foot, $R = 0$, so it coincides with $\dot{x}$). Letting the friction coefficient be $\mu_0$, the (signed) friction-force coefficient is formulated as
 
-```math
+$$
 \mu = -\mu_{0} \tanh\!\left(\dfrac{c\,(\dot{x} + R\dot{\theta}_1\cos\theta_1)}{\cos\phi}\right)
 \qquad (3.3)
-```
+$$
 
 (see [2] §3.1.1). The tanh is used to prevent the numerical oscillation (chattering) that occurs when the sign of the friction force reverses near zero slip velocity. The value c = 100 is the one used in Reference [2]. This $\mu$ corresponds to `m_val` in the implementation (`get_N.hpp`) and to the friction velocity `v_tan = dx + R*dth1*cos(th1)`.
 
 **Friction-force Jacobian**: The friction force acts at the **contact point (the point of tangency between the red line and the green arc) in the direction along the slope** (the tangential direction) in the figure of §3.3. Slide 17 of the final report of Reference [2] shows how the friction coefficient $\mu$ is obtained from geometric conditions on top of this contact geometry (the same figure as in §3.3). Projecting the friction force onto the generalized coordinates from the same semicircular-foot contact geometry, the friction-force Jacobian is
 
-```math
+$$
 J_{\mu} = \begin{bmatrix} \mu & -\mu\tan\phi & \mu R(\cos\theta_1 + \sin\theta_1\tan\phi) & 0 \end{bmatrix}
-```
+$$
 
 (see [2] §3.1.1). **Correspondence between the equation and the figure**: whereas $J$ (floor reaction force, §3.3) corresponds to the constraint in the slope-**normal** direction, $J_\mu$ corresponds to the force in the slope-**tangential** direction at the contact point. The reason the radius $R$ and support-leg angle $\theta_1$ again appear in the third component is that the contact point moves along the arc (the green arc in the figure); for $R = 0$ it degenerates to $J_\mu = [\mu,\thinspace -\mu\tan\phi,\thinspace 0,\thinspace 0]$. This concretely determines the combined Jacobian $\hat{J}^{\top} = J^{\top} + J_{\mu}^{\top}$ defined in §3.2.
 
 **Confirmation of energy dissipation**: Substituting this friction model into the equations of motion, the time rate of change of the mechanical energy is
 
-```math
+$$
 \dot{E} = -\dfrac{\mu_{0}\,\dot{x}}{\cos^{2}\!\phi}\tanh\!\left(\dfrac{c\,\dot{x}}{\cos\phi}\right) \leq 0
-```
+$$
 
 which is proved to be always non-increasing (dissipative) (see [2] §3.1.1).
 
@@ -152,21 +152,21 @@ We combine the equations of motion (3.1), the time derivative of the velocity co
 
 From the combined form $M\ddot{q} + h = \hat{J}^{\top}\lambda$ of §3.2, we obtain $\ddot{q} = M^{-1}(\hat{J}^{\top}\lambda - h)$. Substituting this into the time derivative of the velocity constraint $J\ddot{q} = 0$ gives
 
-```math
+$$
 J\ddot{q} = J\,M^{-1}(q)\big(\hat{J}^{\top}\lambda - h(q,\dot{q})\big) = 0
-```
+$$
 
 and solving for $\lambda$ yields
 
-```math
+$$
 \lambda = \big(J\,M^{-1}(q)\,\hat{J}^{\top}\big)^{-1} J\,M^{-1}(q)\,h(q,\dot{q})
-```
+$$
 
 Substituting this back gives the numerically integrable form
 
-```math
+$$
 \ddot{q} = M^{-1}(q)\big(\hat{J}^{\top}\lambda - h(q,\dot{q})\big)
-```
+$$
 
 (see [2] §3.1.1).
 
@@ -182,9 +182,9 @@ The instant at which the swing-leg tip contacts the slope is detected by a zero-
 
 Specifically, we detect the instant when the contact condition
 
-```math
+$$
 f(\theta_{1},\theta_{2}) = \theta_{1} + \theta_{2} - 2\phi
-```
+$$
 
 crosses zero (from the negative side to the positive side) (see [2] §3.1.2).
 
@@ -192,10 +192,10 @@ crosses zero (from the negative side to the positive side) (see [2] §3.1.2).
 
 The impact is treated as an inelastic collision, and from conservation of momentum the velocity map
 
-```math
+$$
 M(q)\,\dot{q}^{+} = M(q)\,\dot{q}^{-} + J_{I}(q)^{\top}\lambda_{I}
 \qquad (3.4)
-```
+$$
 
 is obtained. The constraint Jacobian at impact, $J_I$, takes a complex form when slipping contact is allowed. Specifically, it accounts for both the condition on the velocity of the new support-leg (former swing-leg) tip and the slipping constraint (see [2] §3.2).
 
@@ -205,21 +205,21 @@ is obtained. The constraint Jacobian at impact, $J_I$, takes a complex form when
 
 The figure is read in the same way as §3.3 (stance side), with the difference that it is the swing leg (**blue line**, angle $\theta_2$) that touches down. The contact-point coordinates $(\bar{x}, \bar{z})$ of the colliding swing-leg-side semicircular-foot tip are determined, using the leg length $L = a + b$ and radius $R$, as
 
-```math
-\begin{bmatrix} \bar{x} \\ \bar{z} \end{bmatrix} = \begin{bmatrix} x + L\sin\theta_1 - (L-R)\sin\theta_2 - R\sin\phi \\ z + L\cos\theta_1 - (L-R)\cos\theta_2 - R\cos\phi \end{bmatrix}
-```
+$$
+\begin{bmatrix} \bar{x}  \cr  \bar{z} \end{bmatrix} = \begin{bmatrix} x + L\sin\theta_1 - (L-R)\sin\theta_2 - R\sin\phi  \cr  z + L\cos\theta_1 - (L-R)\cos\theta_2 - R\cos\phi \end{bmatrix}
+$$
 
 (see [2] §3.2). **Correspondence between the equation and the figure**: from the reference stance-leg contact point $(x, z)$, first the **hip position reached by going up** the support leg by the leg length $L$, $L\sin\theta_1,\thinspace L\cos\theta_1$; next the terms $-(L-R)\sin\theta_2,\thinspace -(L-R)\cos\theta_2$ (the direction of the blue line) that go down the swing leg to the foot center by $L - R$; and finally the slope-normal offset $-R\sin\phi,\thinspace -R\cos\phi$ heading from the foot center toward the contact point on the slope (the point of tangency of the green arc); the sum of these determines the swing-leg-tip contact point. Here $\theta_2$ is the swing-leg angle; whereas the stance-side contact-point coordinates (§3.3) depended only on $\theta_1$, the swing-leg tip depends on both $\theta_1$ and $\theta_2$. Differentiating with respect to time gives
 
-```math
-\frac{d}{dt}\begin{bmatrix} \bar{x} \\ \bar{z} \end{bmatrix} = \begin{bmatrix} \dot{x} + L\dot{\theta}_1\cos\theta_1 - (L-R)\dot{\theta}_2\cos\theta_2 \\ \dot{z} - L\dot{\theta}_1\sin\theta_1 + (L-R)\dot{\theta}_2\sin\theta_2 \end{bmatrix}
-```
+$$
+\frac{d}{dt}\begin{bmatrix} \bar{x}  \cr  \bar{z} \end{bmatrix} = \begin{bmatrix} \dot{x} + L\dot{\theta}_1\cos\theta_1 - (L-R)\dot{\theta}_2\cos\theta_2  \cr  \dot{z} - L\dot{\theta}_1\sin\theta_1 + (L-R)\dot{\theta}_2\sin\theta_2 \end{bmatrix}
+$$
 
 Substituting this into the velocity constraint $\dot{\bar{x}}\tan\phi + \dot{\bar{z}} = 0$ and rearranging into the form $J_I\dot{q} = 0$, the **Jacobian at impact** is
 
-```math
+$$
 J_I = \begin{bmatrix} \tan\phi & 1 & L\cos\theta_1\tan\phi - L\sin\theta_1 & \cos\theta_2\tan\phi + (L-R)\sin\theta_2 \end{bmatrix}
-```
+$$
 
 (see [2] §3.2). Whereas the stance-phase $J$ (§3.3) had no fourth component (the contribution of the swing-leg angle $\theta_2$), at impact the swing-leg tip touches down, so a characteristic feature is that a fourth component depending on $\theta_2$ appears.
 
@@ -227,9 +227,9 @@ J_I = \begin{bmatrix} \tan\phi & 1 & L\cos\theta_1\tan\phi - L\sin\theta_1 & \co
 
 In [2] §3.2, a detailed analysis of the sign of the impulse (undetermined multiplier $\lambda_I$) that arises at impact is performed. Decomposing the impulse vector into components,
 
-```math
-\lambda_I = \begin{bmatrix} \lambda_{I1} \\ \lambda_{I2} \end{bmatrix}
-```
+$$
+\lambda_I = \begin{bmatrix} \lambda_{I1}  \cr  \lambda_{I2} \end{bmatrix}
+$$
 
 - $\lambda_{I2}$ is the component representing the normal-direction impulse that the new support leg receives from the floor at impact.
 - Reference [2] rigorously proves that **$\lambda_{I2} > 0$ always holds** (see [2] §3.2.3).
@@ -373,7 +373,7 @@ With the default parameters, after an initial transient the system converges to 
 
 ### 10.1 Walking Snapshot
 
-![Walking snapshot of the semicircular-foot compass biped](../../3_PassiveWalking_Semicircular/fig/walking2.png)
+![Walking snapshot of the semicircular-foot compass biped](../figures/walking2.png)
 
 A snapshot in which the robot posture is overlaid at constant time intervals. One can confirm from the figure that the foot tip has a semicircular shape of radius R rather than a point, and read how the support leg advances while rolling around the contact point. Compared with the point-foot model (Model 2), it is visually apparent that the transition from touchdown to lift-off is made smoother by the rolling of the semicircular foot.
 

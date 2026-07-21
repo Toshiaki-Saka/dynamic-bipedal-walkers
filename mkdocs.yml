@@ -1,0 +1,61 @@
+site_name: Dynamic Bipedal Walkers — Documentation
+site_description: Theory and C++ implementation of passive / underactuated bipedal walking robot models
+
+docs_dir: docs
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+
+markdown_extensions:
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+  - tables
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - admonition
+  - pymdownx.details
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+nav:
+  - Home: index.md
+  - English:
+    - Overview: en/00_overview.md
+    - Fundamentals: en/fundamentals.md
+    - Model 1 — Rimless wheel: en/01_rimless.md
+    - Model 2 — Point-foot compass biped: en/02_passive_pointfoot.md
+    - Model 3 — Semicircular-foot compass biped: en/03_passive_semicircular.md
+    - Model 4 — Dynamic vibration absorber: en/04_underactuated_dva.md
+    - Model 5 — Knee joint: en/05_underactuated_knee.md
+    - Build and run: en/build_and_run.md
+    - Extending: en/extending.md
+    - References: en/references.md
+  - 日本語:
+    - 概要: ja/00_overview.md
+    - 基礎理論: ja/fundamentals.md
+    - モデル1 — リムレスホイール: ja/01_rimless.md
+    - モデル2 — 点足コンパス型: ja/02_passive_pointfoot.md
+    - モデル3 — 半円足コンパス型: ja/03_passive_semicircular.md
+    - モデル4 — 動吸振器: ja/04_underactuated_dva.md
+    - モデル5 — 膝関節: ja/05_underactuated_knee.md
+    - ビルドと実行: ja/build_and_run.md
+    - 拡張: ja/extending.md
+    - 参考文献: ja/references.md
