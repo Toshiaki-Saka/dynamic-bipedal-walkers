@@ -72,7 +72,7 @@ q = \begin{bmatrix} x & z & \theta_1 & \theta_2 & l_{w1} & l_{w2} \end{bmatrix}^
 
 ```math
 M(q)\,\ddot{q} + h(q,\dot{q}) + K(q,\dot{q}) = J(q)^{\top}\lambda
-\tag{4.1}
+\qquad (4.1)
 ```
 
 として得られます。坂モデル (2.1) や大島モデル (5.1) と比べた本モデルの特徴は、**左辺に動吸振器のバネ力・ダンパ力をまとめた項 $K(q,\dot{q})$ が加わる** 点です。
@@ -135,7 +135,7 @@ K_i = k (l_{wi} - l_{0}) + c\,\dot{l}_{wi}
 
 ```math
 \ddot{l}_{w} = a(q)\,u - b(q,\dot{q})
-\tag{4.2}
+\qquad (4.2)
 ```
 
 の形になります。ここで $a(q)$、$b(q, \dot{q})$ は系の状態に依存する関数です。
@@ -158,7 +158,7 @@ u = a(q)^{-1}\left(v + b(q,\dot{q})\right)
 
 ```math
 v = -K_{p}(\theta - \theta_{d}) - K_{d}\,\dot{\theta}
-\tag{4.3}
+\qquad (4.3)
 ```
 
 目標変位 θ_d からのズレに比例（K_p）し、速度に比例（K_d）して抑制するトルクを発生させ、動吸振器を望ましい状態へ収束させます。

@@ -52,11 +52,11 @@ q = \begin{bmatrix} x & z & \theta_1 & \theta_2 \end{bmatrix}^{\top}
 \underbrace{M(q)\,\ddot{q}}_{\text{慣性項}} + \underbrace{C(q,\dot{q})\,\dot{q}}_{\text{遠心/コリオリ項}} + \underbrace{g(q)}_{\text{重力項}} = \underbrace{S\,u}_{\text{制御入力}} + \underbrace{J(q)^{\top}\lambda}_{\text{床反力}} + \underbrace{J_{\mu}(\dot{q})^{\top}\lambda}_{\text{摩擦力}}
 ```
 
-と書けます（[2] §3.1.1）。ここで非線形項を $h(q,\dot{q}) = C(q,\dot{q})\,\dot{q} + g(q)$ とまとめます。受動歩行では**駆動力を用いない**ため $u = 0$ とすると、右辺の制御入力項が消えて
+と書けます（[2] §3.1.1）。ここで非線形項を $h(q,\dot{q}) = C(q,\dot{q})\thinspace \dot{q} + g(q)$ とまとめます。受動歩行では**駆動力を用いない**ため $u = 0$ とすると、右辺の制御入力項が消えて
 
 ```math
 M(q)\,\ddot{q} + h(q,\dot{q}) = J(q)^{\top}\lambda + J_{\mu}(\dot{q})^{\top}\lambda
-\tag{3.1}
+\qquad (3.1)
 ```
 
 となります。点足モデル (2.1) との違いは、右辺に **滑り摩擦力の項 $J_\mu(\dot{q})^\top\lambda$ が追加** されている点です。床反力と摩擦力のヤコビ行列を1本にまとめて $\hat{J}^{\top} = J^{\top} + J_{\mu}^{\top}$ と定義すると、運動方程式は
@@ -90,7 +90,7 @@ M(q)\,\ddot{q} + h(q,\dot{q}) = \hat{J}^{\top}\lambda
 \begin{bmatrix} \bar{x} \\ \bar{z} \end{bmatrix} = \begin{bmatrix} x + R\sin\theta_1 - R\sin\phi \\ z + R\cos\theta_1 - R\cos\phi \end{bmatrix}
 ```
 
-と定まります（[2] §3.1.1）。**式の各項と図の対応**：右辺第1項 $(x, z)$ は基準となる接地点（図の下側の黄点）、$R\sin\theta_1,\,R\cos\theta_1$ の項は脚方向（角 $\theta_1$）に沿った半径 $R$ 分の変位（図の赤線方向）、$-R\sin\phi,\,-R\cos\phi$ の項は斜面法線方向（傾き $\phi$）に沿った半径 $R$ 分のオフセットを表し、この2つの和で円弧上の接地点 $(x', z')$ が決まります。$R = 0$（点足）ではこれらの $R$ 項がすべて消え、$(\bar{x}, \bar{z})$ が $(x, z)$ に一致します。
+と定まります（[2] §3.1.1）。**式の各項と図の対応**：右辺第1項 $(x, z)$ は基準となる接地点（図の下側の黄点）、$R\sin\theta_1,\thinspace R\cos\theta_1$ の項は脚方向（角 $\theta_1$）に沿った半径 $R$ 分の変位（図の赤線方向）、$-R\sin\phi,\thinspace -R\cos\phi$ の項は斜面法線方向（傾き $\phi$）に沿った半径 $R$ 分のオフセットを表し、この2つの和で円弧上の接地点 $(x', z')$ が決まります。$R = 0$（点足）ではこれらの $R$ 項がすべて消え、$(\bar{x}, \bar{z})$ が $(x, z)$ に一致します。
 
 これを時間微分すると、接地点の速度は
 
@@ -104,7 +104,7 @@ M(q)\,\ddot{q} + h(q,\dot{q}) = \hat{J}^{\top}\lambda
 
 ```math
 \dot{\bar{x}}\,\tan\phi + \dot{\bar{z}} = 0
-\tag{3.2}
+\qquad (3.2)
 ```
 
 の1本のみとなります（[2] §3.1.1）。上の接地点速度を代入すると
@@ -119,7 +119,7 @@ M(q)\,\ddot{q} + h(q,\dot{q}) = \hat{J}^{\top}\lambda
 J = \begin{bmatrix} \tan\phi & 1 & R(\cos\theta_1\tan\phi - \sin\theta_1) & 0 \end{bmatrix}
 ```
 
-となります（[2] §3.1.1）。点足モデル（$R = 0$）では第3成分が消えて $J = [\tan\phi \;\; 1 \;\; 0 \;\; 0]$ に一致しますが、**半円足では半径 $R$ と支持脚角 $\theta_1$ に依存する第3成分が現れる**点が本質的な違いです。点足モデルが $(x, z)$ の2本の拘束を持っていたのに対し、滑りあり版では1本だけになり、運動自由度が1つ増えます。
+となります（[2] §3.1.1）。点足モデル（$R = 0$）では第3成分が消えて $J = [\tan\phi \thickspace \thickspace  1 \thickspace \thickspace  0 \thickspace \thickspace  0]$ に一致しますが、**半円足では半径 $R$ と支持脚角 $\theta_1$ に依存する第3成分が現れる**点が本質的な違いです。点足モデルが $(x, z)$ の2本の拘束を持っていたのに対し、滑りあり版では1本だけになり、運動自由度が1つ増えます。
 
 ### 3.4 動摩擦力（[2] §3.1.1）
 
@@ -127,7 +127,7 @@ J = \begin{bmatrix} \tan\phi & 1 & R(\cos\theta_1\tan\phi - \sin\theta_1) & 0 \e
 
 ```math
 \mu = -\mu_{0} \tanh\!\left(\dfrac{c\,(\dot{x} + R\dot{\theta}_1\cos\theta_1)}{\cos\phi}\right)
-\tag{3.3}
+\qquad (3.3)
 ```
 
 として定式化されます（[2] §3.1.1）。tanh を用いるのは、滑り速度がゼロ付近で摩擦力の符号が反転する際の数値振動（チャタリング）を防ぐためです。c = 100 が文献[2]での使用値です。この $\mu$ が、実装（`get_N.hpp`）の `m_val` と摩擦速度 `v_tan = dx + R*dth1*cos(th1)` に対応します。
@@ -138,7 +138,7 @@ J = \begin{bmatrix} \tan\phi & 1 & R(\cos\theta_1\tan\phi - \sin\theta_1) & 0 \e
 J_{\mu} = \begin{bmatrix} \mu & -\mu\tan\phi & \mu R(\cos\theta_1 + \sin\theta_1\tan\phi) & 0 \end{bmatrix}
 ```
 
-となります（[2] §3.1.1）。**式と図の対応**：$J$（床反力, §3.3）が斜面**法線**方向の拘束に対応するのに対し、$J_\mu$ は接点における斜面**接線**方向の力に対応します。第3成分に再び半径 $R$ と支持脚角 $\theta_1$ が現れるのは、接地点が円弧上を移動する（図の緑の円弧）ためで、$R = 0$ では $J_\mu = [\mu,\,-\mu\tan\phi,\,0,\,0]$ に退化します。これにより、§3.2 で定義した合成ヤコビ行列 $\hat{J}^{\top} = J^{\top} + J_{\mu}^{\top}$ が具体的に定まります。
+となります（[2] §3.1.1）。**式と図の対応**：$J$（床反力, §3.3）が斜面**法線**方向の拘束に対応するのに対し、$J_\mu$ は接点における斜面**接線**方向の力に対応します。第3成分に再び半径 $R$ と支持脚角 $\theta_1$ が現れるのは、接地点が円弧上を移動する（図の緑の円弧）ためで、$R = 0$ では $J_\mu = [\mu,\thinspace -\mu\tan\phi,\thinspace 0,\thinspace 0]$ に退化します。これにより、§3.2 で定義した合成ヤコビ行列 $\hat{J}^{\top} = J^{\top} + J_{\mu}^{\top}$ が具体的に定まります。
 
 **エネルギー散逸の確認**：運動方程式にこの摩擦モデルを代入すると、力学的エネルギーの時間変化率は
 
@@ -196,7 +196,7 @@ f(\theta_{1},\theta_{2}) = \theta_{1} + \theta_{2} - 2\phi
 
 ```math
 M(q)\,\dot{q}^{+} = M(q)\,\dot{q}^{-} + J_{I}(q)^{\top}\lambda_{I}
-\tag{3.4}
+\qquad (3.4)
 ```
 
 が得られます。衝突時の拘束ヤコビ行列 $J_I$ は、滑り接触を許す場合に複雑な形を取ります。具体的には、新しい支持脚（旧遊脚）先端の速度に対する条件と、滑り拘束の両方を考慮した形になります（[2] §3.2）。
@@ -211,7 +211,7 @@ M(q)\,\dot{q}^{+} = M(q)\,\dot{q}^{-} + J_{I}(q)^{\top}\lambda_{I}
 \begin{bmatrix} \bar{x} \\ \bar{z} \end{bmatrix} = \begin{bmatrix} x + L\sin\theta_1 - (L-R)\sin\theta_2 - R\sin\phi \\ z + L\cos\theta_1 - (L-R)\cos\theta_2 - R\cos\phi \end{bmatrix}
 ```
 
-と定まります（[2] §3.2）。**式と図の対応**：基準となる支持脚接地点 $(x, z)$ から、まず支持脚に沿って脚長 $L$ だけ**上った腰位置** $L\sin\theta_1,\,L\cos\theta_1$、次に遊脚に沿って足中心まで $L - R$ だけ下る項 $-(L-R)\sin\theta_2,\,-(L-R)\cos\theta_2$（青線方向）、最後に足中心から斜面の接地点（緑の円弧の接点）へ向かう斜面法線オフセット $-R\sin\phi,\,-R\cos\phi$、の和で遊脚先端の接地点が決まります。$\theta_2$ は遊脚角で、立脚側の接地点座標（§3.3）が $\theta_1$ のみに依存したのに対し、遊脚先端は $\theta_1$ と $\theta_2$ の両方に依存します。時間微分すると
+と定まります（[2] §3.2）。**式と図の対応**：基準となる支持脚接地点 $(x, z)$ から、まず支持脚に沿って脚長 $L$ だけ**上った腰位置** $L\sin\theta_1,\thinspace L\cos\theta_1$、次に遊脚に沿って足中心まで $L - R$ だけ下る項 $-(L-R)\sin\theta_2,\thinspace -(L-R)\cos\theta_2$（青線方向）、最後に足中心から斜面の接地点（緑の円弧の接点）へ向かう斜面法線オフセット $-R\sin\phi,\thinspace -R\cos\phi$、の和で遊脚先端の接地点が決まります。$\theta_2$ は遊脚角で、立脚側の接地点座標（§3.3）が $\theta_1$ のみに依存したのに対し、遊脚先端は $\theta_1$ と $\theta_2$ の両方に依存します。時間微分すると
 
 ```math
 \frac{d}{dt}\begin{bmatrix} \bar{x} \\ \bar{z} \end{bmatrix} = \begin{bmatrix} \dot{x} + L\dot{\theta}_1\cos\theta_1 - (L-R)\dot{\theta}_2\cos\theta_2 \\ \dot{z} - L\dot{\theta}_1\sin\theta_1 + (L-R)\dot{\theta}_2\sin\theta_2 \end{bmatrix}

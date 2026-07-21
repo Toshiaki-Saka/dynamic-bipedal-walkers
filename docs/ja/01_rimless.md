@@ -38,7 +38,7 @@ JAIST Repository: <https://hdl.handle.net/10119/11545>
 
 ```math
 m l^{2}\ddot{\theta} - m g l \sin\theta = 0
-\tag{1}
+\qquad (1)
 ```
 
 から出発しています（[1], 式 (1)）。ここで m はスポーク質量、l は脚長、g は重力加速度です。
@@ -48,7 +48,7 @@ m l^{2}\ddot{\theta} - m g l \sin\theta = 0
 ```math
 \ddot{\theta} = \omega^{2} \theta, \qquad
 \omega := \sqrt{\dfrac{g}{l}}
-\tag{2}
+\qquad (2)
 ```
 
 となります（[1], 式 (2)）。これは線形振り子の方程式と同じ形ですが、符号が逆で、平衡点 $\theta = 0$ が **不安定** な点（倒立点）であることを示しています。
@@ -63,14 +63,14 @@ m l^{2}\ddot{\theta} - m g l \sin\theta = 0
 =
 \begin{bmatrix} 0 & 1 \\ \omega^{2} & 0 \end{bmatrix}
 \begin{bmatrix} \theta \\ \dot{\theta} \end{bmatrix}
-\tag{3}
+\qquad (3)
 ```
 
 と書けます。この線形システムの解析解は
 
 ```math
 \theta(t) = A_{1}\cosh(\omega t) + A_{2}\sinh(\omega t)
-\tag{4}
+\qquad (4)
 ```
 
 の形になり、双曲線関数で表される運動を示します（[1], 式 (4)〜(6) 周辺）。
@@ -103,7 +103,7 @@ M(q)\,\ddot{q} = J^{\top}\lambda - h(q,\dot{q})
 \dot{\theta}^{+}_{i} = \nu\,\dot{\theta}^{-}_{i},
 \qquad
 \nu := \dfrac{I + m l^{2} \cos(2\alpha)}{I + m l^{2}}
-\tag{5}
+\qquad (5)
 ```
 
 を導いています。ここで ν は衝突による角速度の減衰比（0 < ν < 1）、添字 (−) は衝突直前、(+) は衝突直後を表します。I は脚フレームの慣性モーメントです（[1] では脚先まわりのものとして定義されています）。
@@ -119,14 +119,14 @@ $n = 8$（$\alpha = \pi/4$）の場合、ν は $0 < \nu < 1$ の範囲の定数
 ```math
 \Delta\dot{\theta}^{-}_{i+1}\bigl|_{\text{立脚終了直前}} = \bar{Q}\,\Delta\dot{\theta}^{+}_{i}\bigl|_{\text{立脚開始直後}}, \qquad
 \bar{Q} := \cosh(\omega T^{*}) - \nu\,\sinh(\omega T^{*})
-\tag{7}
+\qquad (7)
 ```
 
 ここで T* は定常歩行の立脚周期です。文献[1]はさらに、T* を陽に含まない形へ整理できることを示し、最終的に
 
 ```math
 \bar{Q} = \dfrac{\dot{\theta}^{+}_{\mathrm{eq}}}{\dot{\theta}^{-}_{\mathrm{eq}}}
-\tag{7'}
+\qquad (7')
 ```
 
 という**角速度比**（定常歩行での衝突直後・直前の角速度の比）として Q̄ が表現できることを示しました（[1], 式 (24) 付近）。
@@ -145,7 +145,7 @@ $n = 8$（$\alpha = \pi/4$）の場合、ν は $0 < \nu < 1$ の範囲の定数
 
 ```math
 \Delta\dot{\theta}^{-}_{i+1} = \underbrace{\bar{Q}\,\bar{R}}_{\text{1歩の遷移係数}}\,\Delta\dot{\theta}^{-}_{i}
-\tag{8}
+\qquad (8)
 ```
 
 として記述でき、文献[1]はこの積が **ポアンカレ写像の線形化** に等しいことを示しました。
@@ -156,7 +156,7 @@ $n = 8$（$\alpha = \pi/4$）の場合、ν は $0 < \nu < 1$ の範囲の定数
 
 ```math
 \bar{Q}\,\bar{R} = \cos^{2}\alpha
-\tag{9}
+\qquad (9)
 ```
 
 $n = 8$（$\alpha = \pi/4$）では $\cos^{2}(\pi/4) = 1/2 < 1$ であり、これにより **任意のパラメータ・初期条件に対して漸近安定性が保証** されます。
@@ -170,14 +170,14 @@ $n = 8$（$\alpha = \pi/4$）では $\cos^{2}(\pi/4) = 1/2 < 1$ であり、こ�
 ```math
 E(x) = P_{\max} + \dfrac{1}{2} x^{\top} W_{0}\, x, \qquad
 W_{0} = \mathrm{diag}(-mgl,\; ml^{2})
-\tag{10}
+\qquad (10)
 ```
 
 と書けます（[1], §3.2）。ここで $x = [\theta, \dot{\theta}]^{\top}$ は状態ベクトル、$P_{\max} = mgl$ は転換点での最大ポテンシャルです。このエネルギー関数が受動歩行の安定性解析に使われます。
 
 ### 4.6 漸近安定性のまとめ
 
-$|\bar{Q}\,\bar{R}| < 1$ が成り立てば歩容は漸近安定。受動 RW ではこれが常に成り立つため、**初期条件によらず1周期リミットサイクル歩行に収束** します。
+$|\bar{Q}\thinspace \bar{R}| < 1$ が成り立てば歩容は漸近安定。受動 RW ではこれが常に成り立つため、**初期条件によらず1周期リミットサイクル歩行に収束** します。
 
 ---
 
@@ -331,7 +331,7 @@ n を変えるとリミットサイクルの形が変わります。
 
 ```math
 ml^{2}\ddot{\theta} - mgl\sin\theta = u
-\tag{11}
+\qquad (11)
 ```
 
 となります。線形化すると
@@ -346,7 +346,7 @@ ml^{2}\ddot{\theta} - mgl\sin\theta = u
 
 ```math
 \bar{Q} = 0
-\tag{12}
+\qquad (12)
 ```
 
 に等しく、これが成り立てば1歩で誤差がゼロになります（[1], §4）。

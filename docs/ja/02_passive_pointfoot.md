@@ -66,7 +66,7 @@ q = \begin{bmatrix} x & z & \theta_1 & \theta_2 \end{bmatrix}^{\top}
 
 ```math
 M(q)\,\ddot{q} + h(q,\dot{q}) = J(q)^{\top}\lambda
-\tag{2.1}
+\qquad (2.1)
 ```
 
 として得られます。ここで $M(q)$ は $4\times4$ の対称な慣性行列、$h(q, \dot{q})$ は遠心力・コリオリ力・重力をまとめた非線形項、$J(q)^\top\lambda$ は床面拘束による反力項、$\lambda$ は未定乗数（ラグランジュ乗数）です。
@@ -134,7 +134,7 @@ f(\theta_1, \theta_2) := \theta_1 + \theta_2 - 2\phi = 0
 
 ```math
 M(q)\,\dot{q}^{+} = M(q)\,\dot{q}^{-} + J_{I}(q)^{\top}\lambda_{I}
-\tag{2.2}
+\qquad (2.2)
 ```
 
 が得られます（[2] §2.1.2）。ここで添字 $(-)$ は衝突直前、$(+)$ は衝突直後を表し、$J_I(q)$ は衝突時のヤコビ行列、$\lambda_I$ は衝突力の力積を表す未定乗数ベクトルです。
@@ -181,7 +181,7 @@ J_{I}(q) = \begin{bmatrix}
 ```
 
 ```math
-\lambda_{I2} = \phantom{-}m l\,(\dot{\theta}_1 + \dot{\theta}_2)\,(1-\beta)^2\,\csc\alpha\,\cos\phi\;\frac{N_2}{D}
+\lambda_{I2} = m l\,(\dot{\theta}_1 + \dot{\theta}_2)\,(1-\beta)^2\,\csc\alpha\,\cos\phi\;\frac{N_2}{D}
 ```
 
 と書けます（[2] §3）。ここで $N_1, N_2, D$ はそれぞれ後述の $\alpha, \beta, \gamma$ の関数です。$\lambda_{I1}$ は**後脚（trailing leg）**、$\lambda_{I2}$ は**前脚（leading leg, 衝突して接地した脚）**に生じる力積を表します。

@@ -72,7 +72,7 @@ From the Lagrange equations, the equations of motion for the stance phase are ob
 
 ```math
 M(q)\,\ddot{q} + h(q,\dot{q}) + K(q,\dot{q}) = J(q)^{\top}\lambda
-\tag{4.1}
+\qquad (4.1)
 ```
 
 Compared with the Saka model (2.1) and the Oshima model (5.1), the distinctive feature of this model is that **a term $K(q,\dot{q})$, which collects the spring and damper forces of the dynamic vibration absorbers, is added to the left-hand side**.
@@ -135,7 +135,7 @@ Taking the translational displacement $l_w$ of the dynamic vibration absorber as
 
 ```math
 \ddot{l}_{w} = a(q)\,u - b(q,\dot{q})
-\tag{4.2}
+\qquad (4.2)
 ```
 
 Here $a(q)$ and $b(q, \dot{q})$ are functions that depend on the state of the system.
@@ -158,7 +158,7 @@ The virtual input v is provided in PD form.
 
 ```math
 v = -K_{p}(\theta - \theta_{d}) - K_{d}\,\dot{\theta}
-\tag{4.3}
+\qquad (4.3)
 ```
 
 A restoring torque proportional to the deviation from the target displacement θ_d (K_p) and proportional to the velocity (K_d) is generated, converging the dynamic vibration absorber to the desired state.

@@ -66,7 +66,7 @@ and rearranging, the equations of motion for the stance phase are obtained in th
 
 ```math
 M(q)\,\ddot{q} + h(q,\dot{q}) = J(q)^{\top}\lambda
-\tag{2.1}
+\qquad (2.1)
 ```
 
 Here $M(q)$ is the $4\times4$ symmetric inertia matrix, $h(q, \dot{q})$ is the nonlinear term collecting the centrifugal, Coriolis, and gravitational forces, $J(q)^\top\lambda$ is the reaction-force term due to the ground constraint, and $\lambda$ is the vector of undetermined multipliers (Lagrange multipliers).
@@ -134,7 +134,7 @@ The instant of touchdown is treated as an inelastic impact, and from conservatio
 
 ```math
 M(q)\,\dot{q}^{+} = M(q)\,\dot{q}^{-} + J_{I}(q)^{\top}\lambda_{I}
-\tag{2.2}
+\qquad (2.2)
 ```
 
 is obtained ([2] §2.1.2). Here the subscript $(-)$ denotes just before the impact, $(+)$ just after the impact, $J_I(q)$ is the Jacobian at impact, and $\lambda_I$ is the vector of undetermined multipliers representing the impulse of the impact force.
@@ -179,7 +179,7 @@ Rearranging this component by component, it can be written as
 ```
 
 ```math
-\lambda_{I2} = \phantom{-}m l\,(\dot{\theta}_1 + \dot{\theta}_2)\,(1-\beta)^2\,\csc\alpha\,\cos\phi\;\frac{N_2}{D}
+\lambda_{I2} = m l\,(\dot{\theta}_1 + \dot{\theta}_2)\,(1-\beta)^2\,\csc\alpha\,\cos\phi\;\frac{N_2}{D}
 ```
 
 ([2] §3). Here $N_1, N_2, D$ are functions of $\alpha, \beta, \gamma$ described below. $\lambda_{I1}$ represents the impulse generated at the **trailing leg**, and $\lambda_{I2}$ the impulse generated at the **leading leg (the leg that impacts and touches down)**.
