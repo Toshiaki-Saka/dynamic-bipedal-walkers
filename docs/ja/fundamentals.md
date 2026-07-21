@@ -572,20 +572,20 @@ $$
 #### ラプラス変換の基本公式
 
 $$
-\mathcal{L}\bigl\{\dot{f}(t)\bigr\} = s\thinspace F(s) - f(0)
+\mathcal{L}\bigl\lbrace \dot{f}(t)\bigr\rbrace  = s\thinspace F(s) - f(0)
 $$
 
 $$
-\mathcal{L}\bigl\{\ddot{f}(t)\bigr\} = s^2\thinspace F(s) - s\thinspace f(0) - \dot{f}(0)
+\mathcal{L}\bigl\lbrace \ddot{f}(t)\bigr\rbrace  = s^2\thinspace F(s) - s\thinspace f(0) - \dot{f}(0)
 $$
 
 $$
-\mathcal{L}\bigl\{\cos\omega t\bigr\} = \frac{s}{s^2 + \omega^2}
+\mathcal{L}\bigl\lbrace \cos\omega t\bigr\rbrace  = \frac{s}{s^2 + \omega^2}
 $$
 
 #### ステップ1：ラプラス変換の適用
 
-$\ddot{x} + \omega_n^2 x = 0$ の両辺をラプラス変換し、$X(s) = \mathcal{L}\{x(t)\}$ とします。  
+$\ddot{x} + \omega_n^2 x = 0$ の両辺をラプラス変換し、$X(s) = \mathcal{L}\lbrace x(t)\rbrace $ とします。  
 初期条件 $x(0)=a$、$\dot{x}(0)=0$ を代入すると：
 
 $$
@@ -604,10 +604,10 @@ $$
 
 #### ステップ2：逆ラプラス変換
 
-標準公式 $\mathcal{L}^{-1}\negthinspace \left\{\dfrac{s}{s^2+\omega^2}\right\} = \cos\omega t$ を用いて：
+標準公式 $\mathcal{L}^{-1}\negthinspace \left\lbrace \dfrac{s}{s^2+\omega^2}\right\rbrace  = \cos\omega t$ を用いて：
 
 $$
-x(t) = \mathcal{L}^{-1}\negthinspace \left\{\frac{as}{s^2+\omega_n^2}\right\} = a\thinspace \mathcal{L}^{-1}\negthinspace \left\{\frac{s}{s^2+\omega_n^2}\right\}
+x(t) = \mathcal{L}^{-1}\negthinspace \left\lbrace \frac{as}{s^2+\omega_n^2}\right\rbrace  = a\thinspace \mathcal{L}^{-1}\negthinspace \left\lbrace \frac{s}{s^2+\omega_n^2}\right\rbrace 
 $$
 
 #### 解（演算子法）

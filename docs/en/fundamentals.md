@@ -570,20 +570,20 @@ $$
 #### Basic Formulas of the Laplace Transform
 
 $$
-\mathcal{L}\bigl\{\dot{f}(t)\bigr\} = s\thinspace F(s) - f(0)
+\mathcal{L}\bigl\lbrace \dot{f}(t)\bigr\rbrace  = s\thinspace F(s) - f(0)
 $$
 
 $$
-\mathcal{L}\bigl\{\ddot{f}(t)\bigr\} = s^2\thinspace F(s) - s\thinspace f(0) - \dot{f}(0)
+\mathcal{L}\bigl\lbrace \ddot{f}(t)\bigr\rbrace  = s^2\thinspace F(s) - s\thinspace f(0) - \dot{f}(0)
 $$
 
 $$
-\mathcal{L}\bigl\{\cos\omega t\bigr\} = \frac{s}{s^2 + \omega^2}
+\mathcal{L}\bigl\lbrace \cos\omega t\bigr\rbrace  = \frac{s}{s^2 + \omega^2}
 $$
 
 #### Step 1: Applying the Laplace Transform
 
-Take the Laplace transform of both sides of $\ddot{x} + \omega_n^2 x = 0$, with $X(s) = \mathcal{L}\{x(t)\}$.  
+Take the Laplace transform of both sides of $\ddot{x} + \omega_n^2 x = 0$, with $X(s) = \mathcal{L}\lbrace x(t)\rbrace $.  
 Substituting the initial conditions $x(0)=a$, $\dot{x}(0)=0$:
 
 $$
@@ -602,10 +602,10 @@ The differential equation has been converted into an **algebraic equation**.
 
 #### Step 2: Inverse Laplace Transform
 
-Using the standard formula $\mathcal{L}^{-1}\negthinspace \left\{\dfrac{s}{s^2+\omega^2}\right\} = \cos\omega t$:
+Using the standard formula $\mathcal{L}^{-1}\negthinspace \left\lbrace \dfrac{s}{s^2+\omega^2}\right\rbrace  = \cos\omega t$:
 
 $$
-x(t) = \mathcal{L}^{-1}\negthinspace \left\{\frac{as}{s^2+\omega_n^2}\right\} = a\thinspace \mathcal{L}^{-1}\negthinspace \left\{\frac{s}{s^2+\omega_n^2}\right\}
+x(t) = \mathcal{L}^{-1}\negthinspace \left\lbrace \frac{as}{s^2+\omega_n^2}\right\rbrace  = a\thinspace \mathcal{L}^{-1}\negthinspace \left\lbrace \frac{s}{s^2+\omega_n^2}\right\rbrace 
 $$
 
 #### Solution (Operational Method)
