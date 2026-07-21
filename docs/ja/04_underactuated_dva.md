@@ -39,9 +39,9 @@ JAIST Repository: <https://hdl.handle.net/10119/12016>
 
 文献[4]では、一般化座標として6次元のベクトル
 
-```math
+$$
 q = \begin{bmatrix} x & z & \theta_1 & \theta_2 & l_{w1} & l_{w2} \end{bmatrix}^{\top}
-```
+$$
 
 を採用しています。各成分の意味は次のとおりです。
 
@@ -70,10 +70,10 @@ q = \begin{bmatrix} x & z & \theta_1 & \theta_2 & l_{w1} & l_{w2} \end{bmatrix}^
 
 ラグランジュ方程式から、立脚相の運動方程式は
 
-```math
-M(q)\,\ddot{q} + h(q,\dot{q}) + K(q,\dot{q}) = J(q)^{\top}\lambda
+$$
+M(q)\thinspace \ddot{q} + h(q,\dot{q}) + K(q,\dot{q}) = J(q)^{\top}\lambda
 \qquad (4.1)
-```
+$$
 
 として得られます。坂モデル (2.1) や大島モデル (5.1) と比べた本モデルの特徴は、**左辺に動吸振器のバネ力・ダンパ力をまとめた項 $K(q,\dot{q})$ が加わる** 点です。
 
@@ -83,9 +83,9 @@ M(q)\,\ddot{q} + h(q,\dot{q}) + K(q,\dot{q}) = J(q)^{\top}\lambda
 
 動吸振器のバネ力は変位に比例し、ダンパ力は速度に比例します。バネ定数 k、ダンパ定数 c とすると、Leg i のバネ・ダンパ力は
 
-```math
-K_i = k (l_{wi} - l_{0}) + c\,\dot{l}_{wi}
-```
+$$
+K_i = k (l_{wi} - l_{0}) + c\thinspace \dot{l}_{wi}
+$$
 
 の形で $K(q,\dot{q})$ に現れます（$l_0$ は自然長）。**この粘弾性の効きが、脚に粘弾性的なふるまいを与える源** になります。
 
@@ -133,18 +133,18 @@ K_i = k (l_{wi} - l_{0}) + c\,\dot{l}_{wi}
 
 動吸振器の直動変位 $l_w$ を出力にとり、2階微分すると
 
-```math
-\ddot{l}_{w} = a(q)\,u - b(q,\dot{q})
+$$
+\ddot{l}_{w} = a(q)\thinspace u - b(q,\dot{q})
 \qquad (4.2)
-```
+$$
 
 の形になります。ここで $a(q)$、$b(q, \dot{q})$ は系の状態に依存する関数です。
 
 「$\ddot{y} = v$」となるよう制御入力を
 
-```math
+$$
 u = a(q)^{-1}\left(v + b(q,\dot{q})\right)
-```
+$$
 
 と選ぶと、複雑な非線形系が $\ddot{y} = v$ という単純な **二重積分器** に変換されます。これが入出力線形化です。
 
@@ -156,10 +156,10 @@ u = a(q)^{-1}\left(v + b(q,\dot{q})\right)
 
 仮想入力 v を PD 型で与えます。
 
-```math
-v = -K_{p}(\theta - \theta_{d}) - K_{d}\,\dot{\theta}
+$$
+v = -K_{p}(\theta - \theta_{d}) - K_{d}\thinspace \dot{\theta}
 \qquad (4.3)
-```
+$$
 
 目標変位 θ_d からのズレに比例（K_p）し、速度に比例（K_d）して抑制するトルクを発生させ、動吸振器を望ましい状態へ収束させます。
 
@@ -171,9 +171,9 @@ v = -K_{p}(\theta - \theta_{d}) - K_{d}\,\dot{\theta}
 
 遊脚が床面に完全非弾性衝突する瞬間、衝突方程式
 
-```math
-M(q)\,\dot{q}^{+} = M(q)\,\dot{q}^{-} + J_{I}(q)^{\top}\lambda_{I}
-```
+$$
+M(q)\thinspace \dot{q}^{+} = M(q)\thinspace \dot{q}^{-} + J_{I}(q)^{\top}\lambda_{I}
+$$
 
 を解いて、衝突直後の速度 $\dot{q}^+$ を求めます。
 
@@ -199,9 +199,9 @@ M(q)\,\dot{q}^{+} = M(q)\,\dot{q}^{-} + J_{I}(q)^{\top}\lambda_{I}
 
 歩行効率の指標として **輸送コスト（Cost of Transport, CoT）** を使用します：
 
-```math
-\text{CoT} = \dfrac{P_{\text{avg}}}{M_{\text{total}}\,g\,v_{\text{avg}}}
-```
+$$
+\text{CoT} = \dfrac{P_{\text{avg}}}{M_{\text{total}}\thinspace g\thinspace v_{\text{avg}}}
+$$
 
 ここで P_avg は平均消費パワー、M_total は総質量、v_avg は平均歩行速度です。
 

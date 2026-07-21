@@ -35,9 +35,9 @@ The equations, figures, and notation in this document follow Chapter 2 of [2]. C
 
 Chapter 2 of Reference [2] adopts a four-dimensional vector as the generalized coordinates of the compass biped:
 
-```math
+$$
 q = \begin{bmatrix} x & z & \theta_1 & \theta_2 \end{bmatrix}^{\top}
-```
+$$
 
 The meaning of each component is as follows.
 
@@ -58,16 +58,16 @@ The center-of-mass position of each link is written out in terms of the generali
 
 Computing the Lagrangian $L = T - U$ and substituting it into the Lagrange equations
 
-```math
+$$
 \dfrac{d}{dt}\dfrac{\partial L}{\partial \dot{q}} - \dfrac{\partial L}{\partial q} = Q
-```
+$$
 
 and rearranging, the equations of motion for the stance phase are obtained in the standard form
 
-```math
-M(q)\,\ddot{q} + h(q,\dot{q}) = J(q)^{\top}\lambda
+$$
+M(q)\thinspace \ddot{q} + h(q,\dot{q}) = J(q)^{\top}\lambda
 \qquad (2.1)
-```
+$$
 
 Here $M(q)$ is the $4\times4$ symmetric inertia matrix, $h(q, \dot{q})$ is the nonlinear term collecting the centrifugal, Coriolis, and gravitational forces, $J(q)^\top\lambda$ is the reaction-force term due to the ground constraint, and $\lambda$ is the vector of undetermined multipliers (Lagrange multipliers).
 
@@ -75,21 +75,21 @@ Here $M(q)$ is the $4\times4$ symmetric inertia matrix, $h(q, \dot{q})$ is the n
 
 The main off-diagonal components of the inertia matrix $M(q)$ are shown below ([2] §2.1.1):
 
-```math
+$$
 M_{13} = \bigl((m_{H}+m)l + ma\bigr)\cos\theta_1
-```
+$$
 
-```math
+$$
 M_{23} = -\bigl((m_{H}+m)l + ma\bigr)\sin\theta_1
-```
+$$
 
-```math
+$$
 M_{33} = (m_{H}+m)l^{2} + ma^{2}
-```
+$$
 
-```math
-M_{34} = -mb\,l\cos(\theta_1 - \theta_2)
-```
+$$
+M_{34} = -mb\thinspace l\cos(\theta_1 - \theta_2)
+$$
 
 Here $a$ is the distance from the foot tip to the leg mass $m$, $b$ is the distance from the leg mass to the hip, and $L = a + b$. For the complete form of the diagonal components, see [2] §2.1.1.
 
@@ -97,10 +97,10 @@ Here $a$ is the distance from the foot tip to the leg mass $m$, $b$ is the dista
 
 Because in the point-foot model the support-leg contact point is fixed to the slope, the velocity constraint
 
-```math
-J\,\dot{q} = 0, \qquad
+$$
+J\thinspace \dot{q} = 0, \qquad
 J = \begin{bmatrix} 1 & 0 & 0 & 0  \cr  0 & 1 & 0 & 0 \end{bmatrix}
-```
+$$
 
 is imposed. This means "the velocities in the x and z directions are zero," i.e., the contact point does not move.
 
@@ -108,9 +108,9 @@ is imposed. This means "the velocities in the x and z directions are zero," i.e.
 
 Combining the equation of motion (2.1) with the time derivative $J\ddot{q} = 0$ of the velocity constraint $J\dot{q} = 0$, the undetermined multiplier $\lambda$ can be solved explicitly as
 
-```math
+$$
 \lambda = (J M^{-1} J^{\top})^{-1} J M^{-1} h
-```
+$$
 
 Substituting this into (2.1) yields a form solved for the acceleration $\ddot{q}$ that is amenable to numerical integration.
 
@@ -122,9 +122,9 @@ Substituting this into (2.1) yields a form solved for the acceleration $\ddot{q}
 
 The instant at which the swing-leg tip contacts the slope is detected as the zero crossing of the following geometric condition ([2] §2.1.2):
 
-```math
+$$
 f(\theta_1, \theta_2) := \theta_1 + \theta_2 - 2\phi = 0
-```
+$$
 
 An impact is judged to have occurred at the instant this function changes from the negative direction ($f < 0$) toward the positive direction (turning to $f > 0$, with $\dot{f} > 0$). Here `φ` is the slope inclination angle.
 
@@ -132,29 +132,29 @@ An impact is judged to have occurred at the instant this function changes from t
 
 The instant of touchdown is treated as an inelastic impact, and from conservation of momentum the velocity map
 
-```math
-M(q)\,\dot{q}^{+} = M(q)\,\dot{q}^{-} + J_{I}(q)^{\top}\lambda_{I}
+$$
+M(q)\thinspace \dot{q}^{+} = M(q)\thinspace \dot{q}^{-} + J_{I}(q)^{\top}\lambda_{I}
 \qquad (2.2)
-```
+$$
 
 is obtained ([2] §2.1.2). Here the subscript $(-)$ denotes just before the impact, $(+)$ just after the impact, $J_I(q)$ is the Jacobian at impact, and $\lambda_I$ is the vector of undetermined multipliers representing the impulse of the impact force.
 
 The impact Jacobian J_I is derived from the position constraint of the tip of the new support leg (the leading leg) ([2] §2.1.2):
 
-```math
+$$
 J_{I}(q) = \begin{bmatrix}
 1 & 0 & L\cos\theta_1 & -L\cos\theta_2  \cr 
 0 & 1 & -L\sin\theta_1 & L\sin\theta_2
 \end{bmatrix}
-```
+$$
 
 Here $L = a + b$ is the leg length.
 
 Combining with the constraint at impact (the new support leg is fixed to the ground) and eliminating $\lambda_I$, the velocity just after impact $\dot{q}^+$ is obtained explicitly as
 
-```math
+$$
 \dot{q}^{+} = \left(I - M^{-1} J_{I}^{\top} (J_{I} M^{-1} J_{I}^{\top})^{-1} J_{I}\right) \dot{q}^{-}
-```
+$$
 
 ### 4.3 Leg Swapping
 
@@ -168,31 +168,31 @@ Whether "walking can continue (i.e., whether the system can transition to single
 
 The impulse vector $\lambda_I$ at impact is obtained from the impact Jacobian $\hat{J}_I$ and the pre-impact velocity $\dot{q}^-$ as
 
-```math
-\lambda_I = -\bigl(\hat{J}_I(q)\,M(q)^{-1}\hat{J}_I(q)^{\top}\bigr)^{-1}\hat{J}_I(q)\,\dot{q}^- = \begin{bmatrix} \lambda_{I1}  \cr  \lambda_{I2} \end{bmatrix}
-```
+$$
+\lambda_I = -\bigl(\hat{J}_I(q)\thinspace M(q)^{-1}\hat{J}_I(q)^{\top}\bigr)^{-1}\hat{J}_I(q)\thinspace \dot{q}^- = \begin{bmatrix} \lambda_{I1}  \cr  \lambda_{I2} \end{bmatrix}
+$$
 
 Rearranging this component by component, it can be written as
 
-```math
-\lambda_{I1} = -m l\,(\dot{\theta}_1 + \dot{\theta}_2)\,(1-\beta)^2\,\csc\alpha\,\cos\phi\;\frac{N_1}{2D}
-```
+$$
+\lambda_{I1} = -m l\thinspace (\dot{\theta}_1 + \dot{\theta}_2)\thinspace (1-\beta)^2\thinspace \csc\alpha\thinspace \cos\phi\thickspace \frac{N_1}{2D}
+$$
 
-```math
-\lambda_{I2} = m l\,(\dot{\theta}_1 + \dot{\theta}_2)\,(1-\beta)^2\,\csc\alpha\,\cos\phi\;\frac{N_2}{D}
-```
+$$
+\lambda_{I2} = m l\thinspace (\dot{\theta}_1 + \dot{\theta}_2)\thinspace (1-\beta)^2\thinspace \csc\alpha\thinspace \cos\phi\thickspace \frac{N_2}{D}
+$$
 
 ([2] §3). Here $N_1, N_2, D$ are functions of $\alpha, \beta, \gamma$ described below. $\lambda_{I1}$ represents the impulse generated at the **trailing leg**, and $\lambda_{I2}$ the impulse generated at the **leading leg (the leg that impacts and touches down)**.
 
 The dimensionless parameters are defined by
 
-```math
+$$
 \alpha := \frac{\theta_1^- - \theta_2^-}{2} = \frac{\theta_2^+ - \theta_1^+}{2} > 0,
 \qquad
 \beta := \frac{a}{l},
 \qquad
 \gamma := \frac{m_H}{m}
-```
+$$
 
 Here $\alpha$ is half the inter-leg opening angle at impact, $\beta$ is the ratio of the distance from the foot tip to the leg mass to the leg length, and $\gamma$ is the ratio of the hip mass to the leg mass.
 
@@ -261,11 +261,11 @@ A list including the parameter values used in Reference [2] is shown.
 
 **Initial conditions** (representative values in Reference [2]):
 
-```math
+$$
 q(0) = \begin{bmatrix} 0  \cr  0  \cr  -0.175  \cr  0.275 \end{bmatrix},
 \qquad
 \dot{q}(0) = \begin{bmatrix} 0  \cr  0  \cr  1.0  \cr  0.4 \end{bmatrix}
-```
+$$
 
 ### 6.2 Speeding Up the Numerical Integration
 

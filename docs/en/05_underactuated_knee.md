@@ -39,9 +39,9 @@ The equations and notation in this document follow [3].
 
 In reference [3], a 5-dimensional vector is adopted as the generalized coordinates:
 
-```math
+$$
 q = \begin{bmatrix} x & z & \theta_1 & \theta_2 & \theta_3 \end{bmatrix}^{\top}
-```
+$$
 
 The meaning of each component is as follows (see [3] §2).
 
@@ -58,20 +58,20 @@ Because the hip joint angle is determined dependently from the relationship betw
 
 From the Lagrange equations, the equations of motion in the stance phase are obtained as
 
-```math
-M(q)\,\ddot{q} + h(q,\dot{q}) = S\,u + J(q)^{\top}\lambda
+$$
+M(q)\thinspace \ddot{q} + h(q,\dot{q}) = S\thinspace u + J(q)^{\top}\lambda
 \qquad (5.1)
-```
+$$
 
-The decisive difference from the passive walking models (Saka models 2.1, 3.1) is that **a driving torque term $S\,u$ is added on the right-hand side**.
+The decisive difference from the passive walking models (Saka models 2.1, 3.1) is that **a driving torque term $S\thinspace u$ is added on the right-hand side**.
 
 The meaning of each term:
 
 | Term | Meaning |
 |---|---|
-| $M(q)\,\ddot{q}$ | Inertia term. The 5×5 inertia matrix M(q) multiplied by the acceleration |
+| $M(q)\thinspace \ddot{q}$ | Inertia term. The 5×5 inertia matrix M(q) multiplied by the acceleration |
 | $h(q, \dot{q})$ | Nonlinear term combining the Coriolis force, centrifugal force, and gravity |
-| $S\,u$ | Knee joint torque term. S is the input selection matrix, u is the control torque (2-dimensional: u₁, u₂) |
+| $S\thinspace u$ | Knee joint torque term. S is the input selection matrix, u is the control torque (2-dimensional: u₁, u₂) |
 | $J(q)^{\top}\lambda$ | The holonomic constraint force with the ground surface. λ is the undetermined multiplier |
 
 The inertia matrix M(q) is a 5×5 symmetric matrix, having the structure of the Saka compass biped (4×4) with one additional row and column for the knee joint θ₃. The off-diagonal components represent the inertial coupling that the motions of Leg 1, Leg 2, and each knee joint exert on one another; because of this coupling, the knee torque propagates throughout the whole system and can produce a gait even under underactuation.
@@ -80,15 +80,15 @@ The inertia matrix M(q) is a 5×5 symmetric matrix, having the structure of the 
 
 By combining the equations of motion (5.1) with the time derivative of the velocity constraint $J\dot{q} = 0$, the undetermined multiplier $\lambda$ is eliminated. Using the projection matrix
 
-```math
+$$
 Y(q) = I_{5} - J^{\top}(J M^{-1} J^{\top})^{-1} J M^{-1}
-```
+$$
 
 the equations of motion are rearranged into a numerically integrable form
 
-```math
-M(q)\,\ddot{q} = Y(q)\,(S u - h) - J^{\top}(J M^{-1} J^{\top})^{-1}\dot{J}\,\dot{q}
-```
+$$
+M(q)\thinspace \ddot{q} = Y(q)\thinspace (S u - h) - J^{\top}(J M^{-1} J^{\top})^{-1}\dot{J}\thinspace \dot{q}
+$$
 
 in which the acceleration $\ddot{q}$ is determined solely from the driving torque $u$ and the current state $(q, \dot{q})$.
 
@@ -110,7 +110,7 @@ In reference [3] §3, the walking motion of this model is composed of the follow
 
 Since both legs are simultaneously in contact with the ground surface and each foot is subject to a rolling constraint, four velocity constraint equations are derived ([3] §3). Collecting these in matrix form gives the **4×5 J_DLS**:
 
-```math
+$$
 J_{\mathrm{DLS}} =
 \begin{bmatrix}
 \text{front-foot rolling constraint (x direction)}  \cr 
@@ -119,7 +119,7 @@ J_{\mathrm{DLS}} =
 \text{rear-foot rolling constraint (z direction)}
 \end{bmatrix}
 \in \mathbb{R}^{4 \times 5}
-```
+$$
 
 The specific components of each row are derived from the condition that the velocity of the semicircular-foot contact point of the front leg and the rear leg respectively is zero (see the detailed calculations in [3] §2-3).
 
@@ -127,14 +127,14 @@ The specific components of each row are derived from the condition that the velo
 
 In the state where only the support leg (front leg) is in contact with the ground, there are two constraint equations, giving the **2×5 J_SLS**:
 
-```math
+$$
 J_{\mathrm{SLS}} =
 \begin{bmatrix}
 \text{support-leg rolling constraint (x direction)}  \cr 
 \text{support-leg rolling constraint (z direction)}
 \end{bmatrix}
 \in \mathbb{R}^{2 \times 5}
-```
+$$
 
 ### 4.3 DLS→SLS Transition Condition
 
@@ -153,9 +153,9 @@ In reference [3], this sign determination is used to establish a method that aut
 
 The instant of impact is described by the inelastic impact model
 
-```math
-M(q)\,\dot{q}^{+} = M(q)\,\dot{q}^{-} + J_{I}(q)^{\top}\lambda_{I}
-```
+$$
+M(q)\thinspace \dot{q}^{+} = M(q)\thinspace \dot{q}^{-} + J_{I}(q)^{\top}\lambda_{I}
+$$
 
 and the velocity immediately after impact $\dot{q}^+$ is obtained by solving this equation.
 
@@ -163,9 +163,9 @@ and the velocity immediately after impact $\dot{q}^+$ is obtained by solving thi
 
 One of the important contributions of reference [3] is a **method that determines which phase the system transitions to next by looking at the sign of each component of the constraint force (the undetermined multiplier vector) generated at impact**. Specifically, when the undetermined multiplier vector is decomposed as
 
-```math
+$$
 \lambda_{I} = \begin{bmatrix} \lambda_{I1}  \cr  \lambda_{I2} \end{bmatrix}
-```
+$$
 
 the following determination holds:
 
@@ -196,45 +196,45 @@ From t = T₂, **output PD control** of both knees is started to settle the syst
 
 **Step 1**: Define the output vector.
 
-```math
+$$
 y := \begin{bmatrix} \theta_{2}  \cr  \theta_{3} \end{bmatrix} = S^{\top} q
-```
+$$
 
 This extracts the joint angles of both knees as the output.
 
 **Step 2**: Computing the second derivative of the output yields the form
 
-```math
-\ddot{y} = A(q)\,u - B(q,\dot{q})
+$$
+\ddot{y} = A(q)\thinspace u - B(q,\dot{q})
 \qquad (5.2)
-```
+$$
 
 Here
 
-```math
+$$
 A(q) := S^{\top} M^{-1} Y S
-```
+$$
 
 **Step 3**: Choosing the control input as
 
-```math
+$$
 u = A(q)^{-1}\left(v + B(q,\dot{q})\right)
-```
+$$
 
 so that "ÿ = v," the complex nonlinear system turns into the simple **double integrator** ÿ = v. This is input-output linearization.
 
 **Step 4**: The virtual input v is given by PD control.
 
-```math
-v = -K_{D}\,\dot{y} + K_{P}(y_{d} - y)
+$$
+v = -K_{D}\thinspace \dot{y} + K_{P}(y_{d} - y)
 \qquad (5.3)
-```
+$$
 
 The target output y_d is given as the target angles of both knees:
 
-```math
+$$
 y_{d} = \begin{bmatrix} \theta_{2d}  \cr  \theta_{3d} \end{bmatrix} = \begin{bmatrix} -\beta  \cr  \beta \end{bmatrix}
-```
+$$
 
 (see [3] §4). To ensure sufficient convergence before the next impact, the gains K_P, K_D are set large.
 
@@ -328,9 +328,9 @@ In reference [3] §5, the falling mechanism of elderly people is studied using t
 
 By computing the transition matrix (the linearization of the Poincaré map) that expresses how the state error Δx from steady walking changes with each step, the stability of the gait can be quantified:
 
-```math
-\Delta x_{i+1} = \Phi\,\Delta x_{i}
-```
+$$
+\Delta x_{i+1} = \Phi\thinspace \Delta x_{i}
+$$
 
 If the absolute values of all eigenvalues of the matrix Φ are less than 1, the gait is asymptotically stable.
 
