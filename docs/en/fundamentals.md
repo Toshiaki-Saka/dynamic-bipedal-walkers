@@ -58,9 +58,7 @@ holds (Newton's second law). Here $\ddot{x}$ is the acceleration (the second tim
 ### Relationship Between Position, Velocity, and Acceleration
 
 $$
-\text{position} \ x(t)
-\xrightarrow{\text{differentiate}} \text{velocity} \ \dot{x}(t) = \frac{dx}{dt}
-\xrightarrow{\text{differentiate}} \text{acceleration} \ \ddot{x}(t) = \frac{d^2x}{dt^2}
+\text{position} \ x(t) \xrightarrow{\text{differentiate}} \text{velocity} \ \dot{x}(t) = \frac{dx}{dt} \xrightarrow{\text{differentiate}} \text{acceleration} \ \ddot{x}(t) = \frac{d^2x}{dt^2}
 $$
 
 Integrating acceleration over time yields velocity, and integrating velocity over time yields position.
@@ -171,8 +169,7 @@ $$
 Square of the speed (using the addition formula $\cos A \cos B + \sin A \sin B = \cos(A - B)$):
 
 $$
-v_2^2 = \dot{x}_2^2 + \dot{y}_2^2
-= l_1^2 \dot{q}_1^2 + l_2^2 \dot{q}_2^2 + 2 l_1 l_2 \dot{q}_1 \dot{q}_2 \cos(q_1 - q_2)
+v_2^2 = \dot{x}_2^2 + \dot{y}_2^2 = l_1^2 \dot{q}_1^2 + l_2^2 \dot{q}_2^2 + 2 l_1 l_2 \dot{q}_1 \dot{q}_2 \cos(q_1 - q_2)
 $$
 
 ---
@@ -186,16 +183,13 @@ $$
 Substituting each term and expanding:
 
 $$
-T = \frac{1}{2} m_1 l_1^2 \dot{q}_1^2
-  + \frac{1}{2} m_2 \Bigl(l_1^2 \dot{q}_1^2 + l_2^2 \dot{q}_2^2 + 2 l_1 l_2 \dot{q}_1 \dot{q}_2 \cos(q_1 - q_2)\Bigr)
+T = \frac{1}{2} m_1 l_1^2 \dot{q}_1^2 + \frac{1}{2} m_2 \Bigl(l_1^2 \dot{q}_1^2 + l_2^2 \dot{q}_2^2 + 2 l_1 l_2 \dot{q}_1 \dot{q}_2 \cos(q_1 - q_2)\Bigr)
 $$
 
 Rearranging:
 
 $$
-T = \frac{1}{2}(m_1 + m_2) l_1^2 \dot{q}_1^2
-  + \frac{1}{2} m_2 l_2^2 \dot{q}_2^2
-  + m_2 l_1 l_2 \dot{q}_1 \dot{q}_2 \cos(q_1 - q_2)
+T = \frac{1}{2}(m_1 + m_2) l_1^2 \dot{q}_1^2 + \frac{1}{2} m_2 l_2^2 \dot{q}_2^2 + m_2 l_1 l_2 \dot{q}_1 \dot{q}_2 \cos(q_1 - q_2)
 $$
 
 ---
@@ -205,8 +199,7 @@ $$
 Taking the fixed end O as the reference height:
 
 $$
-U = m_1 g y_1 + m_2 g y_2
-  = -m_1 g l_1 \cos q_1 - m_2 g (l_1 \cos q_1 + l_2 \cos q_2)
+U = m_1 g y_1 + m_2 g y_2 = -m_1 g l_1 \cos q_1 - m_2 g (l_1 \cos q_1 + l_2 \cos q_2)
 $$
 
 $$
@@ -218,12 +211,7 @@ $$
 #### 4.3.6 Step 5: The Lagrangian
 
 $$
-L = T - U
-= \frac{1}{2}(m_1 + m_2) l_1^2 \dot{q}_1^2
-  + \frac{1}{2} m_2 l_2^2 \dot{q}_2^2
-  + m_2 l_1 l_2 \dot{q}_1 \dot{q}_2 \cos(q_1 - q_2)
-  + (m_1 + m_2) g l_1 \cos q_1
-  + m_2 g l_2 \cos q_2
+L = T - U = \frac{1}{2}(m_1 + m_2) l_1^2 \dot{q}_1^2 + \frac{1}{2} m_2 l_2^2 \dot{q}_2^2 + m_2 l_1 l_2 \dot{q}_1 \dot{q}_2 \cos(q_1 - q_2) + (m_1 + m_2) g l_1 \cos q_1 + m_2 g l_2 \cos q_2
 $$
 
 ---
@@ -243,34 +231,23 @@ $$
 Time derivative (note that $\frac{d}{dt}\cos(q_1 - q_2) = -\sin(q_1 - q_2)(\dot{q}_1 - \dot{q}_2)$):
 
 $$
-\frac{d}{dt}\frac{\partial L}{\partial \dot{q}_1}
-= (m_1 + m_2) l_1^2 \ddot{q}_1
-  + m_2 l_1 l_2 \ddot{q}_2 \cos(q_1 - q_2)
-  - m_2 l_1 l_2 \dot{q}_2 (\dot{q}_1 - \dot{q}_2) \sin(q_1 - q_2)
+\frac{d}{dt}\frac{\partial L}{\partial \dot{q}_1} = (m_1 + m_2) l_1^2 \ddot{q}_1 + m_2 l_1 l_2 \ddot{q}_2 \cos(q_1 - q_2) - m_2 l_1 l_2 \dot{q}_2 (\dot{q}_1 - \dot{q}_2) \sin(q_1 - q_2)
 $$
 
 $$
-\frac{\partial L}{\partial q_1}
-= -m_2 l_1 l_2 \dot{q}_1 \dot{q}_2 \sin(q_1 - q_2)
-  - (m_1 + m_2) g l_1 \sin q_1
+\frac{\partial L}{\partial q_1} = -m_2 l_1 l_2 \dot{q}_1 \dot{q}_2 \sin(q_1 - q_2) - (m_1 + m_2) g l_1 \sin q_1
 $$
 
 Collecting the velocity-dependent terms (factoring out $\sin(q_1-q_2)$):
 
 $$
-\frac{d}{dt}\frac{\partial L}{\partial \dot{q}_1} - \frac{\partial L}{\partial q_1}
-\ni -m_2 l_1 l_2 \sin(q_1 - q_2)\bigl[\dot{q}_2(\dot{q}_1 - \dot{q}_2) - \dot{q}_1 \dot{q}_2\bigr]
-= m_2 l_1 l_2 \sin(q_1 - q_2)\thinspace  \dot{q}_2^2
+\frac{d}{dt}\frac{\partial L}{\partial \dot{q}_1} - \frac{\partial L}{\partial q_1} \ni -m_2 l_1 l_2 \sin(q_1 - q_2)\bigl[\dot{q}_2(\dot{q}_1 - \dot{q}_2) - \dot{q}_1 \dot{q}_2\bigr] = m_2 l_1 l_2 \sin(q_1 - q_2)\thinspace  \dot{q}_2^2
 $$
 
 **Equation of motion for $q_1$**:
 
 $$
-(m_1 + m_2) l_1^2\thinspace  \ddot{q}_1
-+ m_2 l_1 l_2 \cos(q_1 - q_2)\thinspace  \ddot{q}_2
-+ m_2 l_1 l_2 \sin(q_1 - q_2)\thinspace  \dot{q}_2^2
-+ (m_1 + m_2) g l_1 \sin q_1 = \tau_1
-\qquad (A)
+(m_1 + m_2) l_1^2\thinspace  \ddot{q}_1 + m_2 l_1 l_2 \cos(q_1 - q_2)\thinspace  \ddot{q}_2 + m_2 l_1 l_2 \sin(q_1 - q_2)\thinspace  \dot{q}_2^2 + (m_1 + m_2) g l_1 \sin q_1 = \tau_1 \qquad (A)
 $$
 
 ---
@@ -282,34 +259,23 @@ $$
 $$
 
 $$
-\frac{d}{dt}\frac{\partial L}{\partial \dot{q}_2}
-= m_2 l_2^2 \ddot{q}_2
-  + m_2 l_1 l_2 \ddot{q}_1 \cos(q_1 - q_2)
-  - m_2 l_1 l_2 \dot{q}_1 (\dot{q}_1 - \dot{q}_2) \sin(q_1 - q_2)
+\frac{d}{dt}\frac{\partial L}{\partial \dot{q}_2} = m_2 l_2^2 \ddot{q}_2 + m_2 l_1 l_2 \ddot{q}_1 \cos(q_1 - q_2) - m_2 l_1 l_2 \dot{q}_1 (\dot{q}_1 - \dot{q}_2) \sin(q_1 - q_2)
 $$
 
 $$
-\frac{\partial L}{\partial q_2}
-= m_2 l_1 l_2 \dot{q}_1 \dot{q}_2 \sin(q_1 - q_2)
-  - m_2 g l_2 \sin q_2
+\frac{\partial L}{\partial q_2} = m_2 l_1 l_2 \dot{q}_1 \dot{q}_2 \sin(q_1 - q_2) - m_2 g l_2 \sin q_2
 $$
 
 Collecting the velocity-dependent terms:
 
 $$
-\frac{d}{dt}\frac{\partial L}{\partial \dot{q}_2} - \frac{\partial L}{\partial q_2}
-\ni -m_2 l_1 l_2 \sin(q_1 - q_2)\bigl[\dot{q}_1(\dot{q}_1 - \dot{q}_2) + \dot{q}_1 \dot{q}_2\bigr]
-= -m_2 l_1 l_2 \sin(q_1 - q_2)\thinspace  \dot{q}_1^2
+\frac{d}{dt}\frac{\partial L}{\partial \dot{q}_2} - \frac{\partial L}{\partial q_2} \ni -m_2 l_1 l_2 \sin(q_1 - q_2)\bigl[\dot{q}_1(\dot{q}_1 - \dot{q}_2) + \dot{q}_1 \dot{q}_2\bigr] = -m_2 l_1 l_2 \sin(q_1 - q_2)\thinspace  \dot{q}_1^2
 $$
 
 **Equation of motion for $q_2$**:
 
 $$
-m_2 l_1 l_2 \cos(q_1 - q_2)\thinspace  \ddot{q}_1
-+ m_2 l_2^2\thinspace  \ddot{q}_2
-- m_2 l_1 l_2 \sin(q_1 - q_2)\thinspace  \dot{q}_1^2
-+ m_2 g l_2 \sin q_2 = \tau_2
-\qquad (B)
+m_2 l_1 l_2 \cos(q_1 - q_2)\thinspace  \ddot{q}_1 + m_2 l_2^2\thinspace  \ddot{q}_2 - m_2 l_1 l_2 \sin(q_1 - q_2)\thinspace  \dot{q}_1^2 + m_2 g l_2 \sin q_2 = \tau_2 \qquad (B)
 $$
 
 ---
@@ -319,30 +285,13 @@ $$
 Collecting (A) and (B) into matrix form:
 
 $$
-\underbrace{
-\begin{bmatrix}
-(m_1+m_2)\thinspace l_1^2 & m_2\thinspace l_1 l_2 \cos(q_1-q_2)  \cr 
-m_2\thinspace l_1 l_2 \cos(q_1-q_2) & m_2\thinspace l_2^2
-\end{bmatrix}
-}_{M(q)}
-\begin{bmatrix} \ddot{q}_1  \cr  \ddot{q}_2 \end{bmatrix}
-+
-\underbrace{
-\begin{bmatrix}
-m_2\thinspace l_1 l_2 \sin(q_1-q_2)\thinspace \dot{q}_2^2 + (m_1+m_2)\thinspace g\thinspace l_1 \sin q_1  \cr 
--m_2\thinspace l_1 l_2 \sin(q_1-q_2)\thinspace \dot{q}_1^2 + m_2\thinspace g\thinspace l_2 \sin q_2
-\end{bmatrix}
-}_{h(q,\dot{q})}
-=
-\begin{bmatrix} \tau_1  \cr  \tau_2 \end{bmatrix}
+\underbrace{ \begin{bmatrix} (m_1+m_2)\thinspace l_1^2 & m_2\thinspace l_1 l_2 \cos(q_1-q_2)  \cr m_2\thinspace l_1 l_2 \cos(q_1-q_2) & m_2\thinspace l_2^2 \end{bmatrix} }_{M(q)} \begin{bmatrix} \ddot{q}_1  \cr  \ddot{q}_2 \end{bmatrix} + \underbrace{ \begin{bmatrix} m_2\thinspace l_1 l_2 \sin(q_1-q_2)\thinspace \dot{q}_2^2 + (m_1+m_2)\thinspace g\thinspace l_1 \sin q_1  \cr -m_2\thinspace l_1 l_2 \sin(q_1-q_2)\thinspace \dot{q}_1^2 + m_2\thinspace g\thinspace l_2 \sin q_2 \end{bmatrix} }_{h(q,\dot{q})} = \begin{bmatrix} \tau_1  \cr  \tau_2 \end{bmatrix}
 $$
 
 **Components of the inertia matrix $M(q)$ (symmetric positive definite)**:
 
 $$
-M_{11} = (m_1 + m_2)\thinspace l_1^2, \quad
-M_{22} = m_2\thinspace l_2^2, \quad
-M_{12} = M_{21} = m_2\thinspace l_1 l_2 \cos(q_1 - q_2)
+M_{11} = (m_1 + m_2)\thinspace l_1^2, \quad M_{22} = m_2\thinspace l_2^2, \quad M_{12} = M_{21} = m_2\thinspace l_1 l_2 \cos(q_1 - q_2)
 $$
 
 Because $M_{12}$ depends on the posture $q_1 - q_2$, the strength of the inertial coupling between the two links varies with the posture.
@@ -437,13 +386,11 @@ In passive walking, the velocity changes discontinuously at the instant the swin
 From conservation of momentum (impulse) before and after impact, the following equation holds:
 
 $$
-M(q)\thinspace \dot{q}^{+} = M(q)\thinspace \dot{q}^{-} + J_I(q)^\top \lambda_I
-\qquad (\text{impact equation})
+M(q)\thinspace \dot{q}^{+} = M(q)\thinspace \dot{q}^{-} + J_I(q)^\top \lambda_I \qquad (\text{impact equation})
 $$
 
 $$
-J_I(q)\thinspace \dot{q}^{+} = 0
-\qquad (\text{post-impact velocity constraint})
+J_I(q)\thinspace \dot{q}^{+} = 0 \qquad (\text{post-impact velocity constraint})
 $$
 
 Here the superscripts $^-$ and $^+$ denote the instants immediately before and immediately after impact, respectively.
@@ -463,12 +410,7 @@ $$
 At the moment of impact, the support leg and the swing leg are swapped (leg length $l$, incline angle $\phi$):
 
 $$
-q^+ = \begin{bmatrix}
-x^- + l\sin\theta_1^- - l\sin\theta_2^-  \cr 
-z^- + l\cos\theta_1^- - l\cos\theta_2^-  \cr 
-\theta_2^-  \cr 
-\theta_1^-
-\end{bmatrix}
+q^+ = \begin{bmatrix} x^- + l\sin\theta_1^- - l\sin\theta_2^-  \cr z^- + l\cos\theta_1^- - l\cos\theta_2^-  \cr \theta_2^-  \cr \theta_1^- \end{bmatrix}
 $$
 
 ### 7.3 Impact Detection
@@ -488,8 +430,7 @@ crosses zero from the negative direction (and $\dot{f} > 0$), where $\phi$ is th
 There are mainly four methods for solving the derived equations of motion (differential equations). Here we use **simple harmonic motion**
 
 $$
-m\ddot{x} + kx = 0, \qquad \omega_n = \sqrt{\frac{k}{m}}
-\qquad (\text{simple harmonic motion})
+m\ddot{x} + kx = 0, \qquad \omega_n = \sqrt{\frac{k}{m}} \qquad (\text{simple harmonic motion})
 $$
 
 as a common example and explain each method in detail. The initial conditions are $x(0) = a$ and $\dot{x}(0) = 0$ (zero initial velocity).
@@ -521,17 +462,13 @@ $$
 Separate variables on both sides and integrate:
 
 $$
-p\thinspace dp = -\omega_n^2 x\thinspace dx
-\quad\Longrightarrow\quad
-\frac{p^2}{2} = -\frac{\omega_n^2 x^2}{2} + C_1
+p\thinspace dp = -\omega_n^2 x\thinspace dx \quad\Longrightarrow\quad \frac{p^2}{2} = -\frac{\omega_n^2 x^2}{2} + C_1
 $$
 
 Substituting the initial conditions $x(0)=a$, $p(0)=0$ gives $C_1 = \dfrac{\omega_n^2 a^2}{2}$, hence
 
 $$
-p^2 = \omega_n^2\bigl(a^2 - x^2\bigr)
-\quad\Longrightarrow\quad
-\frac{dx}{dt} = -\omega_n\sqrt{a^2 - x^2}
+p^2 = \omega_n^2\bigl(a^2 - x^2\bigr) \quad\Longrightarrow\quad \frac{dx}{dt} = -\omega_n\sqrt{a^2 - x^2}
 $$
 
 (The minus sign corresponds to $x$ beginning to decrease from $a$.)
@@ -547,9 +484,7 @@ $$
 Substituting $x = a\sin\varphi$ gives $dx = a\cos\varphi\thinspace d\varphi$ and $\sqrt{a^2-x^2} = a\cos\varphi$, so
 
 $$
-d\varphi = -\omega_n\thinspace dt
-\quad\Longrightarrow\quad
-\varphi = -\omega_n t + C_2
+d\varphi = -\omega_n\thinspace dt \quad\Longrightarrow\quad \varphi = -\omega_n t + C_2
 $$
 
 From the initial condition $x(0)=a$ we have $\sin\varphi(0)=1$, i.e., $C_2 = \dfrac{\pi}{2}$.
@@ -569,15 +504,13 @@ $$
 #### Step 1: Assuming a Power Series
 
 $$
-x(t) = \sum_{n=0}^{\infty} a_n\thinspace t^n
-= a_0 + a_1 t + a_2 t^2 + a_3 t^3 + \cdots
+x(t) = \sum_{n=0}^{\infty} a_n\thinspace t^n = a_0 + a_1 t + a_2 t^2 + a_3 t^3 + \cdots
 $$
 
 The second derivative is
 
 $$
-\ddot{x}(t) = \sum_{n=2}^{\infty} n(n-1)\thinspace a_n\thinspace t^{n-2}
-= 2a_2 + 6a_3 t + 12a_4 t^2 + \cdots
+\ddot{x}(t) = \sum_{n=2}^{\infty} n(n-1)\thinspace a_n\thinspace t^{n-2} = 2a_2 + 6a_3 t + 12a_4 t^2 + \cdots
 $$
 
 #### Step 2: Substitution into the Equation
@@ -601,9 +534,7 @@ Because $a_1 = 0$, all odd-order coefficients are zero ($a_1 = a_3 = a_5 = \cdot
 Compute the even-order coefficients successively:
 
 $$
-a_2 = -\frac{\omega_n^2}{2}\thinspace a, \quad
-a_4 = \frac{\omega_n^4}{24}\thinspace a, \quad
-a_6 = -\frac{\omega_n^6}{720}\thinspace a, \quad \ldots
+a_2 = -\frac{\omega_n^2}{2}\thinspace a, \quad a_4 = \frac{\omega_n^4}{24}\thinspace a, \quad a_6 = -\frac{\omega_n^6}{720}\thinspace a, \quad \ldots
 $$
 
 General term:

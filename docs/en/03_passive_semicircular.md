@@ -55,8 +55,7 @@ $$
 (see [2] §3.1.1). Here we collect the nonlinear terms as $h(q,\dot{q}) = C(q,\dot{q})\thinspace \dot{q} + g(q)$. Because passive walking **uses no actuation force**, setting $u = 0$ eliminates the control-input term on the right-hand side, giving
 
 $$
-M(q)\thinspace \ddot{q} + h(q,\dot{q}) = J(q)^{\top}\lambda + J_{\mu}(\dot{q})^{\top}\lambda
-\qquad (3.1)
+M(q)\thinspace \ddot{q} + h(q,\dot{q}) = J(q)^{\top}\lambda + J_{\mu}(\dot{q})^{\top}\lambda \qquad (3.1)
 $$
 
 The difference from the point-foot model (2.1) is that the **slipping-friction force term $J_\mu(\dot{q})^\top\lambda$ is added** to the right-hand side. Combining the Jacobians of the floor reaction force and the friction force into one by defining $\hat{J}^{\top} = J^{\top} + J_{\mu}^{\top}$, the equations of motion can be written compactly as
@@ -101,8 +100,7 @@ $$
 **Velocity constraint**: If the stance-leg contact point is allowed to slip along the slope, the velocity constraint against slipping in the slope direction becomes, using the contact-point velocity, the single equation
 
 $$
-\dot{\bar{x}}\thinspace \tan\phi + \dot{\bar{z}} = 0
-\qquad (3.2)
+\dot{\bar{x}}\thinspace \tan\phi + \dot{\bar{z}} = 0 \qquad (3.2)
 $$
 
 (see [2] §3.1.1). Substituting the contact-point velocity above gives
@@ -124,8 +122,7 @@ $$
 Coulomb kinetic friction acts between the stance-leg contact point and the slope. The direction of the friction force is opposite to the direction of the slip velocity of the contact point, and its magnitude is proportional to the normal force. For the slip velocity, we use the **tangential velocity of the contact point** $\dot{\bar{x}} = \dot{x} + R\dot{\theta}_1\cos\theta_1$ obtained in §3.3 (for the point foot, $R = 0$, so it coincides with $\dot{x}$). Letting the friction coefficient be $\mu_0$, the (signed) friction-force coefficient is formulated as
 
 $$
-\mu = -\mu_{0} \tanh\negthinspace \left(\dfrac{c\thinspace (\dot{x} + R\dot{\theta}_1\cos\theta_1)}{\cos\phi}\right)
-\qquad (3.3)
+\mu = -\mu_{0} \tanh\negthinspace \left(\dfrac{c\thinspace (\dot{x} + R\dot{\theta}_1\cos\theta_1)}{\cos\phi}\right) \qquad (3.3)
 $$
 
 (see [2] §3.1.1). The tanh is used to prevent the numerical oscillation (chattering) that occurs when the sign of the friction force reverses near zero slip velocity. The value c = 100 is the one used in Reference [2]. This $\mu$ corresponds to `m_val` in the implementation (`get_N.hpp`) and to the friction velocity `v_tan = dx + R*dth1*cos(th1)`.
@@ -193,8 +190,7 @@ crosses zero (from the negative side to the positive side) (see [2] §3.1.2).
 The impact is treated as an inelastic collision, and from conservation of momentum the velocity map
 
 $$
-M(q)\thinspace \dot{q}^{+} = M(q)\thinspace \dot{q}^{-} + J_{I}(q)^{\top}\lambda_{I}
-\qquad (3.4)
+M(q)\thinspace \dot{q}^{+} = M(q)\thinspace \dot{q}^{-} + J_{I}(q)^{\top}\lambda_{I} \qquad (3.4)
 $$
 
 is obtained. The constraint Jacobian at impact, $J_I$, takes a complex form when slipping contact is allowed. Specifically, it accounts for both the condition on the velocity of the new support-leg (former swing-leg) tip and the slipping constraint (see [2] §3.2).

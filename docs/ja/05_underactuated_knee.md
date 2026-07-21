@@ -59,8 +59,7 @@ $$
 ラグランジュ方程式から、立脚相の運動方程式は
 
 $$
-M(q)\thinspace \ddot{q} + h(q,\dot{q}) = S\thinspace u + J(q)^{\top}\lambda
-\qquad (5.1)
+M(q)\thinspace \ddot{q} + h(q,\dot{q}) = S\thinspace u + J(q)^{\top}\lambda \qquad (5.1)
 $$
 
 として得られます。受動歩行モデル（坂モデル 2.1, 3.1）との決定的な違いは、**右辺に駆動トルク項 $S\thinspace u$ が加わる** 点です。
@@ -111,14 +110,7 @@ $$
 両脚が床面に同時に接地し、それぞれの足が転がり（rolling）拘束を受けることから、4つの速度拘束式が導かれます（[3] §3）。これを行列形式にまとめたものが **4×5 の J_DLS** です：
 
 $$
-J_{\mathrm{DLS}} =
-\begin{bmatrix}
-\text{前足の転がり拘束 (x方向)}  \cr 
-\text{前足の転がり拘束 (z方向)}  \cr 
-\text{後足の転がり拘束 (x方向)}  \cr 
-\text{後足の転がり拘束 (z方向)}
-\end{bmatrix}
-\in \mathbb{R}^{4 \times 5}
+J_{\mathrm{DLS}} = \begin{bmatrix} \text{前足の転がり拘束 (x方向)}  \cr \text{前足の転がり拘束 (z方向)}  \cr \text{後足の転がり拘束 (x方向)}  \cr \text{後足の転がり拘束 (z方向)} \end{bmatrix} \in \mathbb{R}^{4 \times 5}
 $$
 
 各行の具体的な成分は、前脚・後脚それぞれの半円足接地点の速度がゼロとなる条件から導出されます（[3] §2-3 の詳細計算を参照）。
@@ -128,12 +120,7 @@ $$
 支持脚（前脚）のみが接地している状態では、拘束式は2本になり **2×5 の J_SLS** となります：
 
 $$
-J_{\mathrm{SLS}} =
-\begin{bmatrix}
-\text{支持脚の転がり拘束 (x方向)}  \cr 
-\text{支持脚の転がり拘束 (z方向)}
-\end{bmatrix}
-\in \mathbb{R}^{2 \times 5}
+J_{\mathrm{SLS}} = \begin{bmatrix} \text{支持脚の転がり拘束 (x方向)}  \cr \text{支持脚の転がり拘束 (z方向)} \end{bmatrix} \in \mathbb{R}^{2 \times 5}
 $$
 
 ### 4.3 DLS→SLS の遷移条件
@@ -205,8 +192,7 @@ $$
 **Step 2**: 出力の2階微分を計算すると、
 
 $$
-\ddot{y} = A(q)\thinspace u - B(q,\dot{q})
-\qquad (5.2)
+\ddot{y} = A(q)\thinspace u - B(q,\dot{q}) \qquad (5.2)
 $$
 
 の形になります。ここで
@@ -228,8 +214,7 @@ $$
 **Step 4**: 仮想入力 v を PD 制御で与えます。
 
 $$
-v = -K_{D}\thinspace \dot{y} + K_{P}(y_{d} - y)
-\qquad (5.3)
+v = -K_{D}\thinspace \dot{y} + K_{P}(y_{d} - y) \qquad (5.3)
 $$
 
 目標出力 y_d は両膝の目標角

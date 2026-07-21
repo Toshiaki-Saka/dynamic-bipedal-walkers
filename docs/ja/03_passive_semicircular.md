@@ -55,8 +55,7 @@ $$
 と書けます（[2] §3.1.1）。ここで非線形項を $h(q,\dot{q}) = C(q,\dot{q})\thinspace \dot{q} + g(q)$ とまとめます。受動歩行では**駆動力を用いない**ため $u = 0$ とすると、右辺の制御入力項が消えて
 
 $$
-M(q)\thinspace \ddot{q} + h(q,\dot{q}) = J(q)^{\top}\lambda + J_{\mu}(\dot{q})^{\top}\lambda
-\qquad (3.1)
+M(q)\thinspace \ddot{q} + h(q,\dot{q}) = J(q)^{\top}\lambda + J_{\mu}(\dot{q})^{\top}\lambda \qquad (3.1)
 $$
 
 となります。点足モデル (2.1) との違いは、右辺に **滑り摩擦力の項 $J_\mu(\dot{q})^\top\lambda$ が追加** されている点です。床反力と摩擦力のヤコビ行列を1本にまとめて $\hat{J}^{\top} = J^{\top} + J_{\mu}^{\top}$ と定義すると、運動方程式は
@@ -103,8 +102,7 @@ $$
 **速度拘束**：支持脚接地点が斜面に沿って滑ることを許すと、斜面方向への滑りに対する速度拘束は接地点速度を用いて
 
 $$
-\dot{\bar{x}}\thinspace \tan\phi + \dot{\bar{z}} = 0
-\qquad (3.2)
+\dot{\bar{x}}\thinspace \tan\phi + \dot{\bar{z}} = 0 \qquad (3.2)
 $$
 
 の1本のみとなります（[2] §3.1.1）。上の接地点速度を代入すると
@@ -126,8 +124,7 @@ $$
 支持脚接地点と斜面の間にクーロン動摩擦が作用します。摩擦力の方向は接地点の滑り速度の方向と逆向きで、その大きさは垂直抗力に比例します。滑り速度には、§3.3 で求めた**接地点の接線速度** $\dot{\bar{x}} = \dot{x} + R\dot{\theta}_1\cos\theta_1$ を用います（点足では $R = 0$ なので $\dot{x}$ に一致します）。摩擦係数を $\mu_0$ とすると、摩擦力係数（符号付き）は
 
 $$
-\mu = -\mu_{0} \tanh\negthinspace \left(\dfrac{c\thinspace (\dot{x} + R\dot{\theta}_1\cos\theta_1)}{\cos\phi}\right)
-\qquad (3.3)
+\mu = -\mu_{0} \tanh\negthinspace \left(\dfrac{c\thinspace (\dot{x} + R\dot{\theta}_1\cos\theta_1)}{\cos\phi}\right) \qquad (3.3)
 $$
 
 として定式化されます（[2] §3.1.1）。tanh を用いるのは、滑り速度がゼロ付近で摩擦力の符号が反転する際の数値振動（チャタリング）を防ぐためです。c = 100 が文献[2]での使用値です。この $\mu$ が、実装（`get_N.hpp`）の `m_val` と摩擦速度 `v_tan = dx + R*dth1*cos(th1)` に対応します。
@@ -195,8 +192,7 @@ $$
 衝突は非弾性衝突として扱われ、運動量保存則から速度の写像
 
 $$
-M(q)\thinspace \dot{q}^{+} = M(q)\thinspace \dot{q}^{-} + J_{I}(q)^{\top}\lambda_{I}
-\qquad (3.4)
+M(q)\thinspace \dot{q}^{+} = M(q)\thinspace \dot{q}^{-} + J_{I}(q)^{\top}\lambda_{I} \qquad (3.4)
 $$
 
 が得られます。衝突時の拘束ヤコビ行列 $J_I$ は、滑り接触を許す場合に複雑な形を取ります。具体的には、新しい支持脚（旧遊脚）先端の速度に対する条件と、滑り拘束の両方を考慮した形になります（[2] §3.2）。

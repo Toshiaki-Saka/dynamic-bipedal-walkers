@@ -59,8 +59,7 @@ Because the hip joint angle is determined dependently from the relationship betw
 From the Lagrange equations, the equations of motion in the stance phase are obtained as
 
 $$
-M(q)\thinspace \ddot{q} + h(q,\dot{q}) = S\thinspace u + J(q)^{\top}\lambda
-\qquad (5.1)
+M(q)\thinspace \ddot{q} + h(q,\dot{q}) = S\thinspace u + J(q)^{\top}\lambda \qquad (5.1)
 $$
 
 The decisive difference from the passive walking models (Saka models 2.1, 3.1) is that **a driving torque term $S\thinspace u$ is added on the right-hand side**.
@@ -111,14 +110,7 @@ In reference [3] §3, the walking motion of this model is composed of the follow
 Since both legs are simultaneously in contact with the ground surface and each foot is subject to a rolling constraint, four velocity constraint equations are derived ([3] §3). Collecting these in matrix form gives the **4×5 J_DLS**:
 
 $$
-J_{\mathrm{DLS}} =
-\begin{bmatrix}
-\text{front-foot rolling constraint (x direction)}  \cr 
-\text{front-foot rolling constraint (z direction)}  \cr 
-\text{rear-foot rolling constraint (x direction)}  \cr 
-\text{rear-foot rolling constraint (z direction)}
-\end{bmatrix}
-\in \mathbb{R}^{4 \times 5}
+J_{\mathrm{DLS}} = \begin{bmatrix} \text{front-foot rolling constraint (x direction)}  \cr \text{front-foot rolling constraint (z direction)}  \cr \text{rear-foot rolling constraint (x direction)}  \cr \text{rear-foot rolling constraint (z direction)} \end{bmatrix} \in \mathbb{R}^{4 \times 5}
 $$
 
 The specific components of each row are derived from the condition that the velocity of the semicircular-foot contact point of the front leg and the rear leg respectively is zero (see the detailed calculations in [3] §2-3).
@@ -128,12 +120,7 @@ The specific components of each row are derived from the condition that the velo
 In the state where only the support leg (front leg) is in contact with the ground, there are two constraint equations, giving the **2×5 J_SLS**:
 
 $$
-J_{\mathrm{SLS}} =
-\begin{bmatrix}
-\text{support-leg rolling constraint (x direction)}  \cr 
-\text{support-leg rolling constraint (z direction)}
-\end{bmatrix}
-\in \mathbb{R}^{2 \times 5}
+J_{\mathrm{SLS}} = \begin{bmatrix} \text{support-leg rolling constraint (x direction)}  \cr \text{support-leg rolling constraint (z direction)} \end{bmatrix} \in \mathbb{R}^{2 \times 5}
 $$
 
 ### 4.3 DLS→SLS Transition Condition
@@ -205,8 +192,7 @@ This extracts the joint angles of both knees as the output.
 **Step 2**: Computing the second derivative of the output yields the form
 
 $$
-\ddot{y} = A(q)\thinspace u - B(q,\dot{q})
-\qquad (5.2)
+\ddot{y} = A(q)\thinspace u - B(q,\dot{q}) \qquad (5.2)
 $$
 
 Here
@@ -226,8 +212,7 @@ so that "ÿ = v," the complex nonlinear system turns into the simple **double in
 **Step 4**: The virtual input v is given by PD control.
 
 $$
-v = -K_{D}\thinspace \dot{y} + K_{P}(y_{d} - y)
-\qquad (5.3)
+v = -K_{D}\thinspace \dot{y} + K_{P}(y_{d} - y) \qquad (5.3)
 $$
 
 The target output y_d is given as the target angles of both knees:

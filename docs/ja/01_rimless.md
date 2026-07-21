@@ -37,8 +37,7 @@ JAIST Repository: <https://hdl.handle.net/10119/11545>
 立脚相の運動は、支持脚スポーク角 θ のみで記述される **1自由度** の運動です。論文[1] では、まず非線形の運動方程式
 
 $$
-m l^{2}\ddot{\theta} - m g l \sin\theta = 0
-\qquad (1)
+m l^{2}\ddot{\theta} - m g l \sin\theta = 0 \qquad (1)
 $$
 
 から出発しています（[1], 式 (1)）。ここで m はスポーク質量、l は脚長、g は重力加速度です。
@@ -46,9 +45,7 @@ $$
 これを $\theta = \dot{\theta} = 0$ のまわりで線形近似すると、
 
 $$
-\ddot{\theta} = \omega^{2} \theta, \qquad
-\omega := \sqrt{\dfrac{g}{l}}
-\qquad (2)
+\ddot{\theta} = \omega^{2} \theta, \qquad \omega := \sqrt{\dfrac{g}{l}} \qquad (2)
 $$
 
 となります（[1], 式 (2)）。これは線形振り子の方程式と同じ形ですが、符号が逆で、平衡点 $\theta = 0$ が **不安定** な点（倒立点）であることを示しています。
@@ -58,19 +55,13 @@ $$
 状態ベクトルを $x = [\theta, \dot{\theta}]^{\top}$ とおくと、線形化モデルは
 
 $$
-\dfrac{d}{dt}
-\begin{bmatrix} \theta  \cr  \dot{\theta} \end{bmatrix}
-=
-\begin{bmatrix} 0 & 1  \cr  \omega^{2} & 0 \end{bmatrix}
-\begin{bmatrix} \theta  \cr  \dot{\theta} \end{bmatrix}
-\qquad (3)
+\dfrac{d}{dt} \begin{bmatrix} \theta  \cr  \dot{\theta} \end{bmatrix} = \begin{bmatrix} 0 & 1  \cr  \omega^{2} & 0 \end{bmatrix} \begin{bmatrix} \theta  \cr  \dot{\theta} \end{bmatrix} \qquad (3)
 $$
 
 と書けます。この線形システムの解析解は
 
 $$
-\theta(t) = A_{1}\cosh(\omega t) + A_{2}\sinh(\omega t)
-\qquad (4)
+\theta(t) = A_{1}\cosh(\omega t) + A_{2}\sinh(\omega t) \qquad (4)
 $$
 
 の形になり、双曲線関数で表される運動を示します（[1], 式 (4)〜(6) 周辺）。
@@ -100,10 +91,7 @@ $$
 立脚相が進み、次のスポーク先端が斜面に接触する瞬間、運動は不連続に切り替わります。文献[1] §3.1では、この衝突を **完全非弾性衝突** として扱い、運動量保存則から角速度の写像
 
 $$
-\dot{\theta}^{+}_{i} = \nu\thinspace \dot{\theta}^{-}_{i},
-\qquad
-\nu := \dfrac{I + m l^{2} \cos(2\alpha)}{I + m l^{2}}
-\qquad (5)
+\dot{\theta}^{+}_{i} = \nu\thinspace \dot{\theta}^{-}_{i}, \qquad \nu := \dfrac{I + m l^{2} \cos(2\alpha)}{I + m l^{2}} \qquad (5)
 $$
 
 を導いています。ここで ν は衝突による角速度の減衰比（0 < ν < 1）、添字 (−) は衝突直前、(+) は衝突直後を表します。I は脚フレームの慣性モーメントです（[1] では脚先まわりのものとして定義されています）。
@@ -117,16 +105,13 @@ $n = 8$（$\alpha = \pi/4$）の場合、ν は $0 < \nu < 1$ の範囲の定数
 定常軌道からの角速度の微小ずれ Δθ̇ に対して、立脚相での状態誤差遷移は次の1次変換で記述されます（[1], §3）：
 
 $$
-\Delta\dot{\theta}^{-}_{i+1}\bigl|_{\text{立脚終了直前}} = \bar{Q}\thinspace \Delta\dot{\theta}^{+}_{i}\bigl|_{\text{立脚開始直後}}, \qquad
-\bar{Q} := \cosh(\omega T^{*}) - \nu\thinspace \sinh(\omega T^{*})
-\qquad (7)
+\Delta\dot{\theta}^{-}_{i+1}\bigl|_{\text{立脚終了直前}} = \bar{Q}\thinspace \Delta\dot{\theta}^{+}_{i}\bigl|_{\text{立脚開始直後}}, \qquad \bar{Q} := \cosh(\omega T^{*}) - \nu\thinspace \sinh(\omega T^{*}) \qquad (7)
 $$
 
 ここで T* は定常歩行の立脚周期です。文献[1]はさらに、T* を陽に含まない形へ整理できることを示し、最終的に
 
 $$
-\bar{Q} = \dfrac{\dot{\theta}^{+}_{\mathrm{eq}}}{\dot{\theta}^{-}_{\mathrm{eq}}}
-\qquad (7')
+\bar{Q} = \dfrac{\dot{\theta}^{+}_{\mathrm{eq}}}{\dot{\theta}^{-}_{\mathrm{eq}}} \qquad (7')
 $$
 
 という**角速度比**（定常歩行での衝突直後・直前の角速度の比）として Q̄ が表現できることを示しました（[1], 式 (24) 付近）。
@@ -144,8 +129,7 @@ $$
 1歩全体（立脚相 + 衝突）での誤差遷移は
 
 $$
-\Delta\dot{\theta}^{-}_{i+1} = \underbrace{\bar{Q}\thinspace \bar{R}}_{\text{1歩の遷移係数}}\thinspace \Delta\dot{\theta}^{-}_{i}
-\qquad (8)
+\Delta\dot{\theta}^{-}_{i+1} = \underbrace{\bar{Q}\thinspace \bar{R}}_{\text{1歩の遷移係数}}\thinspace \Delta\dot{\theta}^{-}_{i} \qquad (8)
 $$
 
 として記述でき、文献[1]はこの積が **ポアンカレ写像の線形化** に等しいことを示しました。
@@ -155,8 +139,7 @@ $$
 文献[1]の最重要な結論のひとつは、**受動リムレスホイールのポアンカレ写像の乗数が cos²α である** ということです（[1], 式 (29)）：
 
 $$
-\bar{Q}\thinspace \bar{R} = \cos^{2}\alpha
-\qquad (9)
+\bar{Q}\thinspace \bar{R} = \cos^{2}\alpha \qquad (9)
 $$
 
 $n = 8$（$\alpha = \pi/4$）では $\cos^{2}(\pi/4) = 1/2 < 1$ であり、これにより **任意のパラメータ・初期条件に対して漸近安定性が保証** されます。
@@ -168,9 +151,7 @@ $n = 8$（$\alpha = \pi/4$）では $\cos^{2}(\pi/4) = 1/2 < 1$ であり、こ�
 定常歩行の均衡点まわりで、力学的エネルギーを2次形式で近似すると
 
 $$
-E(x) = P_{\max} + \dfrac{1}{2} x^{\top} W_{0}\thinspace  x, \qquad
-W_{0} = \mathrm{diag}(-mgl,\thickspace  ml^{2})
-\qquad (10)
+E(x) = P_{\max} + \dfrac{1}{2} x^{\top} W_{0}\thinspace  x, \qquad W_{0} = \mathrm{diag}(-mgl,\thickspace  ml^{2}) \qquad (10)
 $$
 
 と書けます（[1], §3.2）。ここで $x = [\theta, \dot{\theta}]^{\top}$ は状態ベクトル、$P_{\max} = mgl$ は転換点での最大ポテンシャルです。このエネルギー関数が受動歩行の安定性解析に使われます。
@@ -330,8 +311,7 @@ n を変えるとリミットサイクルの形が変わります。
 足首トルク u を加えると運動方程式は
 
 $$
-ml^{2}\ddot{\theta} - mgl\sin\theta = u
-\qquad (11)
+ml^{2}\ddot{\theta} - mgl\sin\theta = u \qquad (11)
 $$
 
 となります。線形化すると
@@ -345,8 +325,7 @@ $$
 目標として、**有限歩数で状態誤差がゼロになる**（有限整定・デッドビート）歩容を考えます。デッドビートの条件は、1歩の遷移係数がゼロになること
 
 $$
-\bar{Q} = 0
-\qquad (12)
+\bar{Q} = 0 \qquad (12)
 $$
 
 に等しく、これが成り立てば1歩で誤差がゼロになります（[1], §4）。

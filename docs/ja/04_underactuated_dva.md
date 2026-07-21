@@ -71,8 +71,7 @@ $$
 ラグランジュ方程式から、立脚相の運動方程式は
 
 $$
-M(q)\thinspace \ddot{q} + h(q,\dot{q}) + K(q,\dot{q}) = J(q)^{\top}\lambda
-\qquad (4.1)
+M(q)\thinspace \ddot{q} + h(q,\dot{q}) + K(q,\dot{q}) = J(q)^{\top}\lambda \qquad (4.1)
 $$
 
 として得られます。坂モデル (2.1) や大島モデル (5.1) と比べた本モデルの特徴は、**左辺に動吸振器のバネ力・ダンパ力をまとめた項 $K(q,\dot{q})$ が加わる** 点です。
@@ -134,8 +133,7 @@ $$
 動吸振器の直動変位 $l_w$ を出力にとり、2階微分すると
 
 $$
-\ddot{l}_{w} = a(q)\thinspace u - b(q,\dot{q})
-\qquad (4.2)
+\ddot{l}_{w} = a(q)\thinspace u - b(q,\dot{q}) \qquad (4.2)
 $$
 
 の形になります。ここで $a(q)$、$b(q, \dot{q})$ は系の状態に依存する関数です。
@@ -157,8 +155,7 @@ $$
 仮想入力 v を PD 型で与えます。
 
 $$
-v = -K_{p}(\theta - \theta_{d}) - K_{d}\thinspace \dot{\theta}
-\qquad (4.3)
+v = -K_{p}(\theta - \theta_{d}) - K_{d}\thinspace \dot{\theta} \qquad (4.3)
 $$
 
 目標変位 θ_d からのズレに比例（K_p）し、速度に比例（K_d）して抑制するトルクを発生させ、動吸振器を望ましい状態へ収束させます。

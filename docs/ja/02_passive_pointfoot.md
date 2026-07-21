@@ -65,8 +65,7 @@ $$
 に代入して整理すると、立脚相の運動方程式は標準形
 
 $$
-M(q)\thinspace \ddot{q} + h(q,\dot{q}) = J(q)^{\top}\lambda
-\qquad (2.1)
+M(q)\thinspace \ddot{q} + h(q,\dot{q}) = J(q)^{\top}\lambda \qquad (2.1)
 $$
 
 として得られます。ここで $M(q)$ は $4\times4$ の対称な慣性行列、$h(q, \dot{q})$ は遠心力・コリオリ力・重力をまとめた非線形項、$J(q)^\top\lambda$ は床面拘束による反力項、$\lambda$ は未定乗数（ラグランジュ乗数）です。
@@ -98,8 +97,7 @@ $$
 点足モデルでは支持脚接地点が斜面に固定されているため、速度拘束として
 
 $$
-J\thinspace \dot{q} = 0, \qquad
-J = \begin{bmatrix} 1 & 0 & 0 & 0  \cr  0 & 1 & 0 & 0 \end{bmatrix}
+J\thinspace \dot{q} = 0, \qquad J = \begin{bmatrix} 1 & 0 & 0 & 0  \cr  0 & 1 & 0 & 0 \end{bmatrix}
 $$
 
 が課されます。これは「x, z 方向の速度がゼロ」、すなわち接地点が動かないことを意味します。
@@ -133,8 +131,7 @@ $$
 接地の瞬間は非弾性衝突として扱われ、運動量保存則から速度の写像
 
 $$
-M(q)\thinspace \dot{q}^{+} = M(q)\thinspace \dot{q}^{-} + J_{I}(q)^{\top}\lambda_{I}
-\qquad (2.2)
+M(q)\thinspace \dot{q}^{+} = M(q)\thinspace \dot{q}^{-} + J_{I}(q)^{\top}\lambda_{I} \qquad (2.2)
 $$
 
 が得られます（[2] §2.1.2）。ここで添字 $(-)$ は衝突直前、$(+)$ は衝突直後を表し、$J_I(q)$ は衝突時のヤコビ行列、$\lambda_I$ は衝突力の力積を表す未定乗数ベクトルです。
@@ -142,10 +139,7 @@ $$
 衝突ヤコビ行列 J_I は、新しい支持脚（前脚）の先端の位置拘束から導出されます（[2] §2.1.2）：
 
 $$
-J_{I}(q) = \begin{bmatrix}
-1 & 0 & L\cos\theta_1 & -L\cos\theta_2  \cr 
-0 & 1 & -L\sin\theta_1 & L\sin\theta_2
-\end{bmatrix}
+J_{I}(q) = \begin{bmatrix} 1 & 0 & L\cos\theta_1 & -L\cos\theta_2  \cr 0 & 1 & -L\sin\theta_1 & L\sin\theta_2 \end{bmatrix}
 $$
 
 ここで $L = a + b$ は脚長です。
@@ -189,11 +183,7 @@ $$
 無次元パラメータは
 
 $$
-\alpha := \frac{\theta_1^- - \theta_2^-}{2} = \frac{\theta_2^+ - \theta_1^+}{2} > 0,
-\qquad
-\beta := \frac{a}{l},
-\qquad
-\gamma := \frac{m_H}{m}
+\alpha := \frac{\theta_1^- - \theta_2^-}{2} = \frac{\theta_2^+ - \theta_1^+}{2} > 0, \qquad \beta := \frac{a}{l}, \qquad \gamma := \frac{m_H}{m}
 $$
 
 で定義されます。$\alpha$ は衝突時の両脚の開き角の半分、$\beta$ は脚先から脚質量までの距離と脚長の比、$\gamma$ は腰質量と脚質量の比です。
@@ -264,9 +254,7 @@ $$
 **初期条件**（文献[2]での代表値）：
 
 $$
-q(0) = \begin{bmatrix} 0  \cr  0  \cr  -0.175  \cr  0.275 \end{bmatrix},
-\qquad
-\dot{q}(0) = \begin{bmatrix} 0  \cr  0  \cr  1.0  \cr  0.4 \end{bmatrix}
+q(0) = \begin{bmatrix} 0  \cr  0  \cr  -0.175  \cr  0.275 \end{bmatrix}, \qquad \dot{q}(0) = \begin{bmatrix} 0  \cr  0  \cr  1.0  \cr  0.4 \end{bmatrix}
 $$
 
 ### 6.2 数値積分の高速化

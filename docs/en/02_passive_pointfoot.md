@@ -65,8 +65,7 @@ $$
 and rearranging, the equations of motion for the stance phase are obtained in the standard form
 
 $$
-M(q)\thinspace \ddot{q} + h(q,\dot{q}) = J(q)^{\top}\lambda
-\qquad (2.1)
+M(q)\thinspace \ddot{q} + h(q,\dot{q}) = J(q)^{\top}\lambda \qquad (2.1)
 $$
 
 Here $M(q)$ is the $4\times4$ symmetric inertia matrix, $h(q, \dot{q})$ is the nonlinear term collecting the centrifugal, Coriolis, and gravitational forces, $J(q)^\top\lambda$ is the reaction-force term due to the ground constraint, and $\lambda$ is the vector of undetermined multipliers (Lagrange multipliers).
@@ -98,8 +97,7 @@ Here $a$ is the distance from the foot tip to the leg mass $m$, $b$ is the dista
 Because in the point-foot model the support-leg contact point is fixed to the slope, the velocity constraint
 
 $$
-J\thinspace \dot{q} = 0, \qquad
-J = \begin{bmatrix} 1 & 0 & 0 & 0  \cr  0 & 1 & 0 & 0 \end{bmatrix}
+J\thinspace \dot{q} = 0, \qquad J = \begin{bmatrix} 1 & 0 & 0 & 0  \cr  0 & 1 & 0 & 0 \end{bmatrix}
 $$
 
 is imposed. This means "the velocities in the x and z directions are zero," i.e., the contact point does not move.
@@ -133,8 +131,7 @@ An impact is judged to have occurred at the instant this function changes from t
 The instant of touchdown is treated as an inelastic impact, and from conservation of momentum the velocity map
 
 $$
-M(q)\thinspace \dot{q}^{+} = M(q)\thinspace \dot{q}^{-} + J_{I}(q)^{\top}\lambda_{I}
-\qquad (2.2)
+M(q)\thinspace \dot{q}^{+} = M(q)\thinspace \dot{q}^{-} + J_{I}(q)^{\top}\lambda_{I} \qquad (2.2)
 $$
 
 is obtained ([2] §2.1.2). Here the subscript $(-)$ denotes just before the impact, $(+)$ just after the impact, $J_I(q)$ is the Jacobian at impact, and $\lambda_I$ is the vector of undetermined multipliers representing the impulse of the impact force.
@@ -142,10 +139,7 @@ is obtained ([2] §2.1.2). Here the subscript $(-)$ denotes just before the impa
 The impact Jacobian J_I is derived from the position constraint of the tip of the new support leg (the leading leg) ([2] §2.1.2):
 
 $$
-J_{I}(q) = \begin{bmatrix}
-1 & 0 & L\cos\theta_1 & -L\cos\theta_2  \cr 
-0 & 1 & -L\sin\theta_1 & L\sin\theta_2
-\end{bmatrix}
+J_{I}(q) = \begin{bmatrix} 1 & 0 & L\cos\theta_1 & -L\cos\theta_2  \cr 0 & 1 & -L\sin\theta_1 & L\sin\theta_2 \end{bmatrix}
 $$
 
 Here $L = a + b$ is the leg length.
@@ -187,11 +181,7 @@ $$
 The dimensionless parameters are defined by
 
 $$
-\alpha := \frac{\theta_1^- - \theta_2^-}{2} = \frac{\theta_2^+ - \theta_1^+}{2} > 0,
-\qquad
-\beta := \frac{a}{l},
-\qquad
-\gamma := \frac{m_H}{m}
+\alpha := \frac{\theta_1^- - \theta_2^-}{2} = \frac{\theta_2^+ - \theta_1^+}{2} > 0, \qquad \beta := \frac{a}{l}, \qquad \gamma := \frac{m_H}{m}
 $$
 
 Here $\alpha$ is half the inter-leg opening angle at impact, $\beta$ is the ratio of the distance from the foot tip to the leg mass to the leg length, and $\gamma$ is the ratio of the hip mass to the leg mass.
@@ -262,9 +252,7 @@ A list including the parameter values used in Reference [2] is shown.
 **Initial conditions** (representative values in Reference [2]):
 
 $$
-q(0) = \begin{bmatrix} 0  \cr  0  \cr  -0.175  \cr  0.275 \end{bmatrix},
-\qquad
-\dot{q}(0) = \begin{bmatrix} 0  \cr  0  \cr  1.0  \cr  0.4 \end{bmatrix}
+q(0) = \begin{bmatrix} 0  \cr  0  \cr  -0.175  \cr  0.275 \end{bmatrix}, \qquad \dot{q}(0) = \begin{bmatrix} 0  \cr  0  \cr  1.0  \cr  0.4 \end{bmatrix}
 $$
 
 ### 6.2 Speeding Up the Numerical Integration

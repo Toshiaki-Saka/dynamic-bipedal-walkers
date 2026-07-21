@@ -60,9 +60,7 @@ $$
 ### 位置・速度・加速度の関係
 
 $$
-\text{位置} \ x(t)
-\xrightarrow{\text{微分}} \text{速度} \ \dot{x}(t) = \frac{dx}{dt}
-\xrightarrow{\text{微分}} \text{加速度} \ \ddot{x}(t) = \frac{d^2x}{dt^2}
+\text{位置} \ x(t) \xrightarrow{\text{微分}} \text{速度} \ \dot{x}(t) = \frac{dx}{dt} \xrightarrow{\text{微分}} \text{加速度} \ \ddot{x}(t) = \frac{d^2x}{dt^2}
 $$
 
 加速度を時間積分すると速度が、速度を時間積分すると位置が得られます。
@@ -173,8 +171,7 @@ $$
 速さの二乗（加法定理 $\cos A \cos B + \sin A \sin B = \cos(A - B)$ を利用）：
 
 $$
-v_2^2 = \dot{x}_2^2 + \dot{y}_2^2
-= l_1^2 \dot{q}_1^2 + l_2^2 \dot{q}_2^2 + 2 l_1 l_2 \dot{q}_1 \dot{q}_2 \cos(q_1 - q_2)
+v_2^2 = \dot{x}_2^2 + \dot{y}_2^2 = l_1^2 \dot{q}_1^2 + l_2^2 \dot{q}_2^2 + 2 l_1 l_2 \dot{q}_1 \dot{q}_2 \cos(q_1 - q_2)
 $$
 
 ---
@@ -188,16 +185,13 @@ $$
 それぞれを代入して展開します。
 
 $$
-T = \frac{1}{2} m_1 l_1^2 \dot{q}_1^2
-  + \frac{1}{2} m_2 \Bigl(l_1^2 \dot{q}_1^2 + l_2^2 \dot{q}_2^2 + 2 l_1 l_2 \dot{q}_1 \dot{q}_2 \cos(q_1 - q_2)\Bigr)
+T = \frac{1}{2} m_1 l_1^2 \dot{q}_1^2 + \frac{1}{2} m_2 \Bigl(l_1^2 \dot{q}_1^2 + l_2^2 \dot{q}_2^2 + 2 l_1 l_2 \dot{q}_1 \dot{q}_2 \cos(q_1 - q_2)\Bigr)
 $$
 
 整理すると：
 
 $$
-T = \frac{1}{2}(m_1 + m_2) l_1^2 \dot{q}_1^2
-  + \frac{1}{2} m_2 l_2^2 \dot{q}_2^2
-  + m_2 l_1 l_2 \dot{q}_1 \dot{q}_2 \cos(q_1 - q_2)
+T = \frac{1}{2}(m_1 + m_2) l_1^2 \dot{q}_1^2 + \frac{1}{2} m_2 l_2^2 \dot{q}_2^2 + m_2 l_1 l_2 \dot{q}_1 \dot{q}_2 \cos(q_1 - q_2)
 $$
 
 ---
@@ -207,8 +201,7 @@ $$
 基準高さを固定端 O とすると：
 
 $$
-U = m_1 g y_1 + m_2 g y_2
-  = -m_1 g l_1 \cos q_1 - m_2 g (l_1 \cos q_1 + l_2 \cos q_2)
+U = m_1 g y_1 + m_2 g y_2 = -m_1 g l_1 \cos q_1 - m_2 g (l_1 \cos q_1 + l_2 \cos q_2)
 $$
 
 $$
@@ -220,12 +213,7 @@ $$
 #### 4.3.6 ステップ5：ラグランジアン
 
 $$
-L = T - U
-= \frac{1}{2}(m_1 + m_2) l_1^2 \dot{q}_1^2
-  + \frac{1}{2} m_2 l_2^2 \dot{q}_2^2
-  + m_2 l_1 l_2 \dot{q}_1 \dot{q}_2 \cos(q_1 - q_2)
-  + (m_1 + m_2) g l_1 \cos q_1
-  + m_2 g l_2 \cos q_2
+L = T - U = \frac{1}{2}(m_1 + m_2) l_1^2 \dot{q}_1^2 + \frac{1}{2} m_2 l_2^2 \dot{q}_2^2 + m_2 l_1 l_2 \dot{q}_1 \dot{q}_2 \cos(q_1 - q_2) + (m_1 + m_2) g l_1 \cos q_1 + m_2 g l_2 \cos q_2
 $$
 
 ---
@@ -245,34 +233,23 @@ $$
 時間微分（$\frac{d}{dt}\cos(q_1 - q_2) = -\sin(q_1 - q_2)(\dot{q}_1 - \dot{q}_2)$ に注意）：
 
 $$
-\frac{d}{dt}\frac{\partial L}{\partial \dot{q}_1}
-= (m_1 + m_2) l_1^2 \ddot{q}_1
-  + m_2 l_1 l_2 \ddot{q}_2 \cos(q_1 - q_2)
-  - m_2 l_1 l_2 \dot{q}_2 (\dot{q}_1 - \dot{q}_2) \sin(q_1 - q_2)
+\frac{d}{dt}\frac{\partial L}{\partial \dot{q}_1} = (m_1 + m_2) l_1^2 \ddot{q}_1 + m_2 l_1 l_2 \ddot{q}_2 \cos(q_1 - q_2) - m_2 l_1 l_2 \dot{q}_2 (\dot{q}_1 - \dot{q}_2) \sin(q_1 - q_2)
 $$
 
 $$
-\frac{\partial L}{\partial q_1}
-= -m_2 l_1 l_2 \dot{q}_1 \dot{q}_2 \sin(q_1 - q_2)
-  - (m_1 + m_2) g l_1 \sin q_1
+\frac{\partial L}{\partial q_1} = -m_2 l_1 l_2 \dot{q}_1 \dot{q}_2 \sin(q_1 - q_2) - (m_1 + m_2) g l_1 \sin q_1
 $$
 
 速度依存項をまとめます（$\sin(q_1-q_2)$ で括り出す）：
 
 $$
-\frac{d}{dt}\frac{\partial L}{\partial \dot{q}_1} - \frac{\partial L}{\partial q_1}
-\ni -m_2 l_1 l_2 \sin(q_1 - q_2)\bigl[\dot{q}_2(\dot{q}_1 - \dot{q}_2) - \dot{q}_1 \dot{q}_2\bigr]
-= m_2 l_1 l_2 \sin(q_1 - q_2)\thinspace  \dot{q}_2^2
+\frac{d}{dt}\frac{\partial L}{\partial \dot{q}_1} - \frac{\partial L}{\partial q_1} \ni -m_2 l_1 l_2 \sin(q_1 - q_2)\bigl[\dot{q}_2(\dot{q}_1 - \dot{q}_2) - \dot{q}_1 \dot{q}_2\bigr] = m_2 l_1 l_2 \sin(q_1 - q_2)\thinspace  \dot{q}_2^2
 $$
 
 **$q_1$ の運動方程式**：
 
 $$
-(m_1 + m_2) l_1^2\thinspace  \ddot{q}_1
-+ m_2 l_1 l_2 \cos(q_1 - q_2)\thinspace  \ddot{q}_2
-+ m_2 l_1 l_2 \sin(q_1 - q_2)\thinspace  \dot{q}_2^2
-+ (m_1 + m_2) g l_1 \sin q_1 = \tau_1
-\qquad (A)
+(m_1 + m_2) l_1^2\thinspace  \ddot{q}_1 + m_2 l_1 l_2 \cos(q_1 - q_2)\thinspace  \ddot{q}_2 + m_2 l_1 l_2 \sin(q_1 - q_2)\thinspace  \dot{q}_2^2 + (m_1 + m_2) g l_1 \sin q_1 = \tau_1 \qquad (A)
 $$
 
 ---
@@ -284,34 +261,23 @@ $$
 $$
 
 $$
-\frac{d}{dt}\frac{\partial L}{\partial \dot{q}_2}
-= m_2 l_2^2 \ddot{q}_2
-  + m_2 l_1 l_2 \ddot{q}_1 \cos(q_1 - q_2)
-  - m_2 l_1 l_2 \dot{q}_1 (\dot{q}_1 - \dot{q}_2) \sin(q_1 - q_2)
+\frac{d}{dt}\frac{\partial L}{\partial \dot{q}_2} = m_2 l_2^2 \ddot{q}_2 + m_2 l_1 l_2 \ddot{q}_1 \cos(q_1 - q_2) - m_2 l_1 l_2 \dot{q}_1 (\dot{q}_1 - \dot{q}_2) \sin(q_1 - q_2)
 $$
 
 $$
-\frac{\partial L}{\partial q_2}
-= m_2 l_1 l_2 \dot{q}_1 \dot{q}_2 \sin(q_1 - q_2)
-  - m_2 g l_2 \sin q_2
+\frac{\partial L}{\partial q_2} = m_2 l_1 l_2 \dot{q}_1 \dot{q}_2 \sin(q_1 - q_2) - m_2 g l_2 \sin q_2
 $$
 
 速度依存項をまとめます：
 
 $$
-\frac{d}{dt}\frac{\partial L}{\partial \dot{q}_2} - \frac{\partial L}{\partial q_2}
-\ni -m_2 l_1 l_2 \sin(q_1 - q_2)\bigl[\dot{q}_1(\dot{q}_1 - \dot{q}_2) + \dot{q}_1 \dot{q}_2\bigr]
-= -m_2 l_1 l_2 \sin(q_1 - q_2)\thinspace  \dot{q}_1^2
+\frac{d}{dt}\frac{\partial L}{\partial \dot{q}_2} - \frac{\partial L}{\partial q_2} \ni -m_2 l_1 l_2 \sin(q_1 - q_2)\bigl[\dot{q}_1(\dot{q}_1 - \dot{q}_2) + \dot{q}_1 \dot{q}_2\bigr] = -m_2 l_1 l_2 \sin(q_1 - q_2)\thinspace  \dot{q}_1^2
 $$
 
 **$q_2$ の運動方程式**：
 
 $$
-m_2 l_1 l_2 \cos(q_1 - q_2)\thinspace  \ddot{q}_1
-+ m_2 l_2^2\thinspace  \ddot{q}_2
-- m_2 l_1 l_2 \sin(q_1 - q_2)\thinspace  \dot{q}_1^2
-+ m_2 g l_2 \sin q_2 = \tau_2
-\qquad (B)
+m_2 l_1 l_2 \cos(q_1 - q_2)\thinspace  \ddot{q}_1 + m_2 l_2^2\thinspace  \ddot{q}_2 - m_2 l_1 l_2 \sin(q_1 - q_2)\thinspace  \dot{q}_1^2 + m_2 g l_2 \sin q_2 = \tau_2 \qquad (B)
 $$
 
 ---
@@ -321,30 +287,13 @@ $$
 (A)(B) を行列でまとめると：
 
 $$
-\underbrace{
-\begin{bmatrix}
-(m_1+m_2)\thinspace l_1^2 & m_2\thinspace l_1 l_2 \cos(q_1-q_2)  \cr 
-m_2\thinspace l_1 l_2 \cos(q_1-q_2) & m_2\thinspace l_2^2
-\end{bmatrix}
-}_{M(q)}
-\begin{bmatrix} \ddot{q}_1  \cr  \ddot{q}_2 \end{bmatrix}
-+
-\underbrace{
-\begin{bmatrix}
-m_2\thinspace l_1 l_2 \sin(q_1-q_2)\thinspace \dot{q}_2^2 + (m_1+m_2)\thinspace g\thinspace l_1 \sin q_1  \cr 
--m_2\thinspace l_1 l_2 \sin(q_1-q_2)\thinspace \dot{q}_1^2 + m_2\thinspace g\thinspace l_2 \sin q_2
-\end{bmatrix}
-}_{h(q,\dot{q})}
-=
-\begin{bmatrix} \tau_1  \cr  \tau_2 \end{bmatrix}
+\underbrace{ \begin{bmatrix} (m_1+m_2)\thinspace l_1^2 & m_2\thinspace l_1 l_2 \cos(q_1-q_2)  \cr m_2\thinspace l_1 l_2 \cos(q_1-q_2) & m_2\thinspace l_2^2 \end{bmatrix} }_{M(q)} \begin{bmatrix} \ddot{q}_1  \cr  \ddot{q}_2 \end{bmatrix} + \underbrace{ \begin{bmatrix} m_2\thinspace l_1 l_2 \sin(q_1-q_2)\thinspace \dot{q}_2^2 + (m_1+m_2)\thinspace g\thinspace l_1 \sin q_1  \cr -m_2\thinspace l_1 l_2 \sin(q_1-q_2)\thinspace \dot{q}_1^2 + m_2\thinspace g\thinspace l_2 \sin q_2 \end{bmatrix} }_{h(q,\dot{q})} = \begin{bmatrix} \tau_1  \cr  \tau_2 \end{bmatrix}
 $$
 
 **慣性行列 $M(q)$（対称正定値）の各成分**：
 
 $$
-M_{11} = (m_1 + m_2)\thinspace l_1^2, \quad
-M_{22} = m_2\thinspace l_2^2, \quad
-M_{12} = M_{21} = m_2\thinspace l_1 l_2 \cos(q_1 - q_2)
+M_{11} = (m_1 + m_2)\thinspace l_1^2, \quad M_{22} = m_2\thinspace l_2^2, \quad M_{12} = M_{21} = m_2\thinspace l_1 l_2 \cos(q_1 - q_2)
 $$
 
 $M_{12}$ は姿勢 $q_1 - q_2$ に依存するため、2リンク間の慣性結合の強さが姿勢によって変化します。
@@ -439,13 +388,11 @@ $\lambda$ は床反力（法線方向）に相当し、$\lambda > 0$ であれ�
 衝突前後の運動量保存（力積）から次の方程式が成り立ちます：
 
 $$
-M(q)\thinspace \dot{q}^{+} = M(q)\thinspace \dot{q}^{-} + J_I(q)^\top \lambda_I
-\qquad (\text{衝突方程式})
+M(q)\thinspace \dot{q}^{+} = M(q)\thinspace \dot{q}^{-} + J_I(q)^\top \lambda_I \qquad (\text{衝突方程式})
 $$
 
 $$
-J_I(q)\thinspace \dot{q}^{+} = 0
-\qquad (\text{衝突後速度拘束})
+J_I(q)\thinspace \dot{q}^{+} = 0 \qquad (\text{衝突後速度拘束})
 $$
 
 ここで上付き文字 $^-$ と $^+$ はそれぞれ衝突直前・直後を表します。
@@ -465,12 +412,7 @@ $$
 衝突と同時に支持脚と遊脚を入れ替えます（脚長 $l$、斜面角 $\phi$）：
 
 $$
-q^+ = \begin{bmatrix}
-x^- + l\sin\theta_1^- - l\sin\theta_2^-  \cr 
-z^- + l\cos\theta_1^- - l\cos\theta_2^-  \cr 
-\theta_2^-  \cr 
-\theta_1^-
-\end{bmatrix}
+q^+ = \begin{bmatrix} x^- + l\sin\theta_1^- - l\sin\theta_2^-  \cr z^- + l\cos\theta_1^- - l\cos\theta_2^-  \cr \theta_2^-  \cr \theta_1^- \end{bmatrix}
 $$
 
 ### 7.3 衝突検知
@@ -490,8 +432,7 @@ $$
 導出した運動方程式（微分方程式）を解く方法は主に4つあります。ここでは**単振動**
 
 $$
-m\ddot{x} + kx = 0, \qquad \omega_n = \sqrt{\frac{k}{m}}
-\qquad (\text{単振動})
+m\ddot{x} + kx = 0, \qquad \omega_n = \sqrt{\frac{k}{m}} \qquad (\text{単振動})
 $$
 
 を共通の例として、各手法を詳細に説明します。初期条件は $x(0) = a$、$\dot{x}(0) = 0$（初速度ゼロ）とします。
@@ -523,17 +464,13 @@ $$
 両辺を変数分離して積分します：
 
 $$
-p\thinspace dp = -\omega_n^2 x\thinspace dx
-\quad\Longrightarrow\quad
-\frac{p^2}{2} = -\frac{\omega_n^2 x^2}{2} + C_1
+p\thinspace dp = -\omega_n^2 x\thinspace dx \quad\Longrightarrow\quad \frac{p^2}{2} = -\frac{\omega_n^2 x^2}{2} + C_1
 $$
 
 初期条件 $x(0)=a$、$p(0)=0$ を代入すると $C_1 = \dfrac{\omega_n^2 a^2}{2}$、したがって
 
 $$
-p^2 = \omega_n^2\bigl(a^2 - x^2\bigr)
-\quad\Longrightarrow\quad
-\frac{dx}{dt} = -\omega_n\sqrt{a^2 - x^2}
+p^2 = \omega_n^2\bigl(a^2 - x^2\bigr) \quad\Longrightarrow\quad \frac{dx}{dt} = -\omega_n\sqrt{a^2 - x^2}
 $$
 
 （マイナス符号は $x$ が $a$ から減少し始めることに対応します。）
@@ -549,9 +486,7 @@ $$
 $x = a\sin\varphi$ と置換すると $dx = a\cos\varphi\thinspace d\varphi$、$\sqrt{a^2-x^2} = a\cos\varphi$ なので
 
 $$
-d\varphi = -\omega_n\thinspace dt
-\quad\Longrightarrow\quad
-\varphi = -\omega_n t + C_2
+d\varphi = -\omega_n\thinspace dt \quad\Longrightarrow\quad \varphi = -\omega_n t + C_2
 $$
 
 初期条件 $x(0)=a$ より $\sin\varphi(0)=1$、すなわち $C_2 = \dfrac{\pi}{2}$。
@@ -571,15 +506,13 @@ $$
 #### ステップ1：べき級数の仮定
 
 $$
-x(t) = \sum_{n=0}^{\infty} a_n\thinspace t^n
-= a_0 + a_1 t + a_2 t^2 + a_3 t^3 + \cdots
+x(t) = \sum_{n=0}^{\infty} a_n\thinspace t^n = a_0 + a_1 t + a_2 t^2 + a_3 t^3 + \cdots
 $$
 
 2階微分は
 
 $$
-\ddot{x}(t) = \sum_{n=2}^{\infty} n(n-1)\thinspace a_n\thinspace t^{n-2}
-= 2a_2 + 6a_3 t + 12a_4 t^2 + \cdots
+\ddot{x}(t) = \sum_{n=2}^{\infty} n(n-1)\thinspace a_n\thinspace t^{n-2} = 2a_2 + 6a_3 t + 12a_4 t^2 + \cdots
 $$
 
 #### ステップ2：方程式への代入
@@ -603,9 +536,7 @@ $a_1 = 0$ のため奇数次の係数はすべてゼロ（$a_1 = a_3 = a_5 = \cd
 偶数次の係数を逐次計算します：
 
 $$
-a_2 = -\frac{\omega_n^2}{2}\thinspace a, \quad
-a_4 = \frac{\omega_n^4}{24}\thinspace a, \quad
-a_6 = -\frac{\omega_n^6}{720}\thinspace a, \quad \ldots
+a_2 = -\frac{\omega_n^2}{2}\thinspace a, \quad a_4 = \frac{\omega_n^4}{24}\thinspace a, \quad a_6 = -\frac{\omega_n^6}{720}\thinspace a, \quad \ldots
 $$
 
 一般項：

@@ -71,8 +71,7 @@ With these assumptions, a leg frame with a dynamic vibration absorber can be han
 From the Lagrange equations, the equations of motion for the stance phase are obtained as:
 
 $$
-M(q)\thinspace \ddot{q} + h(q,\dot{q}) + K(q,\dot{q}) = J(q)^{\top}\lambda
-\qquad (4.1)
+M(q)\thinspace \ddot{q} + h(q,\dot{q}) + K(q,\dot{q}) = J(q)^{\top}\lambda \qquad (4.1)
 $$
 
 Compared with the Saka model (2.1) and the Oshima model (5.1), the distinctive feature of this model is that **a term $K(q,\dot{q})$, which collects the spring and damper forces of the dynamic vibration absorbers, is added to the left-hand side**.
@@ -134,8 +133,7 @@ In reference [4], by applying a control input to the dynamic vibration absorber 
 Taking the translational displacement $l_w$ of the dynamic vibration absorber as the output and differentiating it twice yields the form:
 
 $$
-\ddot{l}_{w} = a(q)\thinspace u - b(q,\dot{q})
-\qquad (4.2)
+\ddot{l}_{w} = a(q)\thinspace u - b(q,\dot{q}) \qquad (4.2)
 $$
 
 Here $a(q)$ and $b(q, \dot{q})$ are functions that depend on the state of the system.
@@ -157,8 +155,7 @@ Through this linearization, the dynamical influence that the motion of the robot
 The virtual input v is provided in PD form.
 
 $$
-v = -K_{p}(\theta - \theta_{d}) - K_{d}\thinspace \dot{\theta}
-\qquad (4.3)
+v = -K_{p}(\theta - \theta_{d}) - K_{d}\thinspace \dot{\theta} \qquad (4.3)
 $$
 
 A restoring torque proportional to the deviation from the target displacement θ_d (K_p) and proportional to the velocity (K_d) is generated, converging the dynamic vibration absorber to the desired state.
