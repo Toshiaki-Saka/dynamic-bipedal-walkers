@@ -63,15 +63,15 @@ M(q)\,\ddot{q} + h(q,\dot{q}) = S\,u + J(q)^{\top}\lambda
 \qquad (5.1)
 ```
 
-The decisive difference from the passive walking models (Saka models 2.1, 3.1) is that **a driving torque term $S\thinspace u$ is added on the right-hand side**.
+The decisive difference from the passive walking models (Saka models 2.1, 3.1) is that **a driving torque term $S\,u$ is added on the right-hand side**.
 
 The meaning of each term:
 
 | Term | Meaning |
 |---|---|
-| $M(q)\thinspace \ddot{q}$ | Inertia term. The 5×5 inertia matrix M(q) multiplied by the acceleration |
+| $M(q)\,\ddot{q}$ | Inertia term. The 5×5 inertia matrix M(q) multiplied by the acceleration |
 | $h(q, \dot{q})$ | Nonlinear term combining the Coriolis force, centrifugal force, and gravity |
-| $S\thinspace u$ | Knee joint torque term. S is the input selection matrix, u is the control torque (2-dimensional: u₁, u₂) |
+| $S\,u$ | Knee joint torque term. S is the input selection matrix, u is the control torque (2-dimensional: u₁, u₂) |
 | $J(q)^{\top}\lambda$ | The holonomic constraint force with the ground surface. λ is the undetermined multiplier |
 
 The inertia matrix M(q) is a 5×5 symmetric matrix, having the structure of the Saka compass biped (4×4) with one additional row and column for the knee joint θ₃. The off-diagonal components represent the inertial coupling that the motions of Leg 1, Leg 2, and each knee joint exert on one another; because of this coupling, the knee torque propagates throughout the whole system and can produce a gait even under underactuation.

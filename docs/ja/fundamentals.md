@@ -383,10 +383,10 @@ M(q)\,\ddot{q} + h(q,\dot{q}) = S\,u + J(q)^\top \lambda
 |----|------|------|
 | $M(q)$ | 慣性行列 | 質量・慣性を表す対称正定値行列 |
 | $h(q,\dot{q})$ | 非線形項 | コリオリ力・遠心力・重力をまとめたベクトル |
-| $S\thinspace u$ | 制御入力項 | $S$ が入力選択行列、$u$ が制御トルクベクトル |
+| $S\,u$ | 制御入力項 | $S$ が入力選択行列、$u$ が制御トルクベクトル |
 | $J^\top\lambda$ | 拘束力項 | ホロノミック拘束力（床反力など） |
 
-受動歩行（駆動なし）では $S\thinspace u = 0$。
+受動歩行（駆動なし）では $S\,u = 0$。
 
 ---
 
@@ -546,7 +546,7 @@ p^2 = \omega_n^2\bigl(a^2 - x^2\bigr)
 \frac{dx}{\sqrt{a^2 - x^2}} = -\omega_n\,dt
 ```
 
-$x = a\sin\varphi$ と置換すると $dx = a\cos\varphi\thinspace d\varphi$、$\sqrt{a^2-x^2} = a\cos\varphi$ なので
+$x = a\sin\varphi$ と置換すると $dx = a\cos\varphi\,d\varphi$、$\sqrt{a^2-x^2} = a\cos\varphi$ なので
 
 ```math
 d\varphi = -\omega_n\,dt
@@ -673,7 +673,7 @@ X(s) = \frac{as}{s^2 + \omega_n^2}
 
 #### ステップ2：逆ラプラス変換
 
-標準公式 $\mathcal{L}^{-1}\negthinspace \left\{\dfrac{s}{s^2+\omega^2}\right\} = \cos\omega t$ を用いて：
+標準公式 $\mathcal{L}^{-1}\!\left\{\dfrac{s}{s^2+\omega^2}\right\} = \cos\omega t$ を用いて：
 
 ```math
 x(t) = \mathcal{L}^{-1}\!\left\{\frac{as}{s^2+\omega_n^2}\right\} = a\,\mathcal{L}^{-1}\!\left\{\frac{s}{s^2+\omega_n^2}\right\}
@@ -726,7 +726,7 @@ x(t + \tau) \approx x(t) + \tau\, f\bigl(t,\, x(t)\bigr)
 x_{i+1} = P(x_i)
 ```
 
-定常歩容は不動点 $x^{\ast} = P(x^{\ast})$ に対応します。この写像のヤコビアンの固有値の絶対値がすべて 1 未満ならば、定常歩容は漸近安定です。
+定常歩容は不動点 $x^* = P(x^*)$ に対応します。この写像のヤコビアンの固有値の絶対値がすべて 1 未満ならば、定常歩容は漸近安定です。
 
 ### 9.3 状態誤差遷移関数
 
@@ -739,7 +739,7 @@ x_{i+1} = P(x_i)
 - $\bar{R} = \cos\alpha$：衝突相での状態誤差遷移係数
 - $\bar{Q}$：立脚相での状態誤差遷移係数
 
-$|\bar{Q}\thinspace \bar{R}| < 1$ ならば歩容は漸近安定です。受動リムレスホイールでは $\bar{Q}\thinspace \bar{R} = \cos^2\alpha$ が常に成り立ちます。
+$|\bar{Q}\,\bar{R}| < 1$ ならば歩容は漸近安定です。受動リムレスホイールでは $\bar{Q}\,\bar{R} = \cos^2\alpha$ が常に成り立ちます。
 
 ---
 

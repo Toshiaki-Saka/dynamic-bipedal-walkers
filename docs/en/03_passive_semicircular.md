@@ -52,7 +52,7 @@ From the Lagrange equations, writing out the inertia term, centrifugal/Coriolis 
 \underbrace{M(q)\,\ddot{q}}_{\text{inertia term}} + \underbrace{C(q,\dot{q})\,\dot{q}}_{\text{centrifugal/Coriolis term}} + \underbrace{g(q)}_{\text{gravity term}} = \underbrace{S\,u}_{\text{control input}} + \underbrace{J(q)^{\top}\lambda}_{\text{floor reaction force}} + \underbrace{J_{\mu}(\dot{q})^{\top}\lambda}_{\text{friction force}}
 ```
 
-(see [2] §3.1.1). Here we collect the nonlinear terms as $h(q,\dot{q}) = C(q,\dot{q})\thinspace \dot{q} + g(q)$. Because passive walking **uses no actuation force**, setting $u = 0$ eliminates the control-input term on the right-hand side, giving
+(see [2] §3.1.1). Here we collect the nonlinear terms as $h(q,\dot{q}) = C(q,\dot{q})\,\dot{q} + g(q)$. Because passive walking **uses no actuation force**, setting $u = 0$ eliminates the control-input term on the right-hand side, giving
 
 ```math
 M(q)\,\ddot{q} + h(q,\dot{q}) = J(q)^{\top}\lambda + J_{\mu}(\dot{q})^{\top}\lambda
@@ -90,7 +90,7 @@ When the leg swings back and forth ($\theta_1$ changes), the contact point moves
 \begin{bmatrix} \bar{x}  \cr  \bar{z} \end{bmatrix} = \begin{bmatrix} x + R\sin\theta_1 - R\sin\phi  \cr  z + R\cos\theta_1 - R\cos\phi \end{bmatrix}
 ```
 
-(see [2] §3.1.1). **Correspondence between the terms of the equation and the figure**: the first term $(x, z)$ on the right-hand side is the reference contact point (the lower yellow dot in the figure); the terms $R\sin\theta_1,\thinspace R\cos\theta_1$ represent the displacement over radius $R$ along the leg direction (angle $\theta_1$) (the direction of the red line in the figure); and the terms $-R\sin\phi,\thinspace -R\cos\phi$ represent the offset over radius $R$ along the slope-normal direction (inclination $\phi$). The sum of these two determines the contact point $(x', z')$ on the arc. For $R = 0$ (point foot) all of these $R$ terms vanish, and $(\bar{x}, \bar{z})$ coincides with $(x, z)$.
+(see [2] §3.1.1). **Correspondence between the terms of the equation and the figure**: the first term $(x, z)$ on the right-hand side is the reference contact point (the lower yellow dot in the figure); the terms $R\sin\theta_1,\,R\cos\theta_1$ represent the displacement over radius $R$ along the leg direction (angle $\theta_1$) (the direction of the red line in the figure); and the terms $-R\sin\phi,\,-R\cos\phi$ represent the offset over radius $R$ along the slope-normal direction (inclination $\phi$). The sum of these two determines the contact point $(x', z')$ on the arc. For $R = 0$ (point foot) all of these $R$ terms vanish, and $(\bar{x}, \bar{z})$ coincides with $(x, z)$.
 
 Differentiating this with respect to time, the velocity of the contact point is
 
@@ -117,7 +117,7 @@ and rewriting this in terms of the generalized coordinates in the form $J\dot{q}
 J = \begin{bmatrix} \tan\phi & 1 & R(\cos\theta_1\tan\phi - \sin\theta_1) & 0 \end{bmatrix}
 ```
 
-(see [2] §3.1.1). For the point-foot model ($R = 0$), the third component vanishes and this coincides with $J = [\tan\phi \thickspace \thickspace  1 \thickspace \thickspace  0 \thickspace \thickspace  0]$; the essential difference is that for the **semicircular foot a third component that depends on the radius $R$ and the support-leg angle $\theta_1$ appears**. Whereas the point-foot model had two constraints on $(x, z)$, the slipping version has only one, so the number of motion degrees of freedom increases by one.
+(see [2] §3.1.1). For the point-foot model ($R = 0$), the third component vanishes and this coincides with $J = [\tan\phi \;\; 1 \;\; 0 \;\; 0]$; the essential difference is that for the **semicircular foot a third component that depends on the radius $R$ and the support-leg angle $\theta_1$ appears**. Whereas the point-foot model had two constraints on $(x, z)$, the slipping version has only one, so the number of motion degrees of freedom increases by one.
 
 ### 3.4 Kinetic Friction Force ([2] §3.1.1)
 
@@ -136,7 +136,7 @@ Coulomb kinetic friction acts between the stance-leg contact point and the slope
 J_{\mu} = \begin{bmatrix} \mu & -\mu\tan\phi & \mu R(\cos\theta_1 + \sin\theta_1\tan\phi) & 0 \end{bmatrix}
 ```
 
-(see [2] §3.1.1). **Correspondence between the equation and the figure**: whereas $J$ (floor reaction force, §3.3) corresponds to the constraint in the slope-**normal** direction, $J_\mu$ corresponds to the force in the slope-**tangential** direction at the contact point. The reason the radius $R$ and support-leg angle $\theta_1$ again appear in the third component is that the contact point moves along the arc (the green arc in the figure); for $R = 0$ it degenerates to $J_\mu = [\mu,\thinspace -\mu\tan\phi,\thinspace 0,\thinspace 0]$. This concretely determines the combined Jacobian $\hat{J}^{\top} = J^{\top} + J_{\mu}^{\top}$ defined in §3.2.
+(see [2] §3.1.1). **Correspondence between the equation and the figure**: whereas $J$ (floor reaction force, §3.3) corresponds to the constraint in the slope-**normal** direction, $J_\mu$ corresponds to the force in the slope-**tangential** direction at the contact point. The reason the radius $R$ and support-leg angle $\theta_1$ again appear in the third component is that the contact point moves along the arc (the green arc in the figure); for $R = 0$ it degenerates to $J_\mu = [\mu,\,-\mu\tan\phi,\,0,\,0]$. This concretely determines the combined Jacobian $\hat{J}^{\top} = J^{\top} + J_{\mu}^{\top}$ defined in §3.2.
 
 **Confirmation of energy dissipation**: Substituting this friction model into the equations of motion, the time rate of change of the mechanical energy is
 
@@ -209,7 +209,7 @@ The figure is read in the same way as §3.3 (stance side), with the difference t
 \begin{bmatrix} \bar{x}  \cr  \bar{z} \end{bmatrix} = \begin{bmatrix} x + L\sin\theta_1 - (L-R)\sin\theta_2 - R\sin\phi  \cr  z + L\cos\theta_1 - (L-R)\cos\theta_2 - R\cos\phi \end{bmatrix}
 ```
 
-(see [2] §3.2). **Correspondence between the equation and the figure**: from the reference stance-leg contact point $(x, z)$, first the **hip position reached by going up** the support leg by the leg length $L$, $L\sin\theta_1,\thinspace L\cos\theta_1$; next the terms $-(L-R)\sin\theta_2,\thinspace -(L-R)\cos\theta_2$ (the direction of the blue line) that go down the swing leg to the foot center by $L - R$; and finally the slope-normal offset $-R\sin\phi,\thinspace -R\cos\phi$ heading from the foot center toward the contact point on the slope (the point of tangency of the green arc); the sum of these determines the swing-leg-tip contact point. Here $\theta_2$ is the swing-leg angle; whereas the stance-side contact-point coordinates (§3.3) depended only on $\theta_1$, the swing-leg tip depends on both $\theta_1$ and $\theta_2$. Differentiating with respect to time gives
+(see [2] §3.2). **Correspondence between the equation and the figure**: from the reference stance-leg contact point $(x, z)$, first the **hip position reached by going up** the support leg by the leg length $L$, $L\sin\theta_1,\,L\cos\theta_1$; next the terms $-(L-R)\sin\theta_2,\,-(L-R)\cos\theta_2$ (the direction of the blue line) that go down the swing leg to the foot center by $L - R$; and finally the slope-normal offset $-R\sin\phi,\,-R\cos\phi$ heading from the foot center toward the contact point on the slope (the point of tangency of the green arc); the sum of these determines the swing-leg-tip contact point. Here $\theta_2$ is the swing-leg angle; whereas the stance-side contact-point coordinates (§3.3) depended only on $\theta_1$, the swing-leg tip depends on both $\theta_1$ and $\theta_2$. Differentiating with respect to time gives
 
 ```math
 \frac{d}{dt}\begin{bmatrix} \bar{x}  \cr  \bar{z} \end{bmatrix} = \begin{bmatrix} \dot{x} + L\dot{\theta}_1\cos\theta_1 - (L-R)\dot{\theta}_2\cos\theta_2  \cr  \dot{z} - L\dot{\theta}_1\sin\theta_1 + (L-R)\dot{\theta}_2\sin\theta_2 \end{bmatrix}

@@ -381,10 +381,10 @@ Meaning of each term:
 |----|------|------|
 | $M(q)$ | Inertia matrix | Symmetric positive-definite matrix representing mass and inertia |
 | $h(q,\dot{q})$ | Nonlinear term | Vector collecting Coriolis, centrifugal, and gravity forces |
-| $S\thinspace u$ | Control input term | $S$ is the input selection matrix, $u$ is the control torque vector |
+| $S\,u$ | Control input term | $S$ is the input selection matrix, $u$ is the control torque vector |
 | $J^\top\lambda$ | Constraint force term | Holonomic constraint forces (e.g., ground reaction forces) |
 
-In passive walking (unactuated), $S\thinspace u = 0$.
+In passive walking (unactuated), $S\,u = 0$.
 
 ---
 
@@ -544,7 +544,7 @@ Separate variables and integrate once more:
 \frac{dx}{\sqrt{a^2 - x^2}} = -\omega_n\,dt
 ```
 
-Substituting $x = a\sin\varphi$ gives $dx = a\cos\varphi\thinspace d\varphi$ and $\sqrt{a^2-x^2} = a\cos\varphi$, so
+Substituting $x = a\sin\varphi$ gives $dx = a\cos\varphi\,d\varphi$ and $\sqrt{a^2-x^2} = a\cos\varphi$, so
 
 ```math
 d\varphi = -\omega_n\,dt
@@ -671,7 +671,7 @@ The differential equation has been converted into an **algebraic equation**.
 
 #### Step 2: Inverse Laplace Transform
 
-Using the standard formula $\mathcal{L}^{-1}\negthinspace \left\{\dfrac{s}{s^2+\omega^2}\right\} = \cos\omega t$:
+Using the standard formula $\mathcal{L}^{-1}\!\left\{\dfrac{s}{s^2+\omega^2}\right\} = \cos\omega t$:
 
 ```math
 x(t) = \mathcal{L}^{-1}\!\left\{\frac{as}{s^2+\omega_n^2}\right\} = a\,\mathcal{L}^{-1}\!\left\{\frac{s}{s^2+\omega_n^2}\right\}
@@ -724,7 +724,7 @@ The discrete map that describes the state change per step is called the **Poinca
 x_{i+1} = P(x_i)
 ```
 
-A steady-state gait corresponds to a fixed point $x^{\ast} = P(x^{\ast})$. If the absolute values of all eigenvalues of the Jacobian of this map are less than 1, the steady-state gait is asymptotically stable.
+A steady-state gait corresponds to a fixed point $x^* = P(x^*)$. If the absolute values of all eigenvalues of the Jacobian of this map are less than 1, the steady-state gait is asymptotically stable.
 
 ### 9.3 State-Error Transition Function
 
@@ -737,7 +737,7 @@ In the analysis by Asano (2013), the Poincaré map is decomposed into the produc
 - $\bar{R} = \cos\alpha$: state-error transition coefficient in the impact phase
 - $\bar{Q}$: state-error transition coefficient in the stance phase
 
-If $|\bar{Q}\thinspace \bar{R}| < 1$, the gait is asymptotically stable. For a passive rimless wheel, $\bar{Q}\thinspace \bar{R} = \cos^2\alpha$ always holds.
+If $|\bar{Q}\,\bar{R}| < 1$, the gait is asymptotically stable. For a passive rimless wheel, $\bar{Q}\,\bar{R} = \cos^2\alpha$ always holds.
 
 ---
 

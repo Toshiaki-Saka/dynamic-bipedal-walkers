@@ -177,7 +177,7 @@ W_{0} = \mathrm{diag}(-mgl,\; ml^{2})
 
 ### 4.6 Summary of Asymptotic Stability
 
-If $|\bar{Q}\thinspace \bar{R}| < 1$ holds, the gait is asymptotically stable. Since this always holds for the passive RW, the system **converges to a period-1 limit-cycle gait regardless of the initial conditions**.
+If $|\bar{Q}\,\bar{R}| < 1$ holds, the gait is asymptotically stable. Since this always holds for the passive RW, the system **converges to a period-1 limit-cycle gait regardless of the initial conditions**.
 
 ---
 
