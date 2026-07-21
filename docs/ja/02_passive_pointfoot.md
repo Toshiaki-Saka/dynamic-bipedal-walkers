@@ -78,12 +78,15 @@ M(q)\,\ddot{q} + h(q,\dot{q}) = J(q)^{\top}\lambda
 ```math
 M_{13} = \bigl((m_{H}+m)l + ma\bigr)\cos\theta_1
 ```
+
 ```math
 M_{23} = -\bigl((m_{H}+m)l + ma\bigr)\sin\theta_1
 ```
+
 ```math
 M_{33} = (m_{H}+m)l^{2} + ma^{2}
 ```
+
 ```math
 M_{34} = -mb\,l\cos(\theta_1 - \theta_2)
 ```
@@ -176,6 +179,7 @@ J_{I}(q) = \begin{bmatrix}
 ```math
 \lambda_{I1} = -m l\,(\dot{\theta}_1 + \dot{\theta}_2)\,(1-\beta)^2\,\csc\alpha\,\cos\phi\;\frac{N_1}{2D}
 ```
+
 ```math
 \lambda_{I2} = \phantom{-}m l\,(\dot{\theta}_1 + \dot{\theta}_2)\,(1-\beta)^2\,\csc\alpha\,\cos\phi\;\frac{N_2}{D}
 ```
