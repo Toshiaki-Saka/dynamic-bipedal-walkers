@@ -12,7 +12,7 @@ For the theoretical foundations such as multibody dynamics, Lagrange equations, 
 
 The **Rimless Wheel (RW)** is a model in which the rim (outer ring) is removed from a wheel, leaving only the spokes (legs). When placed on a downhill slope, it rolls down guided by its gravitational potential, and that motion corresponds to "walking." As the minimal model of **passive dynamic walking**, in which the system walks using gravity alone without any actuators, it serves as the theoretical starting point of bipedal walking robot research.
 
-The model treated in this document is the **8-spoke rimless wheel** shown in Fig. 1 of Ref. [1]. The angle between adjacent leg frames is $\alpha = 2\pi/n = \pi/4$ [rad] ($n = 8$).
+The model treated in this document is the **8-spoke rimless wheel** shown in Fig. 1 of Ref. [1]. The angle between adjacent leg frames is $`\alpha = 2\pi/n = \pi/4`$ [rad] ($`n = 8`$).
 
 ![Model diagram of the rimless wheel](../figures/model_asano.png)
 
@@ -42,17 +42,17 @@ $$
 
 (Ref. [1], Eq. (1)). Here m is the spoke mass, l is the leg length, and g is the gravitational acceleration.
 
-Linearizing this around $\theta = \dot{\theta} = 0$ yields
+Linearizing this around $`\theta = \dot{\theta} = 0`$ yields
 
 $$
 \ddot{\theta} = \omega^{2} \theta, \qquad \omega := \sqrt{\dfrac{g}{l}} \qquad (2)
 $$
 
-(Ref. [1], Eq. (2)). This has the same form as the equation of a linear pendulum but with the opposite sign, indicating that the equilibrium point $\theta = 0$ is an **unstable** point (an inverted point).
+(Ref. [1], Eq. (2)). This has the same form as the equation of a linear pendulum but with the opposite sign, indicating that the equilibrium point $`\theta = 0`$ is an **unstable** point (an inverted point).
 
 ### 3.2 State-Space Representation
 
-Taking the state vector as $x = [\theta, \dot{\theta}]^{\top}$, the linearized model can be written as
+Taking the state vector as $`x = [\theta, \dot{\theta}]^{\top}`$, the linearized model can be written as
 
 $$
 \dfrac{d}{dt} \begin{bmatrix} \theta  \cr  \dot{\theta} \end{bmatrix} = \begin{bmatrix} 0 & 1  \cr  \omega^{2} & 0 \end{bmatrix} \begin{bmatrix} \theta  \cr  \dot{\theta} \end{bmatrix} \qquad (3)
@@ -74,13 +74,13 @@ In this repository's `1_Rimless/`, we **directly** numerically integrate **Eq. (
 q = [x, z, θ, ẋ, ż, θ̇]ᵀ  (6-dimensional)
 ```
 
-where $x, z$ are the planar position of the hub contact point. Using the floor constraint ($J\ddot{q} = 0$), we rewrite the equation into the form
+where $`x, z`$ are the planar position of the hub contact point. Using the floor constraint ($`J\ddot{q} = 0`$), we rewrite the equation into the form
 
 $$
 M(q)\thinspace \ddot{q} = J^{\top}\lambda - h(q,\dot{q})
 $$
 
-and then eliminate the Lagrange multiplier $\lambda$ before numerically integrating. See the code-correspondence table in §6 for details.
+and then eliminate the Lagrange multiplier $`\lambda`$ before numerically integrating. See the code-correspondence table in §6 for details.
 
 ---
 
@@ -96,7 +96,7 @@ $$
 
 is derived. Here ν is the angular-velocity attenuation ratio due to the impact (0 < ν < 1), the superscript (−) denotes just before impact, and (+) just after impact. I is the moment of inertia of the leg frame (in [1] it is defined about the leg tip).
 
-For $n = 8$ ($\alpha = \pi/4$), ν is a constant in the range $0 < \nu < 1$.
+For $`n = 8`$ ($`\alpha = \pi/4`$), ν is a constant in the range $`0 < \nu < 1`$.
 
 ### 4.2 Transition Function of the State Error — Stance Phase
 
@@ -124,7 +124,7 @@ $$
 \bar{R} := \cos\alpha = \dfrac{\dot{\theta}^{+}_{\mathrm{eq}}}{\dot{\theta}^{-}_{\mathrm{eq}}}
 $$
 
-For $n = 8$ ($\alpha = \pi/4$), $\bar{R} = \cos(\pi/4) \approx 0.707$.
+For $`n = 8`$ ($`\alpha = \pi/4`$), $`\bar{R} = \cos(\pi/4) \approx 0.707`$.
 
 The error transition over an entire step (stance phase + impact) can be described as
 
@@ -142,7 +142,7 @@ $$
 \bar{Q}\thinspace \bar{R} = \cos^{2}\alpha \qquad (9)
 $$
 
-For $n = 8$ ($\alpha = \pi/4$), $\cos^{2}(\pi/4) = 1/2 < 1$, and this **guarantees asymptotic stability for arbitrary parameters and initial conditions**.
+For $`n = 8`$ ($`\alpha = \pi/4`$), $`\cos^{2}(\pi/4) = 1/2 < 1`$, and this **guarantees asymptotic stability for arbitrary parameters and initial conditions**.
 
 The intuitive reason the rimless wheel can walk passively in a stable manner can be explained by the fact that the energy (the angular-velocity error) is necessarily reduced by a factor of 1/2 at every step.
 
@@ -154,11 +154,11 @@ $$
 E(x) = P_{\max} + \dfrac{1}{2} x^{\top} W_{0}\thinspace  x, \qquad W_{0} = \mathrm{diag}(-mgl,\thickspace  ml^{2}) \qquad (10)
 $$
 
-(Ref. [1], §3.2). Here $x = [\theta, \dot{\theta}]^{\top}$ is the state vector, and $P_{\max} = mgl$ is the maximum potential at the turning point. This energy function is used in the stability analysis of the passive walking.
+(Ref. [1], §3.2). Here $`x = [\theta, \dot{\theta}]^{\top}`$ is the state vector, and $`P_{\max} = mgl`$ is the maximum potential at the turning point. This energy function is used in the stability analysis of the passive walking.
 
 ### 4.6 Summary of Asymptotic Stability
 
-If $|\bar{Q}\thinspace \bar{R}| < 1$ holds, the gait is asymptotically stable. Since this always holds for the passive RW, the system **converges to a period-1 limit-cycle gait regardless of the initial conditions**.
+If $`|\bar{Q}\thinspace \bar{R}| < 1`$ holds, the gait is asymptotically stable. Since this always holds for the passive RW, the system **converges to a period-1 limit-cycle gait regardless of the initial conditions**.
 
 ---
 
@@ -168,7 +168,7 @@ In this repository, the continuous-time equations of motion above are numericall
 
 ### 5.1 Numerical Integration of the Stance Phase
 
-The stance-phase equation of motion $M(q)\ddot{q} = J^\top\lambda - h(q,\dot{q})$ is reorganized into a form solved for $\ddot{q}$ by eliminating the Lagrange multiplier $\lambda$, and is numerically integrated with Dormand-Prince RK45 (adaptive step).
+The stance-phase equation of motion $`M(q)\ddot{q} = J^\top\lambda - h(q,\dot{q})`$ is reorganized into a form solved for $`\ddot{q}`$ by eliminating the Lagrange multiplier $`\lambda`$, and is numerically integrated with Dormand-Prince RK45 (adaptive step).
 
 ### 5.2 Collision Detection
 
@@ -187,7 +187,7 @@ The file structure of this repository's `1_Rimless/` and its correspondence with
 | Theoretical item | Implementation file | Function / group of functions |
 |---|---|---|
 | Physical parameters (m, l, I, α, φ, g) | `parameter.hpp` | `constexpr` constants in `namespace rw` |
-| State vector $[x, z, \theta, \dot{x}, \dot{z}, \dot{\theta}]$ | `parameter.hpp` | `using State = Eigen::Matrix<double, 6, 1>` |
+| State vector $`[x, z, \theta, \dot{x}, \dot{z}, \dot{\theta}]`$ | `parameter.hpp` | `using State = Eigen::Matrix<double, 6, 1>` |
 | Inertia matrix M(q) | `dynamics.hpp` | `makeM(const State& q)` |
 | Bias term h(q, q̇) | `dynamics.hpp` | `makeH(const State& q)` |
 | Right-hand side of the stance-phase ODE | `dynamics.hpp` | `rimless(double t, const State& q)` |
@@ -280,7 +280,7 @@ Running this implementation with the default parameters (φ = 0.1 rad, n = 8), i
 
 ![Walking snapshot of the rimless wheel](../figures/rimless.png)
 
-It depicts the spokes touching down one after another on the slope as the wheel rolls down. One can visually confirm that each spoke is arranged at equal intervals ($\alpha = \pi/4$, $n = 8$) and that the wheel advances with a constant step length through the swapping of the support leg.
+It depicts the spokes touching down one after another on the slope as the wheel rolls down. One can visually confirm that each spoke is arranged at equal intervals ($`\alpha = \pi/4`$, $`n = 8`$) and that the wheel advances with a constant step length through the swapping of the support leg.
 
 ### 9.2 Phase Plane and Time Series
 
@@ -296,7 +296,7 @@ The time series of the angle θ and the angular velocity θ̇ periodically repea
 
 ### 9.3 Correspondence with the Paper's Theoretical Prediction
 
-Ref. [1] shows that the multiplier of the Poincaré map of the passive rimless wheel is $\bar{Q}\cdot\bar{R} = \cos^{2}\alpha$ (which is $1/2 < 1$ for $n = 8$), and that asymptotic stability is guaranteed for arbitrary parameters and initial conditions (§4.4 of this document). These simulation results are consistent with that prediction:
+Ref. [1] shows that the multiplier of the Poincaré map of the passive rimless wheel is $`\bar{Q}\cdot\bar{R} = \cos^{2}\alpha`$ (which is $`1/2 < 1`$ for $`n = 8`$), and that asymptotic stability is guaranteed for arbitrary parameters and initial conditions (§4.4 of this document). These simulation results are consistent with that prediction:
 
 - After an initial transient, the system converges to a fixed limit cycle (the winding into a closed curve in the phase plane)
 - The angular-velocity error shrinks at every step, reaching steady walking within a few steps

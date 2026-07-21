@@ -52,7 +52,7 @@ The meaning of each component is as follows (see [3] §2).
 | θ₂ | Relative knee angle of Leg 1 |
 | θ₃ | Relative knee angle of Leg 2 |
 
-Because the hip joint angle is determined dependently from the relationship between $\theta_1$ and the absolute angle of Leg 2, the number of independent generalized coordinates is five.
+Because the hip joint angle is determined dependently from the relationship between $`\theta_1`$ and the absolute angle of Leg 2, the number of independent generalized coordinates is five.
 
 ### 3.2 Equations of Motion ([3] §2)
 
@@ -62,22 +62,22 @@ $$
 M(q)\thinspace \ddot{q} + h(q,\dot{q}) = S\thinspace u + J(q)^{\top}\lambda \qquad (5.1)
 $$
 
-The decisive difference from the passive walking models (Saka models 2.1, 3.1) is that **a driving torque term $S\thinspace u$ is added on the right-hand side**.
+The decisive difference from the passive walking models (Saka models 2.1, 3.1) is that **a driving torque term $`S\thinspace u`$ is added on the right-hand side**.
 
 The meaning of each term:
 
 | Term | Meaning |
 |---|---|
-| $M(q)\thinspace \ddot{q}$ | Inertia term. The 5×5 inertia matrix M(q) multiplied by the acceleration |
-| $h(q, \dot{q})$ | Nonlinear term combining the Coriolis force, centrifugal force, and gravity |
-| $S\thinspace u$ | Knee joint torque term. S is the input selection matrix, u is the control torque (2-dimensional: u₁, u₂) |
-| $J(q)^{\top}\lambda$ | The holonomic constraint force with the ground surface. λ is the undetermined multiplier |
+| $`M(q)\thinspace \ddot{q}`$ | Inertia term. The 5×5 inertia matrix M(q) multiplied by the acceleration |
+| $`h(q, \dot{q})`$ | Nonlinear term combining the Coriolis force, centrifugal force, and gravity |
+| $`S\thinspace u`$ | Knee joint torque term. S is the input selection matrix, u is the control torque (2-dimensional: u₁, u₂) |
+| $`J(q)^{\top}\lambda`$ | The holonomic constraint force with the ground surface. λ is the undetermined multiplier |
 
 The inertia matrix M(q) is a 5×5 symmetric matrix, having the structure of the Saka compass biped (4×4) with one additional row and column for the knee joint θ₃. The off-diagonal components represent the inertial coupling that the motions of Leg 1, Leg 2, and each knee joint exert on one another; because of this coupling, the knee torque propagates throughout the whole system and can produce a gait even under underactuation.
 
 ### 3.3 Elimination of the Undetermined Multiplier λ
 
-By combining the equations of motion (5.1) with the time derivative of the velocity constraint $J\dot{q} = 0$, the undetermined multiplier $\lambda$ is eliminated. Using the projection matrix
+By combining the equations of motion (5.1) with the time derivative of the velocity constraint $`J\dot{q} = 0`$, the undetermined multiplier $`\lambda`$ is eliminated. Using the projection matrix
 
 $$
 Y(q) = I_{5} - J^{\top}(J M^{-1} J^{\top})^{-1} J M^{-1}
@@ -89,7 +89,7 @@ $$
 M(q)\thinspace \ddot{q} = Y(q)\thinspace (S u - h) - J^{\top}(J M^{-1} J^{\top})^{-1}\dot{J}\thinspace \dot{q}
 $$
 
-in which the acceleration $\ddot{q}$ is determined solely from the driving torque $u$ and the current state $(q, \dot{q})$.
+in which the acceleration $`\ddot{q}`$ is determined solely from the driving torque $`u`$ and the current state $`(q, \dot{q})`$.
 
 The projection matrix Y(q) represents the operation of "projecting the motion only onto directions that satisfy the constraints," which makes it unnecessary to handle the constraint force λ explicitly.
 
@@ -125,10 +125,10 @@ $$
 
 ### 4.3 DLS→SLS Transition Condition
 
-During the double-support phase, the ground reaction force of the rear leg (the component $\lambda_4$ of the Lagrange multiplier) is monitored:
+During the double-support phase, the ground reaction force of the rear leg (the component $`\lambda_4`$ of the Lagrange multiplier) is monitored:
 
-- **$\lambda_4 \geq 0$**: The rear leg receives a positive reaction force from the ground, and double support continues.
-- **$\lambda_4 < 0$**: The rear leg is about to lift off the ground surface, so the transition DLS → SLS occurs.
+- **$`\lambda_4 \geq 0`$**: The rear leg receives a positive reaction force from the ground, and double support continues.
+- **$`\lambda_4 < 0`$**: The rear leg is about to lift off the ground surface, so the transition DLS → SLS occurs.
 
 In reference [3], this sign determination is used to establish a method that automatically decides the phase switching ([3] §3).
 
@@ -144,7 +144,7 @@ $$
 M(q)\thinspace \dot{q}^{+} = M(q)\thinspace \dot{q}^{-} + J_{I}(q)^{\top}\lambda_{I}
 $$
 
-and the velocity immediately after impact $\dot{q}^+$ is obtained by solving this equation.
+and the velocity immediately after impact $`\dot{q}^+`$ is obtained by solving this equation.
 
 ### 5.2 Determining State Transitions from the Sign of the Undetermined Multipliers ([3] §3-4)
 
@@ -238,7 +238,7 @@ The following is the correspondence between the file structure of `5_Underactuat
 | Physical parameters and control gains | `parameter.hpp` | `namespace` constants |
 | State vector | `parameter.hpp` | `State` type |
 | Inertia matrix M(q) — 5×5 | `get_M.hpp` | `makeM(...)` |
-| Nonlinear term $h(q, \dot{q})$ | `get_h.hpp` | `makeH(...)` |
+| Nonlinear term $`h(q, \dot{q})`$ | `get_h.hpp` | `makeH(...)` |
 | Various Jacobian matrices J_DLS, J_SLS | `jacobians.hpp` | Jacobian generation functions |
 | Velocity update of stance phase SLS | `get_v.hpp` | Single-support-phase function |
 | Velocity update of stance phase DLS | `get_v2.hpp` | Double-support-phase function |

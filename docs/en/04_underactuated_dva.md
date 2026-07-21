@@ -74,29 +74,29 @@ $$
 M(q)\thinspace \ddot{q} + h(q,\dot{q}) + K(q,\dot{q}) = J(q)^{\top}\lambda \qquad (4.1)
 $$
 
-Compared with the Saka model (2.1) and the Oshima model (5.1), the distinctive feature of this model is that **a term $K(q,\dot{q})$, which collects the spring and damper forces of the dynamic vibration absorbers, is added to the left-hand side**.
+Compared with the Saka model (2.1) and the Oshima model (5.1), the distinctive feature of this model is that **a term $`K(q,\dot{q})`$, which collects the spring and damper forces of the dynamic vibration absorbers, is added to the left-hand side**.
 
-The inertia matrix $M(q)$ is a 6×6 symmetric matrix, structured by adding rows and columns for the left and right dynamic vibration absorber displacements l_{w1} and l_{w2} to Saka's compass type (4×4). The components corresponding to the dynamic vibration absorbers represent the inertial coupling between the rotational motion of the leg and the translational motion of the dynamic vibration absorber.
+The inertia matrix $`M(q)`$ is a 6×6 symmetric matrix, structured by adding rows and columns for the left and right dynamic vibration absorber displacements l_{w1} and l_{w2} to Saka's compass type (4×4). The components corresponding to the dynamic vibration absorbers represent the inertial coupling between the rotational motion of the leg and the translational motion of the dynamic vibration absorber.
 
-### 3.4 The Spring-Damper Force Term $K(q,\dot{q})$
+### 3.4 The Spring-Damper Force Term $`K(q,\dot{q})`$
 
-The spring force of the dynamic vibration absorber is proportional to the displacement, and the damper force is proportional to the velocity. With spring constant k and damper constant c, the spring-damper force of Leg i appears in $K(q,\dot{q})$ in the form:
+The spring force of the dynamic vibration absorber is proportional to the displacement, and the damper force is proportional to the velocity. With spring constant k and damper constant c, the spring-damper force of Leg i appears in $`K(q,\dot{q})`$ in the form:
 
 $$
 K_i = k (l_{wi} - l_{0}) + c\thinspace \dot{l}_{wi}
 $$
 
-(where $l_0$ is the natural length). **This visco-elastic action is the source that gives the leg its visco-elastic behavior.**
+(where $`l_0`$ is the natural length). **This visco-elastic action is the source that gives the leg its visco-elastic behavior.**
 
 ### 3.5 Equilibrium Condition of the Dynamic Vibration Absorber at Rest
 
-In reference [4], the design is such that at rest ($\ddot{q} = 0$, $\dot{q} = 0$) the equilibrium position of the dynamic vibration absorber mass coincides with the center of mass of the leg. As a result, when the dynamic vibration absorber is locked, the behavior is equivalent to that of an ordinary rigid leg (the Saka model) ([4] §2).
+In reference [4], the design is such that at rest ($`\ddot{q} = 0`$, $`\dot{q} = 0`$) the equilibrium position of the dynamic vibration absorber mass coincides with the center of mass of the leg. As a result, when the dynamic vibration absorber is locked, the behavior is equivalent to that of an ordinary rigid leg (the Saka model) ([4] §2).
 
 ---
 
 ## 4. Elimination of Constraint Forces and Numerical Integration
 
-From the holonomic constraint with the ground surface, the velocity constraint $J\dot{q} = 0$ is obtained. Combining this with the equations of motion (4.1), the undetermined multiplier $\lambda$ is eliminated and the system is rearranged into a numerically integrable form solved for $\ddot{q}$.
+From the holonomic constraint with the ground surface, the velocity constraint $`J\dot{q} = 0`$ is obtained. Combining this with the equations of motion (4.1), the undetermined multiplier $`\lambda`$ is eliminated and the system is rearranged into a numerically integrable form solved for $`\ddot{q}`$.
 
 When the dynamic vibration absorbers are locked, a condition fixing l_{w1} and l_{w2} is added to the velocity constraints, so the Jacobian matrix J switches to a different form. As a result, when locked the behavior becomes the same as that of an ordinary rigid leg. The structure allows comparing the effect of the dynamic vibration absorbers by toggling the lock on and off.
 
@@ -130,13 +130,13 @@ In reference [4], by applying a control input to the dynamic vibration absorber 
 
 #### ① Input-Output Linearization
 
-Taking the translational displacement $l_w$ of the dynamic vibration absorber as the output and differentiating it twice yields the form:
+Taking the translational displacement $`l_w`$ of the dynamic vibration absorber as the output and differentiating it twice yields the form:
 
 $$
 \ddot{l}_{w} = a(q)\thinspace u - b(q,\dot{q}) \qquad (4.2)
 $$
 
-Here $a(q)$ and $b(q, \dot{q})$ are functions that depend on the state of the system.
+Here $`a(q)`$ and $`b(q, \dot{q})`$ are functions that depend on the state of the system.
 
 Choosing the control input as
 
@@ -144,7 +144,7 @@ $$
 u = a(q)^{-1}\left(v + b(q,\dot{q})\right)
 $$
 
-so that "$\ddot{y} = v$", the complex nonlinear system is transformed into a simple **double integrator** given by $\ddot{y} = v$. This is input-output linearization.
+so that "$`\ddot{y} = v`$", the complex nonlinear system is transformed into a simple **double integrator** given by $`\ddot{y} = v`$. This is input-output linearization.
 
 #### ② Cancellation of the Influence
 
@@ -172,7 +172,7 @@ $$
 M(q)\thinspace \dot{q}^{+} = M(q)\thinspace \dot{q}^{-} + J_{I}(q)^{\top}\lambda_{I}
 $$
 
-is solved to obtain the velocity $\dot{q}^+$ immediately after impact.
+is solved to obtain the velocity $`\dot{q}^+`$ immediately after impact.
 
 ### 6.2 Swapping of State Variables
 
@@ -232,9 +232,9 @@ This is the correspondence between the theory and the file structure of this rep
 |---|---|---|
 | Physical parameters | `src/parameters.hpp` | Various `constexpr` constants |
 | State vector (12-dimensional, 6 positions + 6 velocities) | `src/parameters.hpp` | State type definition |
-| Inertia matrix $M(q)$ — 6×6 | `src/dynamics.cpp` | Inertia matrix construction function |
-| Bias term $h(q,\dot{q})$ | `src/dynamics.cpp` | Nonlinear term function |
-| Spring-damper term $K(q,\dot{q})$ | `src/dynamics.cpp` | Spring-damper force function |
+| Inertia matrix $`M(q)`$ — 6×6 | `src/dynamics.cpp` | Inertia matrix construction function |
+| Bias term $`h(q,\dot{q})`$ | `src/dynamics.cpp` | Nonlinear term function |
+| Spring-damper term $`K(q,\dot{q})`$ | `src/dynamics.cpp` | Spring-damper force function |
 | Right-hand side of the stance-phase ODE | `src/dynamics.cpp` | Main function |
 | Collision detection and leg swapping | `src/dynamics.cpp` | Impact handling function |
 | Numerical integrator (DOPRI5) | `src/ode45.hpp`, `src/ode45.cpp` | RK45 adaptive step |
@@ -321,7 +321,7 @@ Note that if the dynamic vibration absorber is unlocked and the damper constant 
 
 ## 12. Contribution of This Implementation
 
-This repository's `4_Underactuated_DVA/` is a C++ implementation of the model of the underactuated biped with dynamic vibration absorbers from reference [4]. **The theory, the model, and the analysis results belong to Yukihiro Akutsu, the author of reference [4].** In the implementation, the spring-damper term $K(q,\dot{q})$ of the dynamic vibration absorbers is incorporated into the 6-DOF equations of motion, the structure switches the Jacobian matrix according to whether the dynamic vibration absorbers are locked or unlocked, and the control law based on input-output linearization is combined with a custom-implemented DOPRI5 integrator (`ode45.hpp` / `ode45.cpp`). The contribution of this repository is limited to transcribing that model into C++ and organizing it into a fast simulation using Eigen and the Dormand-Prince RK45 integrator.
+This repository's `4_Underactuated_DVA/` is a C++ implementation of the model of the underactuated biped with dynamic vibration absorbers from reference [4]. **The theory, the model, and the analysis results belong to Yukihiro Akutsu, the author of reference [4].** In the implementation, the spring-damper term $`K(q,\dot{q})`$ of the dynamic vibration absorbers is incorporated into the 6-DOF equations of motion, the structure switches the Jacobian matrix according to whether the dynamic vibration absorbers are locked or unlocked, and the control law based on input-output linearization is combined with a custom-implemented DOPRI5 integrator (`ode45.hpp` / `ode45.cpp`). The contribution of this repository is limited to transcribing that model into C++ and organizing it into a fast simulation using Eigen and the Dormand-Prince RK45 integrator.
 
 For research directions building on this code (stair-climbing control, more complex rough-terrain adaptation, the introduction of robust control, etc.), see [`extending.md`](extending.md).
 

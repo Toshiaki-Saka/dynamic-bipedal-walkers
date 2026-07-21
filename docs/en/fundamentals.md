@@ -16,7 +16,7 @@ Taking a double rigid-body pendulum as an example — a system in which a ceilin
 
 ### General Procedure for MBD Analysis
 
-1. Define the properties of each rigid body (mass $m$, center-of-mass position, inertia tensor).
+1. Define the properties of each rigid body (mass $`m`$, center-of-mass position, inertia tensor).
 2. Define the interaction conditions between rigid bodies (forces and constraints).
 3. Mechanically generate the equations of motion based on formulations such as the Lagrange equations.
 4. Integrate them numerically using an ODE solver (e.g., MATLAB's `ode45`).
@@ -33,7 +33,7 @@ $$
 q = \begin{bmatrix} x & z & \theta_1 & \theta_2 \end{bmatrix}^\top
 $$
 
-Here $(x, z)$ is the position of the support-leg tip, $\theta_1$ is the absolute angle of the support leg, and $\theta_2$ is the absolute angle of the swing leg.
+Here $`(x, z)`$ is the position of the support-leg tip, $`\theta_1`$ is the absolute angle of the support leg, and $`\theta_2`$ is the absolute angle of the swing leg.
 
 Principles for choosing generalized coordinates:
 
@@ -41,19 +41,19 @@ Principles for choosing generalized coordinates:
 - **Completeness**: be able to describe all degrees of freedom of the system.
 - **Convenience**: allow the constraints to be expressed simply.
 
-By expressing the Cartesian position of each mass (its center-of-mass coordinates) in terms of the generalized coordinates, the kinetic energy $T$ and the potential energy $U$ can be written out as functions of $q$ and $\dot{q}$.
+By expressing the Cartesian position of each mass (its center-of-mass coordinates) in terms of the generalized coordinates, the kinetic energy $`T`$ and the potential energy $`U`$ can be written out as functions of $`q`$ and $`\dot{q}`$.
 
 ---
 
 ## 3. Newton's Equation of Motion
 
-As a fundamental law of physics, when a force $F$ acts on a body of mass $m$,
+As a fundamental law of physics, when a force $`F`$ acts on a body of mass $`m`$,
 
 $$
 F = ma = m\ddot{x}
 $$
 
-holds (Newton's second law). Here $\ddot{x}$ is the acceleration (the second time derivative of position).
+holds (Newton's second law). Here $`\ddot{x}`$ is the acceleration (the second time derivative of position).
 
 ### Relationship Between Position, Velocity, and Acceleration
 
@@ -71,13 +71,13 @@ Newton's equation can be used directly for the translational motion of a biped, 
 
 ### 4.1 Definition
 
-Using the Lagrangian $L = T - U$ (kinetic energy − potential energy), the Lagrange equation with respect to a generalized coordinate $q_i$ can be written as
+Using the Lagrangian $`L = T - U`$ (kinetic energy − potential energy), the Lagrange equation with respect to a generalized coordinate $`q_i`$ can be written as
 
 $$
 \frac{d}{dt}\frac{\partial L}{\partial \dot{q}_i} - \frac{\partial L}{\partial q_i} = \tau_i
 $$
 
-where $\tau_i$ is the generalized force conjugate to the generalized coordinate $q_i$ (the component of joint torques or external forces).
+where $`\tau_i`$ is the generalized force conjugate to the generalized coordinate $`q_i`$ (the component of joint torques or external forces).
 
 ### 4.2 Equivalence with Newton's Equations
 
@@ -113,26 +113,26 @@ Consider a double pendulum in a vertical plane.
 
 | Symbol | Meaning |
 |------|------|
-| $l_1,\ l_2$ | Lengths of links 1 and 2 |
-| $m_1,\ m_2$ | Point masses concentrated at the tips of links 1 and 2 |
-| $q_1,\ q_2$ | Angle of each link from the downward vertical (clockwise positive) |
-| $g$ | Gravitational acceleration |
+| $`l_1,\ l_2`$ | Lengths of links 1 and 2 |
+| $`m_1,\ m_2`$ | Point masses concentrated at the tips of links 1 and 2 |
+| $`q_1,\ q_2`$ | Angle of each link from the downward vertical (clockwise positive) |
+| $`g`$ | Gravitational acceleration |
 
-**Generalized coordinates**: $q = (q_1,\ q_2)^\top$
+**Generalized coordinates**: $`q = (q_1,\ q_2)^\top`$
 
 ---
 
 #### 4.3.2 Step 1: Position of Each Point Mass
 
-Take the fixed end O as the origin, the $x$ axis pointing horizontally to the right, and the $y$ axis pointing vertically upward.
+Take the fixed end O as the origin, the $`x`$ axis pointing horizontally to the right, and the $`y`$ axis pointing vertically upward.
 
-**Position of the point mass $m_1$ (tip $P_1$ of link 1)**:
+**Position of the point mass $`m_1`$ (tip $`P_1`$ of link 1)**:
 
 $$
 x_1 = l_1 \sin q_1, \qquad y_1 = -l_1 \cos q_1
 $$
 
-**Position of the point mass $m_2$ (tip $P_2$ of link 2)**:
+**Position of the point mass $`m_2`$ (tip $`P_2`$ of link 2)**:
 
 $$
 x_2 = l_1 \sin q_1 + l_2 \sin q_2, \qquad y_2 = -l_1 \cos q_1 - l_2 \cos q_2
@@ -144,7 +144,7 @@ $$
 
 Differentiate the positions with respect to time.
 
-**Velocity of the point mass $m_1$**:
+**Velocity of the point mass $`m_1`$**:
 
 $$
 \dot{x}_1 = l_1 \dot{q}_1 \cos q_1, \qquad \dot{y}_1 = l_1 \dot{q}_1 \sin q_1
@@ -156,7 +156,7 @@ $$
 v_1^2 = \dot{x}_1^2 + \dot{y}_1^2 = l_1^2 \dot{q}_1^2
 $$
 
-**Velocity of the point mass $m_2$**:
+**Velocity of the point mass $`m_2`$**:
 
 $$
 \dot{x}_2 = l_1 \dot{q}_1 \cos q_1 + l_2 \dot{q}_2 \cos q_2
@@ -166,7 +166,7 @@ $$
 \dot{y}_2 = l_1 \dot{q}_1 \sin q_1 + l_2 \dot{q}_2 \sin q_2
 $$
 
-Square of the speed (using the addition formula $\cos A \cos B + \sin A \sin B = \cos(A - B)$):
+Square of the speed (using the addition formula $`\cos A \cos B + \sin A \sin B = \cos(A - B)`$):
 
 $$
 v_2^2 = \dot{x}_2^2 + \dot{y}_2^2 = l_1^2 \dot{q}_1^2 + l_2^2 \dot{q}_2^2 + 2 l_1 l_2 \dot{q}_1 \dot{q}_2 \cos(q_1 - q_2)
@@ -174,7 +174,7 @@ $$
 
 ---
 
-#### 4.3.4 Step 3: Kinetic Energy $T$
+#### 4.3.4 Step 3: Kinetic Energy $`T`$
 
 $$
 T = \frac{1}{2} m_1 v_1^2 + \frac{1}{2} m_2 v_2^2
@@ -194,7 +194,7 @@ $$
 
 ---
 
-#### 4.3.5 Step 4: Potential Energy $U$
+#### 4.3.5 Step 4: Potential Energy $`U`$
 
 Taking the fixed end O as the reference height:
 
@@ -222,13 +222,13 @@ $$
 \frac{d}{dt}\frac{\partial L}{\partial \dot{q}_i} - \frac{\partial L}{\partial q_i} = \tau_i \qquad (i = 1, 2)
 $$
 
-**Terms with respect to $q_1$**:
+**Terms with respect to $`q_1`$**:
 
 $$
 \frac{\partial L}{\partial \dot{q}_1} = (m_1 + m_2) l_1^2 \dot{q}_1 + m_2 l_1 l_2 \dot{q}_2 \cos(q_1 - q_2)
 $$
 
-Time derivative (note that $\frac{d}{dt}\cos(q_1 - q_2) = -\sin(q_1 - q_2)(\dot{q}_1 - \dot{q}_2)$):
+Time derivative (note that $`\frac{d}{dt}\cos(q_1 - q_2) = -\sin(q_1 - q_2)(\dot{q}_1 - \dot{q}_2)`$):
 
 $$
 \frac{d}{dt}\frac{\partial L}{\partial \dot{q}_1} = (m_1 + m_2) l_1^2 \ddot{q}_1 + m_2 l_1 l_2 \ddot{q}_2 \cos(q_1 - q_2) - m_2 l_1 l_2 \dot{q}_2 (\dot{q}_1 - \dot{q}_2) \sin(q_1 - q_2)
@@ -238,13 +238,13 @@ $$
 \frac{\partial L}{\partial q_1} = -m_2 l_1 l_2 \dot{q}_1 \dot{q}_2 \sin(q_1 - q_2) - (m_1 + m_2) g l_1 \sin q_1
 $$
 
-Collecting the velocity-dependent terms (factoring out $\sin(q_1-q_2)$):
+Collecting the velocity-dependent terms (factoring out $`\sin(q_1-q_2)`$):
 
 $$
 \frac{d}{dt}\frac{\partial L}{\partial \dot{q}_1} - \frac{\partial L}{\partial q_1} \ni -m_2 l_1 l_2 \sin(q_1 - q_2)\bigl[\dot{q}_2(\dot{q}_1 - \dot{q}_2) - \dot{q}_1 \dot{q}_2\bigr] = m_2 l_1 l_2 \sin(q_1 - q_2)\thinspace  \dot{q}_2^2
 $$
 
-**Equation of motion for $q_1$**:
+**Equation of motion for $`q_1`$**:
 
 $$
 (m_1 + m_2) l_1^2\thinspace  \ddot{q}_1 + m_2 l_1 l_2 \cos(q_1 - q_2)\thinspace  \ddot{q}_2 + m_2 l_1 l_2 \sin(q_1 - q_2)\thinspace  \dot{q}_2^2 + (m_1 + m_2) g l_1 \sin q_1 = \tau_1 \qquad (A)
@@ -252,7 +252,7 @@ $$
 
 ---
 
-**Terms with respect to $q_2$**:
+**Terms with respect to $`q_2`$**:
 
 $$
 \frac{\partial L}{\partial \dot{q}_2} = m_2 l_2^2 \dot{q}_2 + m_2 l_1 l_2 \dot{q}_1 \cos(q_1 - q_2)
@@ -272,7 +272,7 @@ $$
 \frac{d}{dt}\frac{\partial L}{\partial \dot{q}_2} - \frac{\partial L}{\partial q_2} \ni -m_2 l_1 l_2 \sin(q_1 - q_2)\bigl[\dot{q}_1(\dot{q}_1 - \dot{q}_2) + \dot{q}_1 \dot{q}_2\bigr] = -m_2 l_1 l_2 \sin(q_1 - q_2)\thinspace  \dot{q}_1^2
 $$
 
-**Equation of motion for $q_2$**:
+**Equation of motion for $`q_2`$**:
 
 $$
 m_2 l_1 l_2 \cos(q_1 - q_2)\thinspace  \ddot{q}_1 + m_2 l_2^2\thinspace  \ddot{q}_2 - m_2 l_1 l_2 \sin(q_1 - q_2)\thinspace  \dot{q}_1^2 + m_2 g l_2 \sin q_2 = \tau_2 \qquad (B)
@@ -280,7 +280,7 @@ $$
 
 ---
 
-#### 4.3.8 Step 7: Matrix Form $M(q)\ddot{q} + h(q,\dot{q}) = \tau$
+#### 4.3.8 Step 7: Matrix Form $`M(q)\ddot{q} + h(q,\dot{q}) = \tau`$
 
 Collecting (A) and (B) into matrix form:
 
@@ -288,15 +288,15 @@ $$
 \underbrace{ \begin{bmatrix} (m_1+m_2)\thinspace l_1^2 & m_2\thinspace l_1 l_2 \cos(q_1-q_2)  \cr m_2\thinspace l_1 l_2 \cos(q_1-q_2) & m_2\thinspace l_2^2 \end{bmatrix} }_{M(q)} \begin{bmatrix} \ddot{q}_1  \cr  \ddot{q}_2 \end{bmatrix} + \underbrace{ \begin{bmatrix} m_2\thinspace l_1 l_2 \sin(q_1-q_2)\thinspace \dot{q}_2^2 + (m_1+m_2)\thinspace g\thinspace l_1 \sin q_1  \cr -m_2\thinspace l_1 l_2 \sin(q_1-q_2)\thinspace \dot{q}_1^2 + m_2\thinspace g\thinspace l_2 \sin q_2 \end{bmatrix} }_{h(q,\dot{q})} = \begin{bmatrix} \tau_1  \cr  \tau_2 \end{bmatrix}
 $$
 
-**Components of the inertia matrix $M(q)$ (symmetric positive definite)**:
+**Components of the inertia matrix $`M(q)`$ (symmetric positive definite)**:
 
 $$
 M_{11} = (m_1 + m_2)\thinspace l_1^2, \quad M_{22} = m_2\thinspace l_2^2, \quad M_{12} = M_{21} = m_2\thinspace l_1 l_2 \cos(q_1 - q_2)
 $$
 
-Because $M_{12}$ depends on the posture $q_1 - q_2$, the strength of the inertial coupling between the two links varies with the posture.
+Because $`M_{12}`$ depends on the posture $`q_1 - q_2`$, the strength of the inertial coupling between the two links varies with the posture.
 
-**Components of the nonlinear term $h(q,\dot{q})$**:
+**Components of the nonlinear term $`h(q,\dot{q})`$**:
 
 $$
 h_1 = m_2\thinspace l_1 l_2 \sin(q_1-q_2)\thinspace \dot{q}_2^2 + (m_1+m_2)\thinspace g\thinspace l_1 \sin q_1
@@ -306,13 +306,13 @@ $$
 h_2 = -m_2\thinspace l_1 l_2 \sin(q_1-q_2)\thinspace \dot{q}_1^2 + m_2\thinspace g\thinspace l_2 \sin q_2
 $$
 
-The first term of $h$ ($\propto \dot{q}_j^2$) is the **centrifugal term**, and the second term ($\propto g \sin q_i$) is the **gravity term**. In passive walking, we set $\tau_1 = \tau_2 = 0$ and integrate numerically.
+The first term of $`h`$ ($`\propto \dot{q}_j^2`$) is the **centrifugal term**, and the second term ($`\propto g \sin q_i`$) is the **gravity term**. In passive walking, we set $`\tau_1 = \tau_2 = 0`$ and integrate numerically.
 
-> **Practical note**: For robot models with many links and multiple masses, products of trigonometric functions and the chain rule become intricately intertwined, making hand calculation impractical. The standard approach is to automatically generate $M(q)$ and $h(q,\dot{q})$ with symbolic computation tools such as Mathematica or SymPy and then convert them into C++ code.
+> **Practical note**: For robot models with many links and multiple masses, products of trigonometric functions and the chain rule become intricately intertwined, making hand calculation impractical. The standard approach is to automatically generate $`M(q)`$ and $`h(q,\dot{q})`$ with symbolic computation tools such as Mathematica or SymPy and then convert them into C++ code.
 
 ### 4.4 Application to Bipedal Walking Robots
 
-For a compass-like biped, we define the generalized coordinates as $q = (x, z, \theta_1, \theta_2)^\top$ and write out the center-of-mass coordinates of each link in terms of $q$. Collecting the equations of motion obtained from the Lagrange equations into their **standard form** gives what is shown in the next section.
+For a compass-like biped, we define the generalized coordinates as $`q = (x, z, \theta_1, \theta_2)^\top`$ and write out the center-of-mass coordinates of each link in terms of $`q`$. Collecting the equations of motion obtained from the Lagrange equations into their **standard form** gives what is shown in the next section.
 
 ---
 
@@ -328,12 +328,12 @@ Meaning of each term:
 
 | Term | Name | Contents |
 |----|------|------|
-| $M(q)$ | Inertia matrix | Symmetric positive-definite matrix representing mass and inertia |
-| $h(q,\dot{q})$ | Nonlinear term | Vector collecting Coriolis, centrifugal, and gravity forces |
-| $S\thinspace u$ | Control input term | $S$ is the input selection matrix, $u$ is the control torque vector |
-| $J^\top\lambda$ | Constraint force term | Holonomic constraint forces (e.g., ground reaction forces) |
+| $`M(q)`$ | Inertia matrix | Symmetric positive-definite matrix representing mass and inertia |
+| $`h(q,\dot{q})`$ | Nonlinear term | Vector collecting Coriolis, centrifugal, and gravity forces |
+| $`S\thinspace u`$ | Control input term | $`S`$ is the input selection matrix, $`u`$ is the control torque vector |
+| $`J^\top\lambda`$ | Constraint force term | Holonomic constraint forces (e.g., ground reaction forces) |
 
-In passive walking (unactuated), $S\thinspace u = 0$.
+In passive walking (unactuated), $`S\thinspace u = 0`$.
 
 ---
 
@@ -343,13 +343,13 @@ In passive walking (unactuated), $S\thinspace u = 0$.
 
 When a constraint can be expressed in terms of position (and time) alone, it is called a **holonomic constraint**.
 
-Example: when the support-leg tip is fixed to the floor (does not slip), we have $z = \text{const}$ → $\dot{z} = 0$, and the velocity constraint can be expressed as
+Example: when the support-leg tip is fixed to the floor (does not slip), we have $`z = \text{const}`$ → $`\dot{z} = 0`$, and the velocity constraint can be expressed as
 
 $$
 J(q)\thinspace \dot{q} = 0
 $$
 
-(where $J$ is the Jacobian matrix).
+(where $`J`$ is the Jacobian matrix).
 
 ### 6.2 Nonholonomic Constraints
 
@@ -357,7 +357,7 @@ When a constraint involves velocity and cannot be integrated, it is called a **n
 
 ### 6.3 The Method of Lagrange Multipliers
 
-To incorporate the holonomic constraint $J(q)\dot{q} = 0$ into the equations of motion, we introduce a Lagrange multiplier $\lambda$:
+To incorporate the holonomic constraint $`J(q)\dot{q} = 0`$ into the equations of motion, we introduce a Lagrange multiplier $`\lambda`$:
 
 $$
 M(q)\thinspace \ddot{q} + h(q,\dot{q}) = J^\top\lambda
@@ -367,13 +367,13 @@ $$
 J(q)\thinspace \ddot{q} = -\dot{J}(q,\dot{q})\thinspace \dot{q}
 $$
 
-Eliminating $\lambda$ from this system of equations gives
+Eliminating $`\lambda`$ from this system of equations gives
 
 $$
 \lambda = \bigl(J M^{-1} J^\top\bigr)^{-1}\bigl(J M^{-1} h + \dot{J}\thinspace \dot{q}\bigr)
 $$
 
-$\lambda$ corresponds to the ground reaction force (in the normal direction); $\lambda > 0$ means the floor is supporting the leg (the leg has not lifted off). If $\lambda < 0$, the leg can be judged to be lifting off the floor.
+$`\lambda`$ corresponds to the ground reaction force (in the normal direction); $`\lambda > 0`$ means the floor is supporting the leg (the leg has not lifted off). If $`\lambda < 0`$, the leg can be judged to be lifting off the floor.
 
 ---
 
@@ -393,9 +393,9 @@ $$
 J_I(q)\thinspace \dot{q}^{+} = 0 \qquad (\text{post-impact velocity constraint})
 $$
 
-Here the superscripts $^-$ and $^+$ denote the instants immediately before and immediately after impact, respectively.
+Here the superscripts $`^-`$ and $`^+`$ denote the instants immediately before and immediately after impact, respectively.
 
-Solving the system for $\lambda_I$ and $\dot{q}^+$:
+Solving the system for $`\lambda_I`$ and $`\dot{q}^+`$:
 
 $$
 \lambda_I = -\bigl(J_I M^{-1} J_I^\top\bigr)^{-1} J_I\thinspace \dot{q}^{-}
@@ -407,7 +407,7 @@ $$
 
 ### 7.2 Position Update After Impact
 
-At the moment of impact, the support leg and the swing leg are swapped (leg length $l$, incline angle $\phi$):
+At the moment of impact, the support leg and the swing leg are swapped (leg length $`l`$, incline angle $`\phi`$):
 
 $$
 q^+ = \begin{bmatrix} x^- + l\sin\theta_1^- - l\sin\theta_2^-  \cr z^- + l\cos\theta_1^- - l\cos\theta_2^-  \cr \theta_2^-  \cr \theta_1^- \end{bmatrix}
@@ -421,7 +421,7 @@ $$
 f(\theta_1, \theta_2) := \theta_1 + \theta_2 - 2\phi
 $$
 
-crosses zero from the negative direction (and $\dot{f} > 0$), where $\phi$ is the incline angle.
+crosses zero from the negative direction (and $`\dot{f} > 0`$), where $`\phi`$ is the incline angle.
 
 ---
 
@@ -433,31 +433,31 @@ $$
 m\ddot{x} + kx = 0, \qquad \omega_n = \sqrt{\frac{k}{m}} \qquad (\text{simple harmonic motion})
 $$
 
-as a common example and explain each method in detail. The initial conditions are $x(0) = a$ and $\dot{x}(0) = 0$ (zero initial velocity).
+as a common example and explain each method in detail. The initial conditions are $`x(0) = a`$ and $`\dot{x}(0) = 0`$ (zero initial velocity).
 
 ---
 
 ### 8.1 Quadrature Method
 
-**Key idea**: transform the equation into a form that can be definitely integrated by **separation of variables**, and obtain the solution by direct integration. The simple harmonic system (mass $m$, spring constant $k$) treated here is shown in the figure below.
+**Key idea**: transform the equation into a form that can be definitely integrated by **separation of variables**, and obtain the solution by direct integration. The simple harmonic system (mass $`m`$, spring constant $`k`$) treated here is shown in the figure below.
 
 ![Model of a simple harmonic system (mass m, spring constant k, displacement x)](../figures/quadrature_shm.png)
 
 #### Step 1: Reduction to a First-Order ODE System
 
-Setting $p = \dot{x}$, by the chain rule
+Setting $`p = \dot{x}`$, by the chain rule
 
 $$
 \ddot{x} = \frac{dp}{dt} = \frac{dp}{dx}\frac{dx}{dt} = p\frac{dp}{dx}
 $$
 
-Substituting into the simple harmonic equation $\ddot{x} + \omega_n^2 x = 0$:
+Substituting into the simple harmonic equation $`\ddot{x} + \omega_n^2 x = 0`$:
 
 $$
 p\thinspace \frac{dp}{dx} + \omega_n^2 x = 0
 $$
 
-#### Step 2: Integrating the $p$–$x$ Relation
+#### Step 2: Integrating the $`p`$–$`x`$ Relation
 
 Separate variables on both sides and integrate:
 
@@ -465,15 +465,15 @@ $$
 p\thinspace dp = -\omega_n^2 x\thinspace dx \quad\Longrightarrow\quad \frac{p^2}{2} = -\frac{\omega_n^2 x^2}{2} + C_1
 $$
 
-Substituting the initial conditions $x(0)=a$, $p(0)=0$ gives $C_1 = \dfrac{\omega_n^2 a^2}{2}$, hence
+Substituting the initial conditions $`x(0)=a`$, $`p(0)=0`$ gives $`C_1 = \dfrac{\omega_n^2 a^2}{2}`$, hence
 
 $$
 p^2 = \omega_n^2\bigl(a^2 - x^2\bigr) \quad\Longrightarrow\quad \frac{dx}{dt} = -\omega_n\sqrt{a^2 - x^2}
 $$
 
-(The minus sign corresponds to $x$ beginning to decrease from $a$.)
+(The minus sign corresponds to $`x`$ beginning to decrease from $`a`$.)
 
-#### Step 3: Integrating the $x$–$t$ Relation
+#### Step 3: Integrating the $`x`$–$`t`$ Relation
 
 Separate variables and integrate once more:
 
@@ -481,13 +481,13 @@ $$
 \frac{dx}{\sqrt{a^2 - x^2}} = -\omega_n\thinspace dt
 $$
 
-Substituting $x = a\sin\varphi$ gives $dx = a\cos\varphi\thinspace d\varphi$ and $\sqrt{a^2-x^2} = a\cos\varphi$, so
+Substituting $`x = a\sin\varphi`$ gives $`dx = a\cos\varphi\thinspace d\varphi`$ and $`\sqrt{a^2-x^2} = a\cos\varphi`$, so
 
 $$
 d\varphi = -\omega_n\thinspace dt \quad\Longrightarrow\quad \varphi = -\omega_n t + C_2
 $$
 
-From the initial condition $x(0)=a$ we have $\sin\varphi(0)=1$, i.e., $C_2 = \dfrac{\pi}{2}$.
+From the initial condition $`x(0)=a`$ we have $`\sin\varphi(0)=1`$, i.e., $`C_2 = \dfrac{\pi}{2}`$.
 
 #### Solution (Quadrature Method)
 
@@ -515,13 +515,13 @@ $$
 
 #### Step 2: Substitution into the Equation
 
-Substitute into $\ddot{x} + \omega_n^2 x = 0$ and align the exponents (setting $m = n-2$ in the first sum):
+Substitute into $`\ddot{x} + \omega_n^2 x = 0`$ and align the exponents (setting $`m = n-2`$ in the first sum):
 
 $$
 \sum_{m=0}^{\infty}\bigl[(m+2)(m+1)\thinspace a_{m+2} + \omega_n^2\thinspace a_m\bigr]\thinspace t^m = 0
 $$
 
-Since the coefficient of every $t^m$ must be zero, we obtain the recurrence relation:
+Since the coefficient of every $`t^m`$ must be zero, we obtain the recurrence relation:
 
 $$
 a_{m+2} = -\frac{\omega_n^2}{(m+2)(m+1)}\thinspace a_m
@@ -529,8 +529,8 @@ $$
 
 #### Step 3: Determining the Coefficients
 
-From the initial conditions, $a_0 = x(0) = a$ and $a_1 = \dot{x}(0) = 0$.  
-Because $a_1 = 0$, all odd-order coefficients are zero ($a_1 = a_3 = a_5 = \cdots = 0$).  
+From the initial conditions, $`a_0 = x(0) = a`$ and $`a_1 = \dot{x}(0) = 0`$.  
+Because $`a_1 = 0`$, all odd-order coefficients are zero ($`a_1 = a_3 = a_5 = \cdots = 0`$).  
 Compute the even-order coefficients successively:
 
 $$
@@ -551,7 +551,7 @@ $$
 x(t) = a\sum_{k=0}^{\infty} \frac{(-1)^k}{(2k)!}\thinspace (\omega_n t)^{2k}
 $$
 
-This coincides with the Taylor expansion of $\cos$.
+This coincides with the Taylor expansion of $`\cos`$.
 
 #### Solution (Series Expansion Method)
 
@@ -583,8 +583,8 @@ $$
 
 #### Step 1: Applying the Laplace Transform
 
-Take the Laplace transform of both sides of $\ddot{x} + \omega_n^2 x = 0$, with $X(s) = \mathcal{L}\lbrace x(t)\rbrace $.  
-Substituting the initial conditions $x(0)=a$, $\dot{x}(0)=0$:
+Take the Laplace transform of both sides of $`\ddot{x} + \omega_n^2 x = 0`$, with $`X(s) = \mathcal{L}\lbrace x(t)\rbrace `$.  
+Substituting the initial conditions $`x(0)=a`$, $`\dot{x}(0)=0`$:
 
 $$
 \bigl[s^2 X(s) - sa - 0\bigr] + \omega_n^2\thinspace X(s) = 0
@@ -602,7 +602,7 @@ The differential equation has been converted into an **algebraic equation**.
 
 #### Step 2: Inverse Laplace Transform
 
-Using the standard formula $\mathcal{L}^{-1}\negthinspace \left\lbrace \dfrac{s}{s^2+\omega^2}\right\rbrace  = \cos\omega t$:
+Using the standard formula $`\mathcal{L}^{-1}\negthinspace \left\lbrace \dfrac{s}{s^2+\omega^2}\right\rbrace  = \cos\omega t`$:
 
 $$
 x(t) = \mathcal{L}^{-1}\negthinspace \left\lbrace \frac{as}{s^2+\omega_n^2}\right\rbrace  = a\thinspace \mathcal{L}^{-1}\negthinspace \left\lbrace \frac{s}{s^2+\omega_n^2}\right\rbrace 
@@ -628,7 +628,7 @@ $$
 x(t + \tau) \approx x(t) + \tau\thinspace  f\bigl(t,\thinspace  x(t)\bigr)
 $$
 
-The smaller the time step $\tau$, the higher the accuracy, but the greater the computational cost.
+The smaller the time step $`\tau`$, the higher the accuracy, but the greater the computational cost.
 
 The **Dormand-Prince RK45** used in this repository is an adaptive-step control scheme combining fourth- and fifth-order Runge-Kutta methods, and is equivalent to the algorithm behind MATLAB's `ode45`.
 
@@ -655,7 +655,7 @@ $$
 x_{i+1} = P(x_i)
 $$
 
-A steady-state gait corresponds to a fixed point $x^{\ast} = P(x^{\ast})$. If the absolute values of all eigenvalues of the Jacobian of this map are less than 1, the steady-state gait is asymptotically stable.
+A steady-state gait corresponds to a fixed point $`x^{\ast} = P(x^{\ast})`$. If the absolute values of all eigenvalues of the Jacobian of this map are less than 1, the steady-state gait is asymptotically stable.
 
 ### 9.3 State-Error Transition Function
 
@@ -665,10 +665,10 @@ $$
 \Delta\dot{\theta}^+_{i+1} = \bar{Q}\thinspace \bar{R}\thinspace \Delta\dot{\theta}^+_i
 $$
 
-- $\bar{R} = \cos\alpha$: state-error transition coefficient in the impact phase
-- $\bar{Q}$: state-error transition coefficient in the stance phase
+- $`\bar{R} = \cos\alpha`$: state-error transition coefficient in the impact phase
+- $`\bar{Q}`$: state-error transition coefficient in the stance phase
 
-If $|\bar{Q}\thinspace \bar{R}| < 1$, the gait is asymptotically stable. For a passive rimless wheel, $\bar{Q}\thinspace \bar{R} = \cos^2\alpha$ always holds.
+If $`|\bar{Q}\thinspace \bar{R}| < 1`$, the gait is asymptotically stable. For a passive rimless wheel, $`\bar{Q}\thinspace \bar{R} = \cos^2\alpha`$ always holds.
 
 ---
 
@@ -686,7 +686,7 @@ loop:
     6. Return to 1
 ```
 
-If the ground reaction force $\lambda$ becomes negative, it is judged as "lift-off" and walking is deemed to have failed. The same applies when the displacement of the dynamic vibration absorber exceeds the allowable range.
+If the ground reaction force $`\lambda`$ becomes negative, it is judged as "lift-off" and walking is deemed to have failed. The same applies when the displacement of the dynamic vibration absorber exceeds the allowable range.
 
 ---
 
