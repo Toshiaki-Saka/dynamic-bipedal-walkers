@@ -35,9 +35,9 @@ JAIST Repository: <https://hdl.handle.net/10119/12924>
 
 文献[2]第2章では、コンパス型2脚ロボットの一般化座標として4次元のベクトル
 
-$$
+```math
 q = \begin{bmatrix} x & z & \theta_1 & \theta_2 \end{bmatrix}^{\top}
-$$
+```
 
 を採用しています。各成分の意味は次のとおりです。
 
@@ -58,16 +58,16 @@ $$
 
 ラグランジアン $L = T - U$ を計算し、ラグランジュ方程式
 
-$$
+```math
 \dfrac{d}{dt}\dfrac{\partial L}{\partial \dot{q}} - \dfrac{\partial L}{\partial q} = Q
-$$
+```
 
 に代入して整理すると、立脚相の運動方程式は標準形
 
-$$
+```math
 M(q)\,\ddot{q} + h(q,\dot{q}) = J(q)^{\top}\lambda
 \qquad (2.1)
-$$
+```
 
 として得られます。ここで $M(q)$ は $4\times4$ の対称な慣性行列、$h(q, \dot{q})$ は遠心力・コリオリ力・重力をまとめた非線形項、$J(q)^\top\lambda$ は床面拘束による反力項、$\lambda$ は未定乗数（ラグランジュ乗数）です。
 
@@ -75,21 +75,21 @@ $$
 
 慣性行列 $M(q)$ の主な非対角成分を以下に示します（[2] §2.1.1）：
 
-$$
+```math
 M_{13} = \bigl((m_{H}+m)l + ma\bigr)\cos\theta_1
-$$
+```
 
-$$
+```math
 M_{23} = -\bigl((m_{H}+m)l + ma\bigr)\sin\theta_1
-$$
+```
 
-$$
+```math
 M_{33} = (m_{H}+m)l^{2} + ma^{2}
-$$
+```
 
-$$
+```math
 M_{34} = -mb\,l\cos(\theta_1 - \theta_2)
-$$
+```
 
 ここで $a$ は脚先から脚質量 $m$ までの距離、$b$ は脚質量から腰までの距離、$L = a + b$ です。対角成分の完全な形は[2] §2.1.1 を参照してください。
 
@@ -97,10 +97,10 @@ $$
 
 点足モデルでは支持脚接地点が斜面に固定されているため、速度拘束として
 
-$$
+```math
 J\,\dot{q} = 0, \qquad
 J = \begin{bmatrix} 1 & 0 & 0 & 0  \cr  0 & 1 & 0 & 0 \end{bmatrix}
-$$
+```
 
 が課されます。これは「x, z 方向の速度がゼロ」、すなわち接地点が動かないことを意味します。
 
@@ -108,9 +108,9 @@ $$
 
 運動方程式 (2.1) と速度拘束 $J\dot{q} = 0$ の時間微分 $J\ddot{q} = 0$ を連立すると、未定乗数 $\lambda$ は
 
-$$
+```math
 \lambda = (J M^{-1} J^{\top})^{-1} J M^{-1} h
-$$
+```
 
 として陽に解けます。これを (2.1) に代入すれば、加速度 $\ddot{q}$ について解いた数値積分可能な形が得られます。
 
@@ -122,9 +122,9 @@ $$
 
 遊脚先が斜面に接触する瞬間は、次の幾何条件のゼロクロスとして検出します（[2] §2.1.2）：
 
-$$
+```math
 f(\theta_1, \theta_2) := \theta_1 + \theta_2 - 2\phi = 0
-$$
+```
 
 この関数が負の方向（$f < 0$）から正の方向へ変わる（$f > 0$ に転じ、かつ $\dot{f} > 0$）瞬間に衝突が発生したと判定します。`φ` は斜面傾斜角です。
 
@@ -132,29 +132,29 @@ $$
 
 接地の瞬間は非弾性衝突として扱われ、運動量保存則から速度の写像
 
-$$
+```math
 M(q)\,\dot{q}^{+} = M(q)\,\dot{q}^{-} + J_{I}(q)^{\top}\lambda_{I}
 \qquad (2.2)
-$$
+```
 
 が得られます（[2] §2.1.2）。ここで添字 $(-)$ は衝突直前、$(+)$ は衝突直後を表し、$J_I(q)$ は衝突時のヤコビ行列、$\lambda_I$ は衝突力の力積を表す未定乗数ベクトルです。
 
 衝突ヤコビ行列 J_I は、新しい支持脚（前脚）の先端の位置拘束から導出されます（[2] §2.1.2）：
 
-$$
+```math
 J_{I}(q) = \begin{bmatrix}
 1 & 0 & L\cos\theta_1 & -L\cos\theta_2  \cr 
 0 & 1 & -L\sin\theta_1 & L\sin\theta_2
 \end{bmatrix}
-$$
+```
 
 ここで $L = a + b$ は脚長です。
 
 衝突時の拘束条件（新しい支持脚が床に固定される）と連立して $\lambda_I$ を消去すると、衝突直後の速度 $\dot{q}^+$ は
 
-$$
+```math
 \dot{q}^{+} = \left(I - M^{-1} J_{I}^{\top} (J_{I} M^{-1} J_{I}^{\top})^{-1} J_{I}\right) \dot{q}^{-}
-$$
+```
 
 として陽に求まります。
 
@@ -170,31 +170,31 @@ $$
 
 衝突時の力積ベクトル $\lambda_I$ は、衝突ヤコビ行列 $\hat{J}_I$ と衝突直前速度 $\dot{q}^-$ から
 
-$$
+```math
 \lambda_I = -\bigl(\hat{J}_I(q)\,M(q)^{-1}\hat{J}_I(q)^{\top}\bigr)^{-1}\hat{J}_I(q)\,\dot{q}^- = \begin{bmatrix} \lambda_{I1}  \cr  \lambda_{I2} \end{bmatrix}
-$$
+```
 
 として求まります。これを成分ごとに整理すると、
 
-$$
+```math
 \lambda_{I1} = -m l\,(\dot{\theta}_1 + \dot{\theta}_2)\,(1-\beta)^2\,\csc\alpha\,\cos\phi\;\frac{N_1}{2D}
-$$
+```
 
-$$
+```math
 \lambda_{I2} = m l\,(\dot{\theta}_1 + \dot{\theta}_2)\,(1-\beta)^2\,\csc\alpha\,\cos\phi\;\frac{N_2}{D}
-$$
+```
 
 と書けます（[2] §3）。ここで $N_1, N_2, D$ はそれぞれ後述の $\alpha, \beta, \gamma$ の関数です。$\lambda_{I1}$ は**後脚（trailing leg）**、$\lambda_{I2}$ は**前脚（leading leg, 衝突して接地した脚）**に生じる力積を表します。
 
 無次元パラメータは
 
-$$
+```math
 \alpha := \frac{\theta_1^- - \theta_2^-}{2} = \frac{\theta_2^+ - \theta_1^+}{2} > 0,
 \qquad
 \beta := \frac{a}{l},
 \qquad
 \gamma := \frac{m_H}{m}
-$$
+```
 
 で定義されます。$\alpha$ は衝突時の両脚の開き角の半分、$\beta$ は脚先から脚質量までの距離と脚長の比、$\gamma$ は腰質量と脚質量の比です。
 
@@ -263,11 +263,11 @@ $$
 
 **初期条件**（文献[2]での代表値）：
 
-$$
+```math
 q(0) = \begin{bmatrix} 0  \cr  0  \cr  -0.175  \cr  0.275 \end{bmatrix},
 \qquad
 \dot{q}(0) = \begin{bmatrix} 0  \cr  0  \cr  1.0  \cr  0.4 \end{bmatrix}
-$$
+```
 
 ### 6.2 数値積分の高速化
 

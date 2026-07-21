@@ -36,20 +36,20 @@ Unless otherwise noted, the equations, figures, and notation in this document fo
 
 The motion during the stance phase is a **single-degree-of-freedom** motion described by the support-leg spoke angle θ alone. In paper [1], the derivation starts from the nonlinear equation of motion
 
-$$
+```math
 m l^{2}\ddot{\theta} - m g l \sin\theta = 0
 \qquad (1)
-$$
+```
 
 (Ref. [1], Eq. (1)). Here m is the spoke mass, l is the leg length, and g is the gravitational acceleration.
 
 Linearizing this around $\theta = \dot{\theta} = 0$ yields
 
-$$
+```math
 \ddot{\theta} = \omega^{2} \theta, \qquad
 \omega := \sqrt{\dfrac{g}{l}}
 \qquad (2)
-$$
+```
 
 (Ref. [1], Eq. (2)). This has the same form as the equation of a linear pendulum but with the opposite sign, indicating that the equilibrium point $\theta = 0$ is an **unstable** point (an inverted point).
 
@@ -57,21 +57,21 @@ $$
 
 Taking the state vector as $x = [\theta, \dot{\theta}]^{\top}$, the linearized model can be written as
 
-$$
+```math
 \dfrac{d}{dt}
 \begin{bmatrix} \theta  \cr  \dot{\theta} \end{bmatrix}
 =
 \begin{bmatrix} 0 & 1  \cr  \omega^{2} & 0 \end{bmatrix}
 \begin{bmatrix} \theta  \cr  \dot{\theta} \end{bmatrix}
 \qquad (3)
-$$
+```
 
 The analytical solution of this linear system takes the form
 
-$$
+```math
 \theta(t) = A_{1}\cosh(\omega t) + A_{2}\sinh(\omega t)
 \qquad (4)
-$$
+```
 
 representing a motion expressed by hyperbolic functions (Ref. [1], around Eqs. (4)–(6)).
 
@@ -85,9 +85,9 @@ q = [x, z, θ, ẋ, ż, θ̇]ᵀ  (6-dimensional)
 
 where $x, z$ are the planar position of the hub contact point. Using the floor constraint ($J\ddot{q} = 0$), we rewrite the equation into the form
 
-$$
+```math
 M(q)\,\ddot{q} = J^{\top}\lambda - h(q,\dot{q})
-$$
+```
 
 and then eliminate the Lagrange multiplier $\lambda$ before numerically integrating. See the code-correspondence table in §6 for details.
 
@@ -99,12 +99,12 @@ and then eliminate the Lagrange multiplier $\lambda$ before numerically integrat
 
 As the stance phase proceeds and the tip of the next spoke touches the slope, the motion switches discontinuously. In Ref. [1] §3.1, this impact is treated as a **perfectly inelastic collision**, and from the law of conservation of momentum the angular-velocity map
 
-$$
+```math
 \dot{\theta}^{+}_{i} = \nu\,\dot{\theta}^{-}_{i},
 \qquad
 \nu := \dfrac{I + m l^{2} \cos(2\alpha)}{I + m l^{2}}
 \qquad (5)
-$$
+```
 
 is derived. Here ν is the angular-velocity attenuation ratio due to the impact (0 < ν < 1), the superscript (−) denotes just before impact, and (+) just after impact. I is the moment of inertia of the leg frame (in [1] it is defined about the leg tip).
 
@@ -116,18 +116,18 @@ The core of Ref. [1] is the analysis of the **transition function** that express
 
 For a small deviation Δθ̇ in angular velocity from the steady orbit, the state-error transition during the stance phase is described by the following first-order transformation (Ref. [1], §3):
 
-$$
+```math
 \Delta\dot{\theta}^{-}_{i+1}\bigl|_{\text{just before end of stance}} = \bar{Q}\,\Delta\dot{\theta}^{+}_{i}\bigl|_{\text{just after start of stance}}, \qquad
 \bar{Q} := \cosh(\omega T^{*}) - \nu\,\sinh(\omega T^{*})
 \qquad (7)
-$$
+```
 
 Here T* is the stance period of the steady walking. Ref. [1] further shows that this can be reorganized into a form that does not contain T* explicitly, and ultimately shows that Q̄ can be expressed as an **angular-velocity ratio** (the ratio of the angular velocities just after and just before impact in steady walking):
 
-$$
+```math
 \bar{Q} = \dfrac{\dot{\theta}^{+}_{\mathrm{eq}}}{\dot{\theta}^{-}_{\mathrm{eq}}}
 \qquad (7')
-$$
+```
 
 (Ref. [1], around Eq. (24)).
 
@@ -135,18 +135,18 @@ $$
 
 From the impact equation (5), the error-transition coefficient in the impact phase is obtained analytically as
 
-$$
+```math
 \bar{R} := \cos\alpha = \dfrac{\dot{\theta}^{+}_{\mathrm{eq}}}{\dot{\theta}^{-}_{\mathrm{eq}}}
-$$
+```
 
 For $n = 8$ ($\alpha = \pi/4$), $\bar{R} = \cos(\pi/4) \approx 0.707$.
 
 The error transition over an entire step (stance phase + impact) can be described as
 
-$$
+```math
 \Delta\dot{\theta}^{-}_{i+1} = \underbrace{\bar{Q}\,\bar{R}}_{\text{per-step transition coefficient}}\,\Delta\dot{\theta}^{-}_{i}
 \qquad (8)
-$$
+```
 
 and Ref. [1] showed that this product equals the **linearization of the Poincaré map**.
 
@@ -154,10 +154,10 @@ and Ref. [1] showed that this product equals the **linearization of the Poincar�
 
 One of the most important conclusions of Ref. [1] is that **the multiplier of the Poincaré map of the passive rimless wheel is cos²α** (Ref. [1], Eq. (29)):
 
-$$
+```math
 \bar{Q}\,\bar{R} = \cos^{2}\alpha
 \qquad (9)
-$$
+```
 
 For $n = 8$ ($\alpha = \pi/4$), $\cos^{2}(\pi/4) = 1/2 < 1$, and this **guarantees asymptotic stability for arbitrary parameters and initial conditions**.
 
@@ -167,11 +167,11 @@ The intuitive reason the rimless wheel can walk passively in a stable manner can
 
 Approximating the mechanical energy by a quadratic form around the equilibrium point of the steady walking, we can write
 
-$$
+```math
 E(x) = P_{\max} + \dfrac{1}{2} x^{\top} W_{0}\, x, \qquad
 W_{0} = \mathrm{diag}(-mgl,\; ml^{2})
 \qquad (10)
-$$
+```
 
 (Ref. [1], §3.2). Here $x = [\theta, \dot{\theta}]^{\top}$ is the state vector, and $P_{\max} = mgl$ is the maximum potential at the turning point. This energy function is used in the stability analysis of the passive walking.
 
@@ -331,25 +331,25 @@ Building on the stability analysis of the passive RW, Ref. [1] develops the disc
 
 Adding an ankle torque u makes the equation of motion
 
-$$
+```math
 ml^{2}\ddot{\theta} - mgl\sin\theta = u
 \qquad (11)
-$$
+```
 
 Linearizing gives
 
-$$
+```math
 \ddot{\theta} = \omega^{2}\theta + \dfrac{u}{ml^{2}}
-$$
+```
 
 ### 10.2 Finite-Settling (Deadbeat) Gait
 
 As a target, we consider a **finite-settling (deadbeat)** gait in which the state error becomes zero within a finite number of steps. The deadbeat condition is equal to the per-step transition coefficient becoming zero,
 
-$$
+```math
 \bar{Q} = 0
 \qquad (12)
-$$
+```
 
 and if this holds, the error becomes zero in a single step (Ref. [1], §4).
 
