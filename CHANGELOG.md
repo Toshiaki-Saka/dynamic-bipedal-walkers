@@ -14,4 +14,4 @@
   - 各モデルの可視化スクリプト（Python）
   - 日本語ドキュメント一式（`docs/ja/`）
   - 英語ドキュメント一式（`docs/en/`）、および README・CONTRIBUTING・CHANGELOG・各モデル README の英語版（`*.en.md`）とソースコードコメントの英語化
-  - MIT ライセンスでの公開
+  - Apache-2.0 ライセンスでの公開

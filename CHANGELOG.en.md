@@ -14,4 +14,4 @@ Version numbers follow [Semantic Versioning](https://semver.org/).
   - Visualization scripts (Python) for each model
   - A full set of Japanese documentation (`docs/ja/`)
   - A full set of English documentation (`docs/en/`), plus English versions (`*.en.md`) of the README, CONTRIBUTING, CHANGELOG, and each model README, and English source-code comments
-  - Release under the MIT License
+  - Release under the Apache License 2.0

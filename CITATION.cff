@@ -13,7 +13,7 @@ authors:
   - family-names: "Saka"
     given-names: "Toshiaki"
     affiliation: "Japan Advanced Institute of Science and Technology (JAIST)"
-license: MIT
+license: Apache-2.0
 # NOTE: replace <OWNER> with the actual GitHub account/organisation at publish time.
 repository-code: "https://github.com/<OWNER>/dynamic-bipedal-walkers"
 keywords:

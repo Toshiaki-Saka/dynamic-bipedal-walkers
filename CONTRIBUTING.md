@@ -44,4 +44,4 @@
 
 ## ライセンス
 
-Pull Request としてご提供いただいたコードは、本リポジトリの [MIT License](LICENSE) のもとで公開されることに同意したものとみなします。
+Pull Request としてご提供いただいたコードは、本リポジトリの [Apache License 2.0](LICENSE) のもとで公開されることに同意したものとみなします。

@@ -44,4 +44,4 @@ This repository is a C++ reproduction of the numerical models from the original 
 
 ## License
 
-Code contributed as a Pull Request is deemed to be agreed for release under this repository's [MIT License](LICENSE).
+Code contributed as a Pull Request is deemed to be agreed for release under this repository's [Apache License 2.0](LICENSE).

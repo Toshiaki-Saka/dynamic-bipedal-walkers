@@ -164,7 +164,7 @@ you can also use "Cite this repository" at the top right of the GitHub repositor
 
 ## License
 
-The source code in this repository is released under the [MIT License](LICENSE). Note
+The source code in this repository is released under the [Apache License 2.0](LICENSE). Note
 that the contents of the original papers (equations, figures, text) belong to the
 respective copyright holders.
 
