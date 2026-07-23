@@ -14,8 +14,7 @@ authors:
     given-names: "Toshiaki"
     affiliation: "Japan Advanced Institute of Science and Technology (JAIST)"
 license: Apache-2.0
-# NOTE: replace <OWNER> with the actual GitHub account/organisation at publish time.
-repository-code: "https://github.com/<OWNER>/dynamic-bipedal-walkers"
+repository-code: "https://github.com/Toshiaki-Saka/dynamic-bipedal-walkers"
 keywords:
   - bipedal walking
   - passive dynamic walking
