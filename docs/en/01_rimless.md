@@ -34,13 +34,13 @@ Unless otherwise noted, the equations, figures, and notation in this document fo
 
 ### 3.1 Equations of Motion for the Stance Phase ([1] §2.1)
 
-The motion during the stance phase is a **single-degree-of-freedom** motion described by the support-leg spoke angle θ alone. In paper [1], the derivation starts from the nonlinear equation of motion
+The motion during the stance phase is a **single-degree-of-freedom** motion described by the support-leg spoke angle $`\theta`$ alone. In paper [1], the derivation starts from the nonlinear equation of motion
 
 $$
 m l^{2}\ddot{\theta} - m g l \sin\theta = 0 \qquad (1)
 $$
 
-(Ref. [1], Eq. (1)). Here m is the spoke mass, l is the leg length, and g is the gravitational acceleration.
+(Ref. [1], Eq. (1)). Here $`m`$ is the spoke mass, $`l`$ is the leg length, and $`g`$ is the gravitational acceleration.
 
 Linearizing this around $`\theta = \dot{\theta} = 0`$ yields
 
@@ -68,7 +68,7 @@ representing a motion expressed by hyperbolic functions (Ref. [1], around Eqs. (
 
 ### 3.3 This Repository's Implementation
 
-In this repository's `1_Rimless/`, we **directly** numerically integrate **Eq. (1) before linearization**. Whereas the state vector in [1] was θ alone (because [1] dealt with linearization), here it is extended to handle planar motion:
+In this repository's `1_Rimless/`, we **directly** numerically integrate **Eq. (1) before linearization**. Whereas the state vector in [1] was $`\theta`$ alone (because [1] dealt with linearization), here it is extended to handle planar motion:
 
 ```
 q = [x, z, θ, ẋ, ż, θ̇]ᵀ  (6-dimensional)
@@ -94,21 +94,21 @@ $$
 \dot{\theta}^{+}_{i} = \nu\thinspace \dot{\theta}^{-}_{i}, \qquad \nu := \dfrac{I + m l^{2} \cos(2\alpha)}{I + m l^{2}} \qquad (5)
 $$
 
-is derived. Here ν is the angular-velocity attenuation ratio due to the impact (0 < ν < 1), the superscript (−) denotes just before impact, and (+) just after impact. I is the moment of inertia of the leg frame (in [1] it is defined about the leg tip).
+is derived. Here $`\nu`$ is the angular-velocity attenuation ratio due to the impact ($`0 < \nu < 1`$), the superscript $`(-)`$ denotes just before impact, and $`(+)`$ just after impact. $`I`$ is the moment of inertia of the leg frame (in [1] it is defined about the leg tip).
 
-For $`n = 8`$ ($`\alpha = \pi/4`$), ν is a constant in the range $`0 < \nu < 1`$.
+For $`n = 8`$ ($`\alpha = \pi/4`$), $`\nu`$ is a constant in the range $`0 < \nu < 1`$.
 
 ### 4.2 Transition Function of the State Error — Stance Phase
 
-The core of Ref. [1] is the analysis of the **transition function** that expresses how the angular-velocity error Δθ̇ from the steady walking (limit cycle) changes step by step.
+The core of Ref. [1] is the analysis of the **transition function** that expresses how the angular-velocity error $`\Delta\dot{\theta}`$ from the steady walking (limit cycle) changes step by step.
 
-For a small deviation Δθ̇ in angular velocity from the steady orbit, the state-error transition during the stance phase is described by the following first-order transformation (Ref. [1], §3):
+For a small deviation $`\Delta\dot{\theta}`$ in angular velocity from the steady orbit, the state-error transition during the stance phase is described by the following first-order transformation (Ref. [1], §3):
 
 $$
 \Delta\dot{\theta}^{-}_{i+1}\bigl|_{\text{just before end of stance}} = \bar{Q}\thinspace \Delta\dot{\theta}^{+}_{i}\bigl|_{\text{just after start of stance}}, \qquad \bar{Q} := \cosh(\omega T^{*}) - \nu\thinspace \sinh(\omega T^{*}) \qquad (7)
 $$
 
-Here T* is the stance period of the steady walking. Ref. [1] further shows that this can be reorganized into a form that does not contain T* explicitly, and ultimately shows that Q̄ can be expressed as an **angular-velocity ratio** (the ratio of the angular velocities just after and just before impact in steady walking):
+Here $`T^{*}`$ is the stance period of the steady walking. Ref. [1] further shows that this can be reorganized into a form that does not contain $`T^{*}`$ explicitly, and ultimately shows that $`\bar{Q}`$ can be expressed as an **angular-velocity ratio** (the ratio of the angular velocities just after and just before impact in steady walking):
 
 $$
 \bar{Q} = \dfrac{\dot{\theta}^{+}_{\mathrm{eq}}}{\dot{\theta}^{-}_{\mathrm{eq}}} \qquad (7')
@@ -136,7 +136,7 @@ and Ref. [1] showed that this product equals the **linearization of the Poincar�
 
 ### 4.4 Poincaré Map and Proof of Asymptotic Stability
 
-One of the most important conclusions of Ref. [1] is that **the multiplier of the Poincaré map of the passive rimless wheel is cos²α** (Ref. [1], Eq. (29)):
+One of the most important conclusions of Ref. [1] is that **the multiplier of the Poincaré map of the passive rimless wheel is $`\cos^{2}\alpha`$** (Ref. [1], Eq. (29)):
 
 $$
 \bar{Q}\thinspace \bar{R} = \cos^{2}\alpha \qquad (9)
@@ -172,7 +172,7 @@ The stance-phase equation of motion $`M(q)\ddot{q} = J^\top\lambda - h(q,\dot{q}
 
 ### 5.2 Collision Detection
 
-The instant at which the tip of the swing-leg spoke touches the slope is detected as a geometric zero-crossing condition. Specifically, we detect the instant at which the relative angle of the next leg with respect to the current support leg reaches 2α.
+The instant at which the tip of the swing-leg spoke touches the slope is detected as a geometric zero-crossing condition. Specifically, we detect the instant at which the relative angle of the next leg with respect to the current support leg reaches $`2\alpha`$.
 
 ### 5.3 Swapping the Legs
 
@@ -186,10 +186,10 @@ The file structure of this repository's `1_Rimless/` and its correspondence with
 
 | Theoretical item | Implementation file | Function / group of functions |
 |---|---|---|
-| Physical parameters (m, l, I, α, φ, g) | `parameter.hpp` | `constexpr` constants in `namespace rw` |
+| Physical parameters ($`m, l, I, \alpha, \phi, g`$) | `parameter.hpp` | `constexpr` constants in `namespace rw` |
 | State vector $`[x, z, \theta, \dot{x}, \dot{z}, \dot{\theta}]`$ | `parameter.hpp` | `using State = Eigen::Matrix<double, 6, 1>` |
-| Inertia matrix M(q) | `dynamics.hpp` | `makeM(const State& q)` |
-| Bias term h(q, q̇) | `dynamics.hpp` | `makeH(const State& q)` |
+| Inertia matrix $`M(q)`$ | `dynamics.hpp` | `makeM(const State& q)` |
+| Bias term $`h(q, \dot{q})`$ | `dynamics.hpp` | `makeH(const State& q)` |
 | Right-hand side of the stance-phase ODE | `dynamics.hpp` | `rimless(double t, const State& q)` |
 | Collision detection (zero-crossing) | `dynamics.hpp` | `detectCollision(...)` |
 | Impact equations (leg swap) | `change_leg.hpp` | `changeLeg(State& q)` |
@@ -199,14 +199,14 @@ The file structure of this repository's `1_Rimless/` and its correspondence with
 
 | Symbol | Name in code | Default | Unit | Meaning |
 |---|---|---|---|---|
-| m | `m` | 1.0 | kg | Spoke mass |
-| l | `L` | 1.0 | m | Leg length |
-| I | `I0` | 1.0 | kg·m² | Moment of inertia of the leg frame |
-| α | `alph` | π/4 | rad | Half-angle between adjacent legs (corresponds to n=8) |
-| φ | `phi` | 0.1 | rad | Slope inclination angle |
-| g | `g` | 9.81 | m/s² | Gravitational acceleration |
-| T_end | `tend` | 15.0 | s | Simulation end time |
-| Δt_out | `tdiv` | 1.0e-5 | s | Output sampling interval |
+| $`m`$ | `m` | 1.0 | kg | Spoke mass |
+| $`l`$ | `L` | 1.0 | m | Leg length |
+| $`I`$ | `I0` | 1.0 | kg·m² | Moment of inertia of the leg frame |
+| $`\alpha`$ | `alph` | $`\pi/4`$ | rad | Half-angle between adjacent legs (corresponds to $`n = 8`$) |
+| $`\phi`$ | `phi` | 0.1 | rad | Slope inclination angle |
+| $`g`$ | `g` | 9.81 | m/s² | Gravitational acceleration |
+| $`T_{\text{end}}`$ | `tend` | 15.0 | s | Simulation end time |
+| $`\Delta t_{\text{out}}`$ | `tdiv` | 1.0e-5 | s | Output sampling interval |
 | rtol | `ode_rtol` | 1.0e-3 | — | ODE relative tolerance |
 | atol | `ode_atol` | 1.0e-6 | — | ODE absolute tolerance |
 
@@ -232,7 +232,7 @@ cmake --build build
 ./build/rimless_wheel
 ```
 
-When run, the simulation results are output to `result.csv`. Each column is the time and the components of the state vector (x, z, θ, ẋ, ż, θ̇).
+When run, the simulation results are output to `result.csv`. Each column is the time and the components of the state vector ($`x, z, \theta, \dot{x}, \dot{z}, \dot{\theta}`$).
 
 ### 7.3 Visualization
 
@@ -264,7 +264,7 @@ As the slope steepens, the angular velocity just before impact increases, and th
 constexpr double alph = std::numbers::pi / 6.0;  // corresponds to n = 6 (6 legs)
 ```
 
-Changing n changes the shape of the limit cycle.
+Changing $`n`$ changes the shape of the limit cycle.
 
 **To change the initial conditions**
 
@@ -274,7 +274,7 @@ Edit the return value of the `makeQ0()` function inside `parameter.hpp`.
 
 ## 9. Example Results
 
-Running this implementation with the default parameters (φ = 0.1 rad, n = 8), it passes through an initial transient and converges to a fixed-period limit-cycle gait. The `fig/` directory contains representative plots of this.
+Running this implementation with the default parameters ($`\phi = 0.1`$ rad, $`n = 8`$), it passes through an initial transient and converges to a fixed-period limit-cycle gait. The `fig/` directory contains representative plots of this.
 
 ### 9.1 Walking Snapshot
 
@@ -286,13 +286,13 @@ It depicts the spokes touching down one after another on the slope as the wheel 
 
 ![Phase-plane plot](../figures/PhaseDiagram.png)
 
-A closed curve is drawn in the (θ, θ̇) phase plane. If the initial transient orbit is seen winding into a fixed closed curve, it can be read as convergence to the limit cycle. This is a visual manifestation of the fact that the passive rimless wheel has an asymptotically stable period-1 gait.
+A closed curve is drawn in the $`(\theta, \dot{\theta})`$ phase plane. If the initial transient orbit is seen winding into a fixed closed curve, it can be read as convergence to the limit cycle. This is a visual manifestation of the fact that the passive rimless wheel has an asymptotically stable period-1 gait.
 
 ![Time series of the angle](../figures/AngularPosition.png)
 
 ![Time series of the angular velocity](../figures/AngularVelocity.png)
 
-The time series of the angle θ and the angular velocity θ̇ periodically repeat smooth changes during the stance phase and discontinuous jumps at impact (attenuation of the angular velocity). One can observe the amplitude settling to a fixed value within a few steps and reaching steady walking.
+The time series of the angle $`\theta`$ and the angular velocity $`\dot{\theta}`$ periodically repeat smooth changes during the stance phase and discontinuous jumps at impact (attenuation of the angular velocity). One can observe the amplitude settling to a fixed value within a few steps and reaching steady walking.
 
 ### 9.3 Correspondence with the Paper's Theoretical Prediction
 
@@ -310,7 +310,7 @@ Building on the stability analysis of the passive RW, Ref. [1] develops the disc
 
 ### 10.1 Active RW with Ankle Torque
 
-Adding an ankle torque u makes the equation of motion
+Adding an ankle torque $`u`$ makes the equation of motion
 
 $$
 ml^{2}\ddot{\theta} - mgl\sin\theta = u \qquad (11)
@@ -334,12 +334,12 @@ and if this holds, the error becomes zero in a single step (Ref. [1], §4).
 
 The input satisfying this condition is given by an "accelerate → decelerate" type control law (Ref. [1], Eq. (40)):
 
-1. First half of stance: apply torque to accelerate until the angular velocity reaches the target value θ̇⁻eq
+1. First half of stance: apply torque to accelerate until the angular velocity reaches the target value $`\dot{\theta}^{-}_{\mathrm{eq}}`$
 2. Second half of stance: decelerate with a torque of the same magnitude
 
 ### 10.3 Underactuated RW with a Reaction Wheel
 
-Ref. [1] further treats an underactuated RW equipped with a **reaction wheel** (inertia Î) at the middle of each spoke. Because the reaction-wheel torque is an internal force, a finite-settling gait can be realized by designing a discrete-time state feedback F (Ref. [1], §5). However, this extension is not included in this repository's C++ implementation.
+Ref. [1] further treats an underactuated RW equipped with a **reaction wheel** (inertia $`\hat{I}`$) at the middle of each spoke. Because the reaction-wheel torque is an internal force, a finite-settling gait can be realized by designing a discrete-time state feedback $`F`$ (Ref. [1], §5). However, this extension is not included in this repository's C++ implementation.
 
 ---
 
@@ -348,7 +348,7 @@ Ref. [1] further treats an underactuated RW equipped with a **reaction wheel** (
 This repository's `1_Rimless/` is a C++ implementation of the rimless wheel model of Ref. [1]. **The theory, model, and analytical results all belong to Fumihiko Asano, the original author of Ref. [1].** This repository's contribution is limited to the following points.
 
 - Implementing the equations of Ref. [1] in C++20
-- Integrating the stance phase as a single-degree-of-freedom ODE and implementing collision detection that detects, via a zero-crossing test, the instant at which the relative angle of adjacent spokes reaches 2α
+- Integrating the stance phase as a single-degree-of-freedom ODE and implementing collision detection that detects, via a zero-crossing test, the instant at which the relative angle of adjacent spokes reaches $`2\alpha`$
 - Linear-algebra operations with Eigen
 - Fast, high-accuracy numerical integration with Dormand-Prince RK45 (adaptive step)
 
