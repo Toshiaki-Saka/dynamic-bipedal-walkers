@@ -105,7 +105,7 @@ $`n = 8`$（$`\alpha = \pi/4`$）の場合、$`\nu`$ は $`0 < \nu < 1`$ の範�
 定常軌道からの角速度の微小ずれ $`\Delta\dot{\theta}`$ に対して、立脚相での状態誤差遷移は次の1次変換で記述されます（[1], §3）：
 
 $$
-\Delta\dot{\theta}^{-}_{i+1}\bigl|_{\text{立脚終了直前}} = \bar{Q}\thinspace \Delta\dot{\theta}^{+}_{i}\bigl|_{\text{立脚開始直後}}, \qquad \bar{Q} := \cosh(\omega T^{*}) - \nu\thinspace \sinh(\omega T^{*}) \qquad (7)
+\Delta\dot{\theta}^{-}_{i+1}\bigl|_{\text{立脚終了直前}} = \bar{Q}\thinspace \Delta\dot{\theta}^{+}_{i}\bigl|_{\text{立脚開始直後}}, \qquad \bar{Q} := \cosh(\omega T^{\ast}) - \nu\thinspace \sinh(\omega T^{\ast}) \qquad (7)
 $$
 
 ここで $`T^{*}`$ は定常歩行の立脚周期です。文献[1]はさらに、$`T^{*}`$ を陽に含まない形へ整理できることを示し、最終的に

@@ -105,7 +105,7 @@ The core of Ref. [1] is the analysis of the **transition function** that express
 For a small deviation $`\Delta\dot{\theta}`$ in angular velocity from the steady orbit, the state-error transition during the stance phase is described by the following first-order transformation (Ref. [1], §3):
 
 $$
-\Delta\dot{\theta}^{-}_{i+1}\bigl|_{\text{just before end of stance}} = \bar{Q}\thinspace \Delta\dot{\theta}^{+}_{i}\bigl|_{\text{just after start of stance}}, \qquad \bar{Q} := \cosh(\omega T^{*}) - \nu\thinspace \sinh(\omega T^{*}) \qquad (7)
+\Delta\dot{\theta}^{-}_{i+1}\bigl|_{\text{just before end of stance}} = \bar{Q}\thinspace \Delta\dot{\theta}^{+}_{i}\bigl|_{\text{just after start of stance}}, \qquad \bar{Q} := \cosh(\omega T^{\ast}) - \nu\thinspace \sinh(\omega T^{\ast}) \qquad (7)
 $$
 
 Here $`T^{*}`$ is the stance period of the steady walking. Ref. [1] further shows that this can be reorganized into a form that does not contain $`T^{*}`$ explicitly, and ultimately shows that $`\bar{Q}`$ can be expressed as an **angular-velocity ratio** (the ratio of the angular velocities just after and just before impact in steady walking):
