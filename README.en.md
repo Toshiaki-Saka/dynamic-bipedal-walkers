@@ -183,3 +183,9 @@ Akutsu for their original research.
 The C++ implementation and simulation speed-up were carried out by **Toshiaki Saka**.
 Bug reports and improvement proposals are welcome via Issues / Pull Requests; see
 [`CONTRIBUTING.md`](CONTRIBUTING.md) for details.
+
+---
+
+## Development note
+
+Development of this repository was assisted by [Claude Code](https://claude.com/claude-code). Design, implementation, and verification decisions are the author's own.

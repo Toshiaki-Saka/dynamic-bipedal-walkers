@@ -146,3 +146,9 @@ python3 analyze.py                       # 結果の可視化（任意）
 ## 貢献
 
 本リポジトリの C++ 実装およびシミュレーション高速化は **坂利昭** が担当しました。バグ報告・改善提案は Issues / Pull Requests でお寄せください。詳細は [`CONTRIBUTING.md`](CONTRIBUTING.md) を参照してください。
+
+---
+
+## 開発について
+
+本リポジトリの開発には [Claude Code](https://claude.com/claude-code) を併用しています。設計・実装・検証の最終的な判断は著者によるものです。
