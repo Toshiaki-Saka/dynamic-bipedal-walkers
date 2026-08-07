@@ -171,11 +171,11 @@ $$
 として求まります。これを成分ごとに整理すると、
 
 $$
-\lambda_{I1} = -m l\thinspace (\dot{\theta}_1 + \dot{\theta}_2)\thinspace (1-\beta)^2\thinspace \csc\alpha\thinspace \cos\phi\thickspace \frac{N_1}{2D}
+\lambda_{I1} = -m l\thinspace (\dot{\theta}_1 + \dot{\theta}_2)\thinspace (1-\beta)^2\thinspace \csc\alpha\thinspace \cos\phi\thinspace \frac{N_1}{2D}
 $$
 
 $$
-\lambda_{I2} = m l\thinspace (\dot{\theta}_1 + \dot{\theta}_2)\thinspace (1-\beta)^2\thinspace \csc\alpha\thinspace \cos\phi\thickspace \frac{N_2}{D}
+\lambda_{I2} = m l\thinspace (\dot{\theta}_1 + \dot{\theta}_2)\thinspace (1-\beta)^2\thinspace \csc\alpha\thinspace \cos\phi\thinspace \frac{N_2}{D}
 $$
 
 と書けます（[2] §3）。ここで $`N_1, N_2, D`$ はそれぞれ後述の $`\alpha, \beta, \gamma`$ の関数です。$`\lambda_{I1}`$ は**後脚（trailing leg）**、$`\lambda_{I2}`$ は**前脚（leading leg, 衝突して接地した脚）**に生じる力積を表します。

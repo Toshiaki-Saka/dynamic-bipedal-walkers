@@ -115,7 +115,7 @@ $$
 J = \begin{bmatrix} \tan\phi & 1 & R(\cos\theta_1\tan\phi - \sin\theta_1) & 0 \end{bmatrix}
 $$
 
-(see [2] §3.1.1). For the point-foot model ($`R = 0`$), the third component vanishes and this coincides with $`J = [\tan\phi \thickspace \thickspace  1 \thickspace \thickspace  0 \thickspace \thickspace  0]`$; the essential difference is that for the **semicircular foot a third component that depends on the radius $`R`$ and the support-leg angle $`\theta_1`$ appears**. Whereas the point-foot model had two constraints on $`(x, z)`$, the slipping version has only one, so the number of motion degrees of freedom increases by one.
+(see [2] §3.1.1). For the point-foot model ($`R = 0`$), the third component vanishes and this coincides with $`J = [\tan\phi \quad 1 \quad 0 \quad 0]`$; the essential difference is that for the **semicircular foot a third component that depends on the radius $`R`$ and the support-leg angle $`\theta_1`$ appears**. Whereas the point-foot model had two constraints on $`(x, z)`$, the slipping version has only one, so the number of motion degrees of freedom increases by one.
 
 ### 3.4 Kinetic Friction Force ([2] §3.1.1)
 

@@ -151,7 +151,7 @@ The intuitive reason the rimless wheel can walk passively in a stable manner can
 Approximating the mechanical energy by a quadratic form around the equilibrium point of the steady walking, we can write
 
 $$
-E(x) = P_{\max} + \dfrac{1}{2} x^{\top} W_{0}\thinspace  x, \qquad W_{0} = \mathrm{diag}(-mgl,\thickspace  ml^{2}) \qquad (10)
+E(x) = P_{\max} + \dfrac{1}{2} x^{\top} W_{0}\thinspace  x, \qquad W_{0} = \mathrm{diag}(-mgl,\thinspace  ml^{2}) \qquad (10)
 $$
 
 (Ref. [1], §3.2). Here $`x = [\theta, \dot{\theta}]^{\top}`$ is the state vector, and $`P_{\max} = mgl`$ is the maximum potential at the turning point. This energy function is used in the stability analysis of the passive walking.

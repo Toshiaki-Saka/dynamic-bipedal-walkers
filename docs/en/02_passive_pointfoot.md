@@ -169,11 +169,11 @@ $$
 Rearranging this component by component, it can be written as
 
 $$
-\lambda_{I1} = -m l\thinspace (\dot{\theta}_1 + \dot{\theta}_2)\thinspace (1-\beta)^2\thinspace \csc\alpha\thinspace \cos\phi\thickspace \frac{N_1}{2D}
+\lambda_{I1} = -m l\thinspace (\dot{\theta}_1 + \dot{\theta}_2)\thinspace (1-\beta)^2\thinspace \csc\alpha\thinspace \cos\phi\thinspace \frac{N_1}{2D}
 $$
 
 $$
-\lambda_{I2} = m l\thinspace (\dot{\theta}_1 + \dot{\theta}_2)\thinspace (1-\beta)^2\thinspace \csc\alpha\thinspace \cos\phi\thickspace \frac{N_2}{D}
+\lambda_{I2} = m l\thinspace (\dot{\theta}_1 + \dot{\theta}_2)\thinspace (1-\beta)^2\thinspace \csc\alpha\thinspace \cos\phi\thinspace \frac{N_2}{D}
 $$
 
 ([2] §3). Here $`N_1, N_2, D`$ are functions of $`\alpha, \beta, \gamma`$ described below. $`\lambda_{I1}`$ represents the impulse generated at the **trailing leg**, and $`\lambda_{I2}`$ the impulse generated at the **leading leg (the leg that impacts and touches down)**.

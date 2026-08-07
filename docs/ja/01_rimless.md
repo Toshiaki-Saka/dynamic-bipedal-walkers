@@ -151,7 +151,7 @@ $`n = 8`$（$`\alpha = \pi/4`$）では $`\cos^{2}(\pi/4) = 1/2 < 1`$ であり�
 定常歩行の均衡点まわりで、力学的エネルギーを2次形式で近似すると
 
 $$
-E(x) = P_{\max} + \dfrac{1}{2} x^{\top} W_{0}\thinspace  x, \qquad W_{0} = \mathrm{diag}(-mgl,\thickspace  ml^{2}) \qquad (10)
+E(x) = P_{\max} + \dfrac{1}{2} x^{\top} W_{0}\thinspace  x, \qquad W_{0} = \mathrm{diag}(-mgl,\thinspace  ml^{2}) \qquad (10)
 $$
 
 と書けます（[1], §3.2）。ここで $`x = [\theta, \dot{\theta}]^{\top}`$ は状態ベクトル、$`P_{\max} = mgl`$ は転換点での最大ポテンシャルです。このエネルギー関数が受動歩行の安定性解析に使われます。
