@@ -14,6 +14,8 @@ Each model's executable is run, and from the **last 20%** of the trajectory the 
 - Each state coordinate is linearly detrended over time, yielding:
   - `slope` … the mean drift rate d⟨coord⟩/dt (walking speed for the horizontal position x, ≈0 for angles)
   - `amp`  … the amplitude of the oscillation after detrending (peak-to-peak)
+  - The run of model 5 is short and its tail covers only about half a step, so the tail is resampled
+    at equal time intervals first
 - For models that emit `period.csv` (2 and 3), the one-step period after convergence
 - For model 6, from `steps.csv`: the total height gained and the period, speed and double-support
   time of the last step on the stairs (a trip or fall makes the executable return exit code 1,

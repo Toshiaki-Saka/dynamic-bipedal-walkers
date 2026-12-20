@@ -46,7 +46,7 @@ MODELS = [
     dict(key="2_pointfoot",    dir="2_PassiveWalking_Non_Semicircular", exe="passive_walker",  cwd="dir",   csv="result.csv",             period="period.csv"),
     dict(key="3_semicircular", dir="3_PassiveWalking_Semicircular",     exe="sc_walker",       cwd="dir",   csv="result.csv",             period="period.csv"),
     dict(key="4_dva",          dir="4_Underactuated_DVA",               exe="dva_semicircular",cwd="build", csv="../data/output_cpp.csv", period=None),
-    dict(key="5_knee",         dir="5_Underactuated_Knee",              exe="walking_robot",   cwd="dir",   csv="result.csv",             period=None),
+    dict(key="5_knee",         dir="5_Underactuated_Knee",              exe="walking_robot",   cwd="dir",   csv="result.csv",             period=None, uniform=True),
     dict(key="6_stairs",       dir="6_Underactuated_Knee_Stairs",       exe="stair_walker",    cwd="dir",   csv="result.csv",             period=None, steps="steps.csv"),
     dict(key="7_arm_swing",    dir="7_Underactuated_Knee_ArmSwing",     exe="arm_swing_walker",cwd="dir",   csv="result.csv",             period=None, steps="steps.csv"),
     dict(key="8_running",      dir="8_Underactuated_Knee_Running",      exe="biped_runner",    cwd="dir",   csv="result.csv",             period=None, steps="steps.csv"),
@@ -84,7 +84,7 @@ def run_model(model):
     return out
 
 
-def invariants(csv_path):
+def invariants(csv_path, uniform=False):
     """Limit-cycle invariants over the last TAIL_FRAC of the trajectory.
 
     Each coordinate is linearly detrended against time, giving two attractor
@@ -92,11 +92,20 @@ def invariants(csv_path):
     both oscillating angles and steadily-advancing positions like x):
       * slope  — the mean drift rate d<coord>/dt (walking speed for x, ~0 for angles)
       * amp    — the peak-to-peak amplitude of the detrended oscillation
+
+    uniform=True takes the tail by time and resamples it at equal intervals.  The
+    run of model 5 is so short that its tail covers only about half a step; there
+    the fit would otherwise depend on where the adaptive integrator put its
+    points, which differs between compilers.
     """
     df = pd.read_csv(csv_path)
     state_cols = [c for c in df.columns if c != "time"]
     n = len(df)
     tail = df.iloc[int(n * (1.0 - TAIL_FRAC)):]
+    if uniform:
+        tt = df["time"].to_numpy(dtype=float)
+        grid = np.linspace(tt[-1] - TAIL_FRAC * (tt[-1] - tt[0]), tt[-1], 2000)
+        tail = pd.DataFrame({c: np.interp(grid, tt, df[c]) for c in df.columns})
     t = tail["time"].to_numpy(dtype=float)
     cols = {}
     for c in state_cols:
@@ -138,7 +147,7 @@ def step_invariants(model):
 def measure(model):
     out = run_model(model)
     # Models with steps.csv are judged by its per-step quantities only.
-    inv = invariants(out) if not model.get("steps") else {"rows": len(pd.read_csv(out)), "cols": {}}
+    inv = invariants(out, model.get("uniform", False)) if not model.get("steps") else {"rows": len(pd.read_csv(out)), "cols": {}}
     p = period_invariant(model)
     if p is not None:
         inv["period"] = p

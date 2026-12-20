@@ -12,7 +12,12 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 #   macOS  : brew install eigen
 #   Windows: vcpkg install eigen3
 #            (and pass -DCMAKE_TOOLCHAIN_FILE=<vcpkg>/scripts/buildsystems/vcpkg.cmake)
-find_package(Eigen3 3.4 REQUIRED NO_MODULE)
+# The version is checked separately: Eigen 5 rejects find_package(Eigen3 3.4)
+# because of its different major version.
+find_package(Eigen3 REQUIRED NO_MODULE)
+if(Eigen3_VERSION VERSION_LESS 3.4)
+    message(FATAL_ERROR "Eigen 3.4 or later is required (found ${Eigen3_VERSION})")
+endif()
 message(STATUS "Eigen3 found: ${Eigen3_VERSION}")
 
 # ── Build target ───────────────────────────────────────────────────────
