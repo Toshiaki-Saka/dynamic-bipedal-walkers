@@ -19,3 +19,4 @@ Version numbers follow [Semantic Versioning](https://semver.org/).
 - Model 7 (`7_Underactuated_Knee_ArmSwing`): the robot of model 5 with a torso and two arms, to examine what arm swing contributes
 - Model 8 (`8_Underactuated_Knee_Running`): running with a flight phase, using the robot of model 7 with a smaller foot arc
 - Model 9 (`9_Running_3D`): three-dimensional extension of model 8, with lateral balance by foot placement and the yaw and roll of the body
+- Model 10 (`10_Backflip_3D`): backflip on the spot with the robot of model 9, with flat soles, actuated ankles and control of the thrust, tuck and landing

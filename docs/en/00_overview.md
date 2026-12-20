@@ -1,11 +1,11 @@
 # Overview — research lineage and included models
 
 This repository implements, in C++, the bipedal-walking-robot dynamics models studied in
-the Asano Laboratory at JAIST. This document gives an overview of how the nine included
+the Asano Laboratory at JAIST. This document gives an overview of how the ten included
 models fit into the research lineage, and what each one is for.
 
 The equations and implementation details of each model are documented in
-[`01_rimless.md`](01_rimless.md) through [`09_running_3d.md`](09_running_3d.md).
+[`01_rimless.md`](01_rimless.md) through [`10_backflip.md`](10_backflip.md).
 
 ---
 
@@ -14,7 +14,7 @@ The equations and implementation details of each model are documented in
 ![Research lineage](../figures/research_lineage.png)
 
 Research on walking robots usually starts not from complex models but from understanding
-the principles of stability in the *simplest* walking systems. The nine models here are
+the principles of stability in the *simplest* walking systems. The ten models here are
 arranged so that complexity grows step by step, from that minimal model up to realistic
 underactuated control.
 
@@ -69,8 +69,8 @@ and **model 5** ([`5_Underactuated_Knee`](../../5_Underactuated_Knee/)).
 In addition, **model 6** ([`6_Underactuated_Knee_Stairs`](../../6_Underactuated_Knee_Stairs/)) makes the robot of
 model 5 climb a staircase, **model 7** ([`7_Underactuated_Knee_ArmSwing`](../../7_Underactuated_Knee_ArmSwing/)) adds
 a torso and two arms to it to examine what arm swing contributes, **model 8** ([`8_Underactuated_Knee_Running`](../../8_Underactuated_Knee_Running/))
-makes that robot run, and **model 9** ([`9_Running_3D`](../../9_Running_3D/)) extends the runner to three
-dimensions. They do not reproduce a
+makes that robot run, **model 9** ([`9_Running_3D`](../../9_Running_3D/)) extends the runner to three
+dimensions, and **model 10** ([`10_Backflip_3D`](../../10_Backflip_3D/)) makes it perform a backflip. They do not reproduce a
 particular paper; they are extensions made in this repository.
 
 ---
@@ -88,9 +88,10 @@ particular paper; they are extensions made in this repository.
 | 7 | Walking of the kneed biped with torso and arm swing | 7 (single support) | Underactuated | None (extension of model 5) |
 | 8 | Running of the biped with torso and arms | 7 (stance) / 9 (flight) | Underactuated | None (extension of model 7) |
 | 9 | Three-dimensional running of the biped with torso and arms | 12 (stance) / 16 (flight) | Underactuated | None (extension of model 8) |
+| 10 | Backflip of the biped with torso and arms | 8 (both feet on the floor) / 16 (flight) | Underactuated | None (extension of model 9) |
 
 "DoF" is the dimension of the generalized coordinates in the stance phase. Complexity
-grows along the lineage order (1 → 9).
+grows along the lineage order (1 → 10).
 
 ---
 
@@ -99,7 +100,7 @@ grows along the lineage order (1 → 9).
 - **Passive dynamic walking** — walking driven by gravitational potential alone, with no
   actuators; assumes a downhill slope.
 - **Underactuated control** — generating a gait with fewer actuators than the system's
-  degrees of freedom (models 4 to 9 here).
+  degrees of freedom (models 4 to 10 here).
 - **Fully actuated** — every joint is controlled, as in a typical industrial robot; not
   included in this repository.
 - **Dynamic walking** — the umbrella term for walking that exploits inertia, whether
@@ -109,7 +110,7 @@ grows along the lineage order (1 → 9).
 
 ## Common theoretical framework
 
-All nine models are formulated in the same common framework.
+All ten models are formulated in the same common framework.
 
 1. Choose **generalized coordinates** `q` and write each link's **center-of-mass
    coordinates** in terms of `q`.
@@ -134,7 +135,7 @@ framework, showing the derivation and its correspondence with the implementation
 - Multibody-dynamics fundamentals: [`fundamentals.md`](fundamentals.md) — Lagrange
   equations, impact theory, etc.; recommended as prerequisite reading.
 - Theory and implementation of each model: [`01_rimless.md`](01_rimless.md) –
-  [`09_running_3d.md`](09_running_3d.md).
+  [`10_backflip.md`](10_backflip.md).
 - Build and run details: [`build_and_run.md`](build_and_run.md).
 - Extending this code for research: [`extending.md`](extending.md).
 - Bibliography: [`references.md`](references.md).

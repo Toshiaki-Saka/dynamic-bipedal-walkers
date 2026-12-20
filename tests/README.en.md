@@ -2,7 +2,7 @@
 
 # tests — Regression tests
 
-A lightweight regression test that checks whether the simulation results of all nine models
+A lightweight regression test that checks whether the simulation results of all ten models
 have drifted from recorded reference values (`golden.json`).
 
 ## What is checked
@@ -25,6 +25,8 @@ Each model's executable is run, and from the **last 20%** of the trajectory the 
 - For model 8, from `steps.csv`: period, speed, flight time, peak force and cost of transport of the
   last step
 - For model 9, the items of model 8 plus the yaw range and the largest roll of the torso in the last step
+- For model 10, from `summary.csv`: flight time, rise of the CoM, angular momentum, torso angle at the
+  landing, peak force and largest torque (values of one motion, not of a periodic gait)
 
 Because these are attractor-like properties of the gait (a periodic orbit), they are
 **independent of phase and of the number of output points**, so they reproduce across

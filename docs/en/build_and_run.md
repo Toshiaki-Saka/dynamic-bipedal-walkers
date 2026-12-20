@@ -1,6 +1,6 @@
 # Build and Run Instructions
 
-The nine models in this repository are each configured as an independent CMake project. This document summarizes the common build procedure along with the specific caveats for each model.
+The ten models in this repository are each configured as an independent CMake project. This document summarizes the common build procedure along with the specific caveats for each model.
 
 ---
 
@@ -122,6 +122,7 @@ The executable name is defined in each model's `CMakeLists.txt`.
 | `7_Underactuated_Knee_ArmSwing` | `arm_swing_walker` |
 | `8_Underactuated_Knee_Running` | `biped_runner` |
 | `9_Running_3D` | `biped_runner_3d` |
+| `10_Backflip_3D` | `biped_backflip` |
 
 ### Output files
 
@@ -202,6 +203,11 @@ This reads `result.csv` (for model 4, `data/output_cpp.csv`) and generates walki
 - `--speed` sets the target speed (2.5 to 3.1 m/s) and `--push` a sideways push (N·s, positive to the left)
 - The 3D positions of the joints are written to `links.csv`
 
+### Model 10 (`10_Backflip_3D`)
+
+- `--push-x` and `--push-y` (N·s) and `--twist` (rad/s) disturb the robot at takeoff; `--floor` (m) sets the height of the floor at the landing
+- A summary of the result is written to `summary.csv`
+
 ---
 
 ## 7. Troubleshooting
@@ -239,7 +245,7 @@ If you want to build all the models at once, you can run a shell script like the
 ```bash
 #!/bin/bash
 set -e
-for d in 1_Rimless 2_PassiveWalking_Non_Semicircular 3_PassiveWalking_Semicircular 4_Underactuated_DVA 5_Underactuated_Knee 6_Underactuated_Knee_Stairs 7_Underactuated_Knee_ArmSwing 8_Underactuated_Knee_Running 9_Running_3D; do
+for d in 1_Rimless 2_PassiveWalking_Non_Semicircular 3_PassiveWalking_Semicircular 4_Underactuated_DVA 5_Underactuated_Knee 6_Underactuated_Knee_Stairs 7_Underactuated_Knee_ArmSwing 8_Underactuated_Knee_Running 9_Running_3D 10_Backflip_3D; do
     echo "==> Building $d"
     cmake -S "$d" -B "$d/build" -DCMAKE_BUILD_TYPE=Release
     cmake --build "$d/build" -j$(nproc)

@@ -24,6 +24,7 @@ The documentation is available in two languages:
 | [Model 7 — Torso and arm swing](en/07_arm_swing.md) | Model 5 with a torso and two arms |
 | [Model 8 — Running](en/08_running.md) | Running with a flight phase |
 | [Model 9 — Running in 3D](en/09_running_3d.md) | Lateral balance and body twist |
+| [Model 10 — Backflip on the spot](en/10_backflip.md) | Takeoff, tuck and landing with flat feet |
 | [Build and run](en/build_and_run.md) | Build and run details |
 | [Extending](en/extending.md) | Guide to extending this code |
 | [References](en/references.md) | Bibliography |
@@ -43,6 +44,7 @@ The documentation is available in two languages:
 | [モデル7 — 上半身と腕振り](ja/07_arm_swing.md) | モデル5に胴体と両腕を追加 |
 | [モデル8 — 走行](ja/08_running.md) | 飛行期を持つ走行 |
 | [モデル9 — 3次元の走行](ja/09_running_3d.md) | 左右の安定と体のねじれ |
+| [モデル10 — その場でのバク宙](ja/10_backflip.md) | 平らな足での踏み切り・抱え込み・着地 |
 | [ビルドと実行](ja/build_and_run.md) | ビルド・実行の詳細 |
 | [拡張](ja/extending.md) | コード拡張のガイド |
 | [参考文献](ja/references.md) | 参考文献 |

@@ -1,6 +1,6 @@
 # ビルドと実行手順
 
-本リポジトリの9つのモデルは、いずれも独立した CMake プロジェクトとして構成されています。本ドキュメントでは、共通のビルド手順と各モデル固有の注意点をまとめます。
+本リポジトリの10のモデルは、いずれも独立した CMake プロジェクトとして構成されています。本ドキュメントでは、共通のビルド手順と各モデル固有の注意点をまとめます。
 
 ---
 
@@ -122,6 +122,7 @@ cmake --build build
 | `7_Underactuated_Knee_ArmSwing` | `arm_swing_walker` |
 | `8_Underactuated_Knee_Running` | `biped_runner` |
 | `9_Running_3D` | `biped_runner_3d` |
+| `10_Backflip_3D` | `biped_backflip` |
 
 ### 出力ファイル
 
@@ -202,6 +203,11 @@ python3 analyze.py
 - 目標速度は `--speed`（2.5〜3.1 m/s）、横から押す強さは `--push`（N·s、正が左向き）で指定します
 - 関節の3次元位置を `links.csv` に書き出します
 
+### モデル10（`10_Backflip_3D`）
+
+- 離地の瞬間に加える乱れは `--push-x`・`--push-y`（N·s）と `--twist`（rad/s）、着地する床の高さは `--floor`（m）で指定します
+- 結果のまとめを `summary.csv` に書き出します
+
 ---
 
 ## 7. トラブルシューティング
@@ -239,7 +245,7 @@ error: 'numbers' is not a namespace name
 ```bash
 #!/bin/bash
 set -e
-for d in 1_Rimless 2_PassiveWalking_Non_Semicircular 3_PassiveWalking_Semicircular 4_Underactuated_DVA 5_Underactuated_Knee 6_Underactuated_Knee_Stairs 7_Underactuated_Knee_ArmSwing 8_Underactuated_Knee_Running 9_Running_3D; do
+for d in 1_Rimless 2_PassiveWalking_Non_Semicircular 3_PassiveWalking_Semicircular 4_Underactuated_DVA 5_Underactuated_Knee 6_Underactuated_Knee_Stairs 7_Underactuated_Knee_ArmSwing 8_Underactuated_Knee_Running 9_Running_3D 10_Backflip_3D; do
     echo "==> Building $d"
     cmake -S "$d" -B "$d/build" -DCMAKE_BUILD_TYPE=Release
     cmake --build "$d/build" -j$(nproc)

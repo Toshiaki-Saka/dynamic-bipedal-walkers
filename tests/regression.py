@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-regression.py — build-agnostic regression check for all nine models.
+regression.py — build-agnostic regression check for all ten models.
 
 For each model it runs the (already-built) simulation executable and compares
 robust *limit-cycle invariants* against recorded golden values:
@@ -51,6 +51,7 @@ MODELS = [
     dict(key="7_arm_swing",    dir="7_Underactuated_Knee_ArmSwing",     exe="arm_swing_walker",cwd="dir",   csv="result.csv",             period=None, steps="steps.csv"),
     dict(key="8_running",      dir="8_Underactuated_Knee_Running",      exe="biped_runner",    cwd="dir",   csv="result.csv",             period=None, steps="steps.csv"),
     dict(key="9_running_3d",   dir="9_Running_3D",                     exe="biped_runner_3d", cwd="dir",   csv="result.csv",             period=None, steps="steps.csv"),
+    dict(key="10_backflip",   dir="10_Backflip_3D",                   exe="biped_backflip", cwd="dir",    csv="result.csv",             period=None, steps="summary.csv"),
 ]
 
 TAIL_FRAC = 0.20     # fraction of the trajectory (from the end) used for invariants
@@ -132,6 +133,9 @@ def step_invariants(model):
     if not model.get("steps"):
         return None
     df = pd.read_csv(ROOT / model["dir"] / model["steps"])
+    if "H_takeoff" in df.columns:          # backflip: one row for the whole motion
+        keys = ["t_flight", "rise", "H_takeoff", "torso_land", "peak_takeoff", "peak_land", "max_torque"]
+        return {k: float(df.iloc[-1][k]) for k in keys}
     if "t_flight" in df.columns:           # running: the converged last step
         keys = ["period", "speed", "t_flight", "peak_force", "cot"]
         keys += [k for k in ("yaw_range", "roll_max") if k in df.columns]    # three-dimensional

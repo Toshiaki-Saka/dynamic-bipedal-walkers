@@ -6,7 +6,7 @@ on:
   pull_request:
   workflow_dispatch:
 
-# Each of the nine models is an independent CMake project (Eigen + C++20) that
+# Each of the ten models is an independent CMake project (Eigen + C++20) that
 # builds one simulation executable. CI verifies, on Linux and Windows, that every
 # model (1) configures and compiles cleanly, and (2) runs and reproduces its
 # recorded limit-cycle invariants via tests/regression.py (phase-independent gait
@@ -31,12 +31,12 @@ jobs:
         if: runner.os == 'Windows'
         run: vcpkg install eigen3:x64-windows
 
-      # --- Build all nine models ----------------------------------------
+      # --- Build all ten models ----------------------------------------
       - name: Configure & build every model
         shell: bash
         run: |
           set -e
-          models="1_Rimless 2_PassiveWalking_Non_Semicircular 3_PassiveWalking_Semicircular 4_Underactuated_DVA 5_Underactuated_Knee 6_Underactuated_Knee_Stairs 7_Underactuated_Knee_ArmSwing 8_Underactuated_Knee_Running 9_Running_3D"
+          models="1_Rimless 2_PassiveWalking_Non_Semicircular 3_PassiveWalking_Semicircular 4_Underactuated_DVA 5_Underactuated_Knee 6_Underactuated_Knee_Stairs 7_Underactuated_Knee_ArmSwing 8_Underactuated_Knee_Running 9_Running_3D 10_Backflip_3D"
           toolchain=""
           if [ "$RUNNER_OS" = "Windows" ]; then
             toolchain="-DCMAKE_TOOLCHAIN_FILE=$VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake"
@@ -57,6 +57,6 @@ jobs:
       - name: Install test dependencies
         run: python -m pip install --upgrade numpy pandas
 
-      - name: Regression test (all nine models)
+      - name: Regression test (all ten models)
         shell: bash
         run: python tests/regression.py
