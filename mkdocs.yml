@@ -45,6 +45,10 @@ nav:
     - Model 3 — Semicircular-foot compass biped: en/03_passive_semicircular.md
     - Model 4 — Dynamic vibration absorber: en/04_underactuated_dva.md
     - Model 5 — Knee joint: en/05_underactuated_knee.md
+    - Model 6 — Stair climbing: en/06_stair_climbing.md
+    - Model 7 — Torso and arm swing: en/07_arm_swing.md
+    - Model 8 — Running: en/08_running.md
+    - Model 9 — Running in 3D: en/09_running_3d.md
     - Build and run: en/build_and_run.md
     - Extending: en/extending.md
     - References: en/references.md
@@ -56,6 +60,10 @@ nav:
     - モデル3 — 半円足コンパス型: ja/03_passive_semicircular.md
     - モデル4 — 動吸振器: ja/04_underactuated_dva.md
     - モデル5 — 膝関節: ja/05_underactuated_knee.md
+    - モデル6 — 階段昇段: ja/06_stair_climbing.md
+    - モデル7 — 上半身と腕振り: ja/07_arm_swing.md
+    - モデル8 — 走行: ja/08_running.md
+    - モデル9 — 3次元の走行: ja/09_running_3d.md
     - ビルドと実行: ja/build_and_run.md
     - 拡張: ja/extending.md
     - 参考文献: ja/references.md

@@ -5,7 +5,7 @@
 **Dynamics simulations of bipedal walking robots — from passive walking to underactuated control**
 
 A collection of C++ simulation code for the bipedal-walking-robot dynamics models
-studied in the Asano Laboratory at JAIST. It contains five models, ranging from the
+studied in the Asano Laboratory at JAIST. It contains nine models, ranging from the
 passive walking of a rimless wheel, through passive walking with slipping contact,
 to underactuated bipedal robots with a knee joint or a dynamic vibration absorber.
 
@@ -37,6 +37,10 @@ Ordered along the research lineage, from passive walking to underactuated contro
 | 3 | [`3_PassiveWalking_Semicircular`](3_PassiveWalking_Semicircular/) | Passive walking with slip of a semicircular-foot compass biped | Passive | `sc_walker` | Saka (2015), Ch. 3–4 |
 | 4 | [`4_Underactuated_DVA`](4_Underactuated_DVA/) | Dynamic walking of an underactuated biped with a dynamic vibration absorber | Underactuated | `dva_semicircular` | Akutsu (2014) |
 | 5 | [`5_Underactuated_Knee`](5_Underactuated_Knee/) | Dynamic walking of an underactuated biped with a knee joint | Underactuated | `walking_robot` | Oshima (2013) |
+| 6 | [`6_Underactuated_Knee_Stairs`](6_Underactuated_Knee_Stairs/) | Stair climbing with the robot of model 5 | Underactuated | `stair_walker` | None (extension of model 5) |
+| 7 | [`7_Underactuated_Knee_ArmSwing`](7_Underactuated_Knee_ArmSwing/) | Walking with a torso and arm swing (model 5 plus upper body) | Underactuated | `arm_swing_walker` | None (extension of model 5) |
+| 8 | [`8_Underactuated_Knee_Running`](8_Underactuated_Knee_Running/) | Running (with a flight phase) with the robot of model 7 | Underactuated | `biped_runner` | None (extension of model 7) |
+| 9 | [`9_Running_3D`](9_Running_3D/) | Model 8 extended to three dimensions (lateral balance, body twist) | Underactuated | `biped_runner_3d` | None (extension of model 8) |
 
 "Passive walking" models walk on gravity alone; "underactuated control" models generate
 gaits with fewer actuators than degrees of freedom. "Dynamic walking" is the neutral
@@ -45,7 +49,7 @@ umbrella term covering both passive and actuated cases.
 The theoretical background, derivations, and code correspondence of each model are
 documented under [`docs/en/`](docs/en/).
 
-> **Verification**: All five models are built on both **Ubuntu and Windows** in GitHub
+> **Verification**: All nine models are built on both **Ubuntu and Windows** in GitHub
 > Actions, and each is run to check that its limit-cycle gait invariants match recorded
 > reference values via a regression test ([`tests/`](tests/)). Gait convergence is also
 > confirmed qualitatively with phase-plane and time-series plots (see the "Example
@@ -122,6 +126,10 @@ The full English documentation is under [`docs/en/`](docs/en/) (Japanese: [`docs
 | [`docs/en/03_passive_semicircular.md`](docs/en/03_passive_semicircular.md) | Theory and implementation of model 3 |
 | [`docs/en/04_underactuated_dva.md`](docs/en/04_underactuated_dva.md) | Theory and implementation of model 4 |
 | [`docs/en/05_underactuated_knee.md`](docs/en/05_underactuated_knee.md) | Theory and implementation of model 5 |
+| [`docs/en/06_stair_climbing.md`](docs/en/06_stair_climbing.md) | Theory and implementation of model 6 (stair climbing) |
+| [`docs/en/07_arm_swing.md`](docs/en/07_arm_swing.md) | Theory and implementation of model 7 (torso and arm swing) |
+| [`docs/en/08_running.md`](docs/en/08_running.md) | Theory and implementation of model 8 (running) |
+| [`docs/en/09_running_3d.md`](docs/en/09_running_3d.md) | Theory and implementation of model 9 (running in 3D) |
 | [`docs/en/build_and_run.md`](docs/en/build_and_run.md) | Build and run details |
 | [`docs/en/extending.md`](docs/en/extending.md) | Guide to extending this code for new research |
 | [`docs/en/references.md`](docs/en/references.md) | Bibliography |

@@ -3,10 +3,10 @@ message: "If you use this repository in your research, please cite the following
 title: "dynamic-bipedal-walkers: dynamics simulations of bipedal walking robots"
 abstract: >-
   A collection of C++ simulation code implementing the bipedal-walking-robot
-  dynamics models studied in the Asano Laboratory at JAIST. It contains five
+  dynamics models studied in the Asano Laboratory at JAIST. It contains nine
   models, ranging from the passive walking of a rimless wheel, through passive
   walking with slipping contact, to underactuated bipedal robots with a knee
-  joint or a dynamic vibration absorber. The implementation is built as fast
+  joint or a dynamic vibration absorber, including stair climbing, arm swing and running in 2D and 3D. The implementation is built as fast
   simulations using Eigen and Dormand-Prince RK45.
 type: software
 authors:

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-regression.py — build-agnostic regression check for all five walker models.
+regression.py — build-agnostic regression check for all nine models.
 
 For each model it runs the (already-built) simulation executable and compares
 robust *limit-cycle invariants* against recorded golden values:
@@ -13,6 +13,12 @@ robust *limit-cycle invariants* against recorded golden values:
     Position coordinates that drift (x, z on a slope) are auto-detected and
     excluded.
   * the converged step period (models that emit period.csv).
+  * for the stair model (steps.csv): total height gained, and period / speed /
+    double-support time of the last step on the stairs.
+  * for the arm-swing model (steps.csv): period, speed, cost of transport and
+    twisting friction of the last step.
+  * for the running models (steps.csv): period, speed, flight time, peak force and
+    cost of transport of the last step; in 3D also torso yaw range and roll.
 
 Usage:
   python tests/regression.py            # run + compare against tests/golden.json
@@ -41,6 +47,10 @@ MODELS = [
     dict(key="3_semicircular", dir="3_PassiveWalking_Semicircular",     exe="sc_walker",       cwd="dir",   csv="result.csv",             period="period.csv"),
     dict(key="4_dva",          dir="4_Underactuated_DVA",               exe="dva_semicircular",cwd="build", csv="../data/output_cpp.csv", period=None),
     dict(key="5_knee",         dir="5_Underactuated_Knee",              exe="walking_robot",   cwd="dir",   csv="result.csv",             period=None),
+    dict(key="6_stairs",       dir="6_Underactuated_Knee_Stairs",       exe="stair_walker",    cwd="dir",   csv="result.csv",             period=None, steps="steps.csv"),
+    dict(key="7_arm_swing",    dir="7_Underactuated_Knee_ArmSwing",     exe="arm_swing_walker",cwd="dir",   csv="result.csv",             period=None, steps="steps.csv"),
+    dict(key="8_running",      dir="8_Underactuated_Knee_Running",      exe="biped_runner",    cwd="dir",   csv="result.csv",             period=None, steps="steps.csv"),
+    dict(key="9_running_3d",   dir="9_Running_3D",                     exe="biped_runner_3d", cwd="dir",   csv="result.csv",             period=None, steps="steps.csv"),
 ]
 
 TAIL_FRAC = 0.20     # fraction of the trajectory (from the end) used for invariants
@@ -109,12 +119,32 @@ def period_invariant(model):
     return float(np.mean(per[-3:]))
 
 
+def step_invariants(model):
+    if not model.get("steps"):
+        return None
+    df = pd.read_csv(ROOT / model["dir"] / model["steps"])
+    if "t_flight" in df.columns:           # running: the converged last step
+        keys = ["period", "speed", "t_flight", "peak_force", "cot"]
+        keys += [k for k in ("yaw_range", "roll_max") if k in df.columns]    # three-dimensional
+        return {k: float(df.iloc[-1][k]) for k in keys}
+    if "rise" not in df.columns:           # level walking: the converged last step
+        return {k: float(df.iloc[-1][k]) for k in ("period", "speed", "cot", "mu_twist")}
+    up = df[df["rise"] > 1e-9]
+    last = up.iloc[-1]
+    return {"height": float(up["rise"].sum()),
+            **{k: float(last[k]) for k in ("period", "speed", "t_double")}}
+
+
 def measure(model):
     out = run_model(model)
-    inv = invariants(out)
+    # Models with steps.csv are judged by its per-step quantities only.
+    inv = invariants(out) if not model.get("steps") else {"rows": len(pd.read_csv(out)), "cols": {}}
     p = period_invariant(model)
     if p is not None:
         inv["period"] = p
+    s = step_invariants(model)
+    if s is not None:
+        inv["steps"] = s
     return inv
 
 
@@ -131,6 +161,11 @@ def compare(key, cur, gold):
             fails.append("period missing")
         elif not close(cur["period"], gold["period"]):
             fails.append(f"period {cur['period']:.6f} vs golden {gold['period']:.6f}")
+    for k, g in gold.get("steps", {}).items():
+        if k not in cur.get("steps", {}):
+            fails.append(f"steps {k} missing")
+        elif not close(cur["steps"][k], g):
+            fails.append(f"steps {k}: {cur['steps'][k]:.6g} vs golden {g:.6g}")
     for c, g in gold["cols"].items():
         if c not in cur["cols"]:
             fails.append(f"col {c}: no longer present/informative")
@@ -181,6 +216,8 @@ def main():
         else:
             nc = len(golden[key]["cols"])
             extra = f", period={cur['period']:.5f}" if "period" in cur else ""
+            if "steps" in cur:
+                extra += "".join(f", {k}={v:.4f}" for k, v in cur["steps"].items())
             print(f"PASS {key}  ({nc} coords, {cur['rows']} rows{extra})")
 
     print()

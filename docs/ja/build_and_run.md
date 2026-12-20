@@ -1,6 +1,6 @@
 # ビルドと実行手順
 
-本リポジトリの5つのモデルは、いずれも独立した CMake プロジェクトとして構成されています。本ドキュメントでは、共通のビルド手順と各モデル固有の注意点をまとめます。
+本リポジトリの9つのモデルは、いずれも独立した CMake プロジェクトとして構成されています。本ドキュメントでは、共通のビルド手順と各モデル固有の注意点をまとめます。
 
 ---
 
@@ -118,6 +118,10 @@ cmake --build build
 | `3_PassiveWalking_Semicircular` | `sc_walker` |
 | `4_Underactuated_DVA` | `dva_semicircular` |
 | `5_Underactuated_Knee` | `walking_robot` |
+| `6_Underactuated_Knee_Stairs` | `stair_walker` |
+| `7_Underactuated_Knee_ArmSwing` | `arm_swing_walker` |
+| `8_Underactuated_Knee_Running` | `biped_runner` |
+| `9_Running_3D` | `biped_runner_3d` |
 
 ### 出力ファイル
 
@@ -177,6 +181,27 @@ python3 analyze.py
 - 両脚支持期（DLS）と単脚支持期（SLS）の切り替えが歩容を決めます
 - `input.csv` には制御トルクの時系列が記録されます
 
+### モデル6（`6_Underactuated_Knee_Stairs`）
+
+- 段差の形状はコマンドラインで指定できます: `stair_walker --rise 0.09 --tread 0.5 --steps 8`
+- つまずき・転倒を検出すると、その時点までの CSV を書き出して終了コード 1 で終了します
+- 歩容パラメータは `gait_table.hpp` にあります
+
+### モデル7（`7_Underactuated_Knee_ArmSwing`）
+
+- 腕振りの振幅はコマンドラインで指定できます: `arm_swing_walker --arm 0`（0 で腕を固定、負で同じ側の脚と同位相）
+- `arm_swing_walker --sweep` は振幅を変えた計算を行い、`arm_sweep.csv` に書き出します
+
+### モデル8（`8_Underactuated_Knee_Running`）
+
+- 目標速度はコマンドラインで指定できます: `biped_runner --speed 3.5`（2.5〜3.5 m/s）
+- 出発時の速度は `--v0` で指定します。静止状態からは走り出せません
+
+### モデル9（`9_Running_3D`）
+
+- 目標速度は `--speed`（2.5〜3.1 m/s）、横から押す強さは `--push`（N·s、正が左向き）で指定します
+- 関節の3次元位置を `links.csv` に書き出します
+
 ---
 
 ## 7. トラブルシューティング
@@ -214,7 +239,7 @@ error: 'numbers' is not a namespace name
 ```bash
 #!/bin/bash
 set -e
-for d in 1_Rimless 2_PassiveWalking_Non_Semicircular 3_PassiveWalking_Semicircular 4_Underactuated_DVA 5_Underactuated_Knee; do
+for d in 1_Rimless 2_PassiveWalking_Non_Semicircular 3_PassiveWalking_Semicircular 4_Underactuated_DVA 5_Underactuated_Knee 6_Underactuated_Knee_Stairs 7_Underactuated_Knee_ArmSwing 8_Underactuated_Knee_Running 9_Running_3D; do
     echo "==> Building $d"
     cmake -S "$d" -B "$d/build" -DCMAKE_BUILD_TYPE=Release
     cmake --build "$d/build" -j$(nproc)

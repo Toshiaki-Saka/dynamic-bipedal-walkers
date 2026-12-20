@@ -15,3 +15,7 @@ Version numbers follow [Semantic Versioning](https://semver.org/).
   - A full set of Japanese documentation (`docs/ja/`)
   - A full set of English documentation (`docs/en/`), plus English versions (`*.en.md`) of the README, CONTRIBUTING, CHANGELOG, and each model README, and English source-code comments
   - Release under the Apache License 2.0
+- Model 6 (`6_Underactuated_Knee_Stairs`): the robot of model 5 climbing a staircase
+- Model 7 (`7_Underactuated_Knee_ArmSwing`): the robot of model 5 with a torso and two arms, to examine what arm swing contributes
+- Model 8 (`8_Underactuated_Knee_Running`): running with a flight phase, using the robot of model 7 with a smaller foot arc
+- Model 9 (`9_Running_3D`): three-dimensional extension of model 8, with lateral balance by foot placement and the yaw and roll of the body

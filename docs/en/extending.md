@@ -12,7 +12,7 @@ The contribution of this repository is limited to the **C++ implementation of th
 
 ## 0.1. Prerequisite Knowledge
 
-Before extending this code, review the fundamentals of multibody dynamics, the Lagrange equations, collision theory, and so on in [`fundamentals.md`](fundamentals.md). Details of the equations and implementation specific to each model are described in `01_rimless.md` through `05_underactuated_knee.md`.
+Before extending this code, review the fundamentals of multibody dynamics, the Lagrange equations, collision theory, and so on in [`fundamentals.md`](fundamentals.md). Details of the equations and implementation specific to each model are described in `01_rimless.md` through `09_running_3d.md`.
 
 ---
 
@@ -32,12 +32,12 @@ Reference [1] also discusses the active rimless wheel (with ankle torque) and fi
 ### 1.2 Extensions from Models 2 and 3 (Passive Walking)
 
 - **Refining the kinetic friction model** — Reference [2] uses Coulomb friction plus tanh-based smoothing; replacing it with the LuGre model or similar
-- **Extension to three-dimensional walking** — currently only two-dimensional walking within the sagittal plane
+- **Extension to three-dimensional walking** — only model 9 (running) is three-dimensional; all walking models are restricted to the sagittal plane
 - **Uneven-terrain and step walking** — walking on bumpy road surfaces that leverages the characteristics of the semicircular foot
 
 ### 1.3 Extensions from Models 4 and 5 (Underactuated Control)
 
-- **Stair-climbing control** — handling ascending steps by leveraging the dynamic vibration absorber (DVA) and the knee joint
+- **Stair-climbing control** — climbing uniform stairs is implemented in [model 6](06_stair_climbing.md); descending, irregular steps, and the use of the dynamic vibration absorber (DVA) are open
 - **Adaptation to more complex terrain** — irregular bumps, changing inclines, compliant surfaces
 - **Introducing robust control** — improving the stability margin against disturbances
 - **Improving control laws through learning** — automatic tuning of control gains using reinforcement learning and the like
@@ -45,7 +45,7 @@ Reference [1] also discusses the active rimless wheel (with ankle torque) and fi
 
 ### 1.4 Cross-Cutting Extensions
 
-- **Cross-model comparison benchmarks** — comparing the walking performance of the five models under the same evaluation metrics
+- **Cross-model comparison benchmarks** — comparing the walking performance of the nine models under the same evaluation metrics
 - **Parameter sensitivity analysis** — identifying stable regions through large-scale parameter sweeps
 - **GPU parallelization** — simulating many initial conditions in parallel to draw stability maps
 

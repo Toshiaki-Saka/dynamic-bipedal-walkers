@@ -1,6 +1,6 @@
 # Build and Run Instructions
 
-The five models in this repository are each configured as an independent CMake project. This document summarizes the common build procedure along with the specific caveats for each model.
+The nine models in this repository are each configured as an independent CMake project. This document summarizes the common build procedure along with the specific caveats for each model.
 
 ---
 
@@ -118,6 +118,10 @@ The executable name is defined in each model's `CMakeLists.txt`.
 | `3_PassiveWalking_Semicircular` | `sc_walker` |
 | `4_Underactuated_DVA` | `dva_semicircular` |
 | `5_Underactuated_Knee` | `walking_robot` |
+| `6_Underactuated_Knee_Stairs` | `stair_walker` |
+| `7_Underactuated_Knee_ArmSwing` | `arm_swing_walker` |
+| `8_Underactuated_Knee_Running` | `biped_runner` |
+| `9_Running_3D` | `biped_runner_3d` |
 
 ### Output files
 
@@ -177,6 +181,27 @@ This reads `result.csv` (for model 4, `data/output_cpp.csv`) and generates walki
 - Switching between the double-leg support (DLS) and single-leg support (SLS) phases determines the gait
 - `input.csv` records the time series of the control torque
 
+### Model 6 (`6_Underactuated_Knee_Stairs`)
+
+- The stairs can be set on the command line: `stair_walker --rise 0.09 --tread 0.5 --steps 8`
+- When the robot trips or falls, the CSV files up to that moment are written and the exit code is 1
+- The gait parameters are in `gait_table.hpp`
+
+### Model 7 (`7_Underactuated_Knee_ArmSwing`)
+
+- The arm swing amplitude can be set on the command line: `arm_swing_walker --arm 0` (0 holds the arms still, a negative value swings them with the leg of the same side)
+- `arm_swing_walker --sweep` varies the amplitude and writes `arm_sweep.csv`
+
+### Model 8 (`8_Underactuated_Knee_Running`)
+
+- The target speed can be set on the command line: `biped_runner --speed 3.5` (2.5 to 3.5 m/s)
+- `--v0` sets the starting speed. The robot cannot start from rest
+
+### Model 9 (`9_Running_3D`)
+
+- `--speed` sets the target speed (2.5 to 3.1 m/s) and `--push` a sideways push (N·s, positive to the left)
+- The 3D positions of the joints are written to `links.csv`
+
 ---
 
 ## 7. Troubleshooting
@@ -214,7 +239,7 @@ If you want to build all the models at once, you can run a shell script like the
 ```bash
 #!/bin/bash
 set -e
-for d in 1_Rimless 2_PassiveWalking_Non_Semicircular 3_PassiveWalking_Semicircular 4_Underactuated_DVA 5_Underactuated_Knee; do
+for d in 1_Rimless 2_PassiveWalking_Non_Semicircular 3_PassiveWalking_Semicircular 4_Underactuated_DVA 5_Underactuated_Knee 6_Underactuated_Knee_Stairs 7_Underactuated_Knee_ArmSwing 8_Underactuated_Knee_Running 9_Running_3D; do
     echo "==> Building $d"
     cmake -S "$d" -B "$d/build" -DCMAKE_BUILD_TYPE=Release
     cmake --build "$d/build" -j$(nproc)

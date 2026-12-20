@@ -4,7 +4,7 @@
 
 **2脚歩行ロボットの動力学シミュレーション — 受動歩行から劣駆動制御まで**
 
-JAIST 浅野文彦研究室における2脚歩行ロボット研究の動力学モデルを、C++ で実装したシミュレーションコード集です。リムレスホイールの受動歩行から、滑り接触を伴う受動歩行、膝関節・動吸振器を持つ劣駆動2脚ロボットまで、5つのモデルを収録しています。
+JAIST 浅野文彦研究室における2脚歩行ロボット研究の動力学モデルを、C++ で実装したシミュレーションコード集です。リムレスホイールの受動歩行から、滑り接触を伴う受動歩行、膝関節・動吸振器を持つ劣駆動2脚ロボット、その階段昇段と腕振り歩行、3次元の走行まで、9つのモデルを収録しています。
 
 ---
 
@@ -29,12 +29,16 @@ JAIST 浅野文彦研究室における2脚歩行ロボット研究の動力学�
 | 3 | [`3_PassiveWalking_Semicircular`](3_PassiveWalking_Semicircular/) | 半円足コンパス型2脚ロボットの滑りあり受動歩行 | 受動歩行 | `sc_walker` | 坂 (2015), 第3-4章 |
 | 4 | [`4_Underactuated_DVA`](4_Underactuated_DVA/) | 動吸振器を持つ劣駆動2脚ロボットの動歩行 | 劣駆動制御 | `dva_semicircular` | 阿久津 (2014) |
 | 5 | [`5_Underactuated_Knee`](5_Underactuated_Knee/) | 膝関節を持つ劣駆動2脚ロボットの動歩行 | 劣駆動制御 | `walking_robot` | 大島 (2013) |
+| 6 | [`6_Underactuated_Knee_Stairs`](6_Underactuated_Knee_Stairs/) | モデル5の機体による階段昇段 | 劣駆動制御 | `stair_walker` | なし（モデル5の拡張） |
+| 7 | [`7_Underactuated_Knee_ArmSwing`](7_Underactuated_Knee_ArmSwing/) | モデル5に上半身と両腕を加えた腕振り歩行 | 劣駆動制御 | `arm_swing_walker` | なし（モデル5の拡張） |
+| 8 | [`8_Underactuated_Knee_Running`](8_Underactuated_Knee_Running/) | モデル7の機体による走行（飛行期あり） | 劣駆動制御 | `biped_runner` | なし（モデル7の拡張） |
+| 9 | [`9_Running_3D`](9_Running_3D/) | モデル8の3次元への拡張（左右の安定、体のねじれ） | 劣駆動制御 | `biped_runner_3d` | なし（モデル8の拡張） |
 
 「受動歩行」は重力ポテンシャルだけで歩くモデル、「劣駆動制御」は系の自由度より少ない数のアクチュエータで歩容を生成するモデルを指します。「動歩行（dynamic walking）」は受動・能動のいずれも含む中立的な呼称です。
 
 各モデルの理論的背景・数式の導出・コードとの対応については、[`docs/ja/`](docs/ja/) 配下の解説を参照してください。
 
-> **動作確認**: 全5モデルを GitHub Actions で **Ubuntu と Windows** の両方でビルドし、各モデルを実行してリミットサイクル歩容の不変量が基準値と一致することを回帰テスト（[`tests/`](tests/)）で自動検証しています。歩容の収束は位相平面・時系列プロットでも定性的に確認済みです（[`docs/ja/`](docs/ja/) 配下の各章「結果の例」を参照）。
+> **動作確認**: 全9モデルを GitHub Actions で **Ubuntu と Windows** の両方でビルドし、各モデルを実行してリミットサイクル歩容の不変量が基準値と一致することを回帰テスト（[`tests/`](tests/)）で自動検証しています。歩容の収束は位相平面・時系列プロットでも定性的に確認済みです（[`docs/ja/`](docs/ja/) 配下の各章「結果の例」を参照）。
 
 ---
 
@@ -101,6 +105,10 @@ python3 analyze.py                       # 結果の可視化（任意）
 | [`docs/ja/03_passive_semicircular.md`](docs/ja/03_passive_semicircular.md) | モデル3の理論と実装 |
 | [`docs/ja/04_underactuated_dva.md`](docs/ja/04_underactuated_dva.md) | モデル4の理論と実装 |
 | [`docs/ja/05_underactuated_knee.md`](docs/ja/05_underactuated_knee.md) | モデル5の理論と実装 |
+| [`docs/ja/06_stair_climbing.md`](docs/ja/06_stair_climbing.md) | モデル6（階段昇段）の理論と実装 |
+| [`docs/ja/07_arm_swing.md`](docs/ja/07_arm_swing.md) | モデル7（上半身と腕振り）の理論と実装 |
+| [`docs/ja/08_running.md`](docs/ja/08_running.md) | モデル8（走行）の理論と実装 |
+| [`docs/ja/09_running_3d.md`](docs/ja/09_running_3d.md) | モデル9（3次元の走行）の理論と実装 |
 | [`docs/ja/build_and_run.md`](docs/ja/build_and_run.md) | ビルド・実行手順の詳細 |
 | [`docs/ja/extending.md`](docs/ja/extending.md) | このコードを土台に研究を拡張するためのガイド |
 | [`docs/ja/references.md`](docs/ja/references.md) | 文献一覧 |

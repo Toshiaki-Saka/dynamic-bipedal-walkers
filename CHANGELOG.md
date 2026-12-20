@@ -15,3 +15,7 @@
   - 日本語ドキュメント一式（`docs/ja/`）
   - 英語ドキュメント一式（`docs/en/`）、および README・CONTRIBUTING・CHANGELOG・各モデル README の英語版（`*.en.md`）とソースコードコメントの英語化
   - Apache-2.0 ライセンスでの公開
+- モデル6（`6_Underactuated_Knee_Stairs`）: モデル5の機体で階段を上るシミュレーション
+- モデル7（`7_Underactuated_Knee_ArmSwing`）: モデル5の機体に胴体と両腕を加え、腕振りの寄与を調べるシミュレーション
+- モデル8（`8_Underactuated_Knee_Running`）: モデル7の機体（足の円弧を小さくしたもの）による、飛行期を持つ走行のシミュレーション
+- モデル9（`9_Running_3D`）: モデル8の3次元への拡張。着地位置による左右の安定化と、体のねじれ・傾きを含む

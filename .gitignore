@@ -63,6 +63,11 @@ period.csv
 lambda.csv
 lambda_theory.csv
 input.csv
+phase.csv
+steps.csv
+links.csv
+terrain.csv
+arm_sweep.csv
 output_cpp.csv
 output.csv
 

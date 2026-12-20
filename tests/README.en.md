@@ -2,7 +2,7 @@
 
 # tests — Regression tests
 
-A lightweight regression test that checks whether the simulation results of all five models
+A lightweight regression test that checks whether the simulation results of all nine models
 have drifted from recorded reference values (`golden.json`).
 
 ## What is checked
@@ -15,6 +15,14 @@ Each model's executable is run, and from the **last 20%** of the trajectory the 
   - `slope` … the mean drift rate d⟨coord⟩/dt (walking speed for the horizontal position x, ≈0 for angles)
   - `amp`  … the amplitude of the oscillation after detrending (peak-to-peak)
 - For models that emit `period.csv` (2 and 3), the one-step period after convergence
+- For model 6, from `steps.csv`: the total height gained and the period, speed and double-support
+  time of the last step on the stairs (a trip or fall makes the executable return exit code 1,
+  which is already a failure)
+- For model 7, from `steps.csv`: period, speed, cost of transport and the friction coefficient needed
+  against twisting, all for the last step
+- For model 8, from `steps.csv`: period, speed, flight time, peak force and cost of transport of the
+  last step
+- For model 9, the items of model 8 plus the yaw range and the largest roll of the torso in the last step
 
 Because these are attractor-like properties of the gait (a periodic orbit), they are
 **independent of phase and of the number of output points**, so they reproduce across
